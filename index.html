@@ -37,6 +37,8 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
+      width: 100%;
     }
 
     body {
@@ -45,6 +47,10 @@
       color: var(--text-primary);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      width: 100%;
+      min-width: 320px;
     }
 
     a {
@@ -99,7 +105,34 @@
       color: var(--text-secondary);
       padding: 7px 12px;
       border-radius: var(--radius-sm);
+      white-space: nowrap;
       transition: background-color 0.2s, color 0.2s;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 10px 16px;
+        gap: 8px;
+      }
+
+      .nav-links {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+        padding: 8px 12px;
+        flex-shrink: 0;
+      }
     }
 
     .nav-links a:hover {
@@ -318,9 +351,90 @@
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 768px) {
       .portfolio-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      section {
+        padding: 44px 0;
+        scroll-margin-top: 86px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .section-header {
+        margin-bottom: 20px;
+      }
+
+      .section-title {
+        font-size: 22px;
+        word-break: keep-all;
+      }
+
+      .section-desc {
+        font-size: 13.5px;
+        word-break: keep-all;
+      }
+
+      .notice-warning-pill {
+        font-size: 12.5px;
+        padding: 7px 12px;
+        word-break: keep-all;
+      }
+
+      .intro-section {
+        padding: 52px 0 46px;
+      }
+
+      .intro-title {
+        font-size: 26px;
+        margin-bottom: 26px;
+        word-break: keep-all;
+        padding: 0 4px;
+      }
+
+      .intro-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .intro-actions .btn-primary,
+      .intro-actions .btn-secondary {
+        width: 100%;
+        padding: 14px 20px;
+      }
+
+      .portfolio-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .latest-guide {
+        justify-content: center;
+        text-align: center;
+        font-size: 12.5px;
+      }
+
+      .filter-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .filter-group .filter-btn[data-filter="ALL"] {
+        grid-column: span 2;
+      }
+
+      .filter-btn {
+        min-width: 0;
+        width: 100%;
+        height: 42px;
       }
     }
 
@@ -442,9 +556,32 @@
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 768px) {
       .price-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .price-notice-banner {
+        padding: 14px 16px;
+        word-break: keep-all;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .price-notice-banner strong,
+      .price-notice-banner span {
+        font-size: 13.5px;
+      }
+
+      .price-card {
+        padding: 20px 18px;
+      }
+
+      .type-price {
+        min-height: auto;
+        font-size: 21px;
       }
     }
 
@@ -563,6 +700,75 @@
     @media (max-width: 860px) {
       .calc-wrapper {
         grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .calc-panel,
+      .result-panel,
+      .notice-box,
+      .form-card {
+        padding: 20px 16px;
+      }
+
+      .result-row {
+        gap: 12px;
+        font-size: 13.5px;
+      }
+
+      .result-row strong {
+        font-size: 14px;
+        text-align: right;
+      }
+
+      .result-total-price {
+        font-size: 28px;
+      }
+
+      .form-control {
+        font-size: 16px;
+      }
+
+      .sync-banner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-sync-load {
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+
+      .form-actions {
+        flex-direction: column;
+      }
+
+      .btn-copy-submit,
+      .btn-reset-form {
+        width: 100%;
+      }
+
+      .modal-backdrop {
+        padding: 12px;
+      }
+
+      .modal-header {
+        padding: 12px 14px;
+      }
+
+      .modal-title {
+        font-size: 13.5px;
+        padding-right: 8px;
+      }
+
+      .toast-msg {
+        width: calc(100% - 32px);
+        max-width: 400px;
+        text-align: center;
+        font-size: 13px;
+        padding: 12px 16px;
       }
     }
 
@@ -2131,10 +2337,72 @@
        ========================================================================== */
     function setupScrollSpy() {
       const sectionIds = ["intro", "portfolio", "pricing", "calculator", "notice", "apply"];
+      const navContainer = document.getElementById("topNavLinks");
       const navLinks = document.querySelectorAll("#topNavLinks a");
 
       function updateActiveNav() {
         const scrollPos = window.scrollY + 140;
         let currentSectionId = "intro";
 
-        // 페이지 맨 아래에 도달
+        // 페이지 맨 아래에 도달한 경우 마지막 메뉴 활성화
+        if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 20) {
+          currentSectionId = sectionIds[sectionIds.length - 1];
+        } else {
+          for (let i = 0; i < sectionIds.length; i++) {
+            const sec = document.getElementById(sectionIds[i]);
+            if (sec) {
+              const top = sec.offsetTop;
+              const bottom = top + sec.offsetHeight;
+              if (scrollPos >= top && scrollPos < bottom) {
+                currentSectionId = sectionIds[i];
+                break;
+              }
+            }
+          }
+        }
+
+        navLinks.forEach(link => {
+          const targetId = link.getAttribute("href").replace("#", "");
+          const isActive = targetId === currentSectionId;
+          link.classList.toggle("active", isActive);
+          if (isActive && navContainer && window.innerWidth <= 768) {
+            const targetScrollLeft = link.offsetLeft - (navContainer.clientWidth / 2) + (link.offsetWidth / 2);
+            navContainer.scrollTo({ left: Math.max(0, targetScrollLeft), behavior: "smooth" });
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveNav, { passive: true });
+      updateActiveNav();
+    }
+
+    function initPage() {
+      renderPortfolio();
+      setupPortfolioFilters();
+      initDurationDropdown();
+      initMemberCountDropdown();
+      setupCalculatorControls();
+      setupLanguageToggle();
+      calculateEstimate();
+      setupScrollSpy();
+      notifyParentHeight();
+    }
+
+    function notifyParentHeight() {
+      if (window.parent && window.parent !== window) {
+        const height = document.documentElement.scrollHeight;
+        window.parent.postMessage({ type: "setHeight", height: height }, "*");
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initPage);
+    } else {
+      initPage();
+    }
+
+    window.addEventListener("load", notifyParentHeight);
+    window.addEventListener("resize", notifyParentHeight);
+  </script>
+</body>
+</html>
