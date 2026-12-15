@@ -211,65 +211,107 @@
     }
 
     /* ==========================================================================
-       4. SECTION 1: INTRO
+       4. SECTION 1: INTRO (1920x700 풀-와이드 배경 슬라이더 + 오버레이 텍스트/버튼)
        ========================================================================== */
     .intro-section {
-      padding: 64px 0 72px;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1920 / 700;
+      min-height: 460px;
+      max-height: 700px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      overflow: hidden;
+      background-color: #181B28;
     }
 
-    .intro-slider-wrap {
-      position: relative;
-      max-width: 880px;
-      margin: 0 auto 36px;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border-color);
-      background-color: #222638;
-      box-shadow: 0 12px 32px rgba(70, 75, 113, 0.12);
+    .intro-slider-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
     }
 
     .intro-slider-track {
-      display: flex;
-      transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
-      will-change: transform;
+      position: relative;
+      width: 100%;
+      height: 100%;
     }
 
     .intro-slide {
-      flex: 0 0 100%;
+      position: absolute;
+      inset: 0;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      position: relative;
-      background-color: #222638;
+      height: 100%;
+      background-color: #181B28;
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 1.1s ease-in-out;
+      will-change: opacity;
+    }
+
+    .intro-slide.active {
+      opacity: 1;
+      z-index: 1;
+      pointer-events: auto;
     }
 
     .intro-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
       user-select: none;
       -webkit-user-drag: none;
+    }
+
+    .intro-bg-dim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(16, 19, 30, 0.34) 0%,
+        rgba(16, 19, 30, 0.48) 50%,
+        rgba(16, 19, 30, 0.58) 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .intro-overlay-content {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
     }
 
     .slider-nav-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background-color: rgba(34, 38, 56, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background-color: rgba(20, 24, 36, 0.45);
+      backdrop-filter: blur(4px);
       color: #FFFFFF;
-      font-size: 16px;
+      font-size: 20px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       z-index: 5;
-      transition: background-color 0.2s, transform 0.15s;
+      transition: background-color 0.2s, border-color 0.2s;
     }
 
     .slider-nav-btn:hover {
@@ -278,24 +320,24 @@
     }
 
     .slider-prev {
-      left: 14px;
+      left: 20px;
     }
 
     .slider-next {
-      right: 14px;
+      right: 20px;
     }
 
     .slider-dots {
       position: absolute;
-      bottom: 12px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
+      gap: 8px;
+      padding: 7px 14px;
       border-radius: 999px;
-      background-color: rgba(34, 38, 56, 0.5);
+      background-color: rgba(20, 24, 36, 0.48);
       backdrop-filter: blur(4px);
       z-index: 5;
     }
@@ -305,24 +347,27 @@
       height: 8px;
       border-radius: 999px;
       border: none;
-      background-color: rgba(255, 255, 255, 0.45);
+      background-color: rgba(255, 255, 255, 0.5);
       cursor: pointer;
       padding: 0;
       transition: width 0.25s ease, background-color 0.25s ease;
     }
 
     .slider-dot.active {
-      width: 22px;
+      width: 24px;
       background-color: var(--accent-mint);
     }
 
     .intro-title {
-      font-size: clamp(26px, 4.5vw, 42px);
+      font-size: clamp(26px, 4.4vw, 44px);
       font-weight: 800;
-      color: var(--accent-navy);
+      color: #FFFFFF;
       letter-spacing: -0.03em;
-      line-height: 1.3;
-      margin-bottom: 40px;
+      line-height: 1.32;
+      margin-bottom: 34px;
+      text-shadow:
+        0 3px 14px rgba(0, 0, 0, 0.9),
+        0 1px 4px rgba(0, 0, 0, 0.95);
     }
 
     .intro-actions {
@@ -451,52 +496,54 @@
 
     @media (max-width: 768px) {
       .portfolio-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
       }
 
       section {
-        padding: 44px 0;
+        padding: 40px 0;
         scroll-margin-top: 86px;
       }
 
       .container {
-        padding: 0 16px;
+        padding: 0 14px;
       }
 
       .section-header {
-        margin-bottom: 20px;
+        margin-bottom: 18px;
       }
 
       .section-title {
-        font-size: 22px;
+        font-size: 21px;
         word-break: keep-all;
       }
 
       .section-desc {
-        font-size: 13.5px;
+        font-size: 13px;
         word-break: keep-all;
       }
 
       .notice-warning-pill {
-        font-size: 12.5px;
-        padding: 7px 12px;
+        font-size: 12px;
+        padding: 6px 10px;
         word-break: keep-all;
       }
 
       .intro-section {
-        padding: 36px 0 46px;
+        aspect-ratio: 16 / 9;
+        min-height: 280px;
+        max-height: 380px;
+        padding: 0;
       }
 
-      .intro-slider-wrap {
-        margin-bottom: 24px;
-        border-radius: var(--radius-md);
+      .intro-overlay-content {
+        padding: 28px 16px 40px;
       }
 
       .slider-nav-btn {
-        width: 34px;
-        height: 34px;
-        font-size: 14px;
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
       }
 
       .slider-prev {
@@ -508,36 +555,43 @@
       }
 
       .slider-dots {
-        bottom: 8px;
-        gap: 6px;
-        padding: 5px 10px;
+        bottom: 10px;
+        gap: 5px;
+        padding: 4px 9px;
       }
 
       .slider-dot {
-        width: 7px;
-        height: 7px;
+        width: 6px;
+        height: 6px;
       }
 
       .slider-dot.active {
-        width: 18px;
+        width: 16px;
       }
 
       .intro-title {
-        font-size: 26px;
-        margin-bottom: 26px;
+        font-size: 20px;
+        margin-bottom: 16px;
         word-break: keep-all;
-        padding: 0 4px;
+        padding: 0 14px;
       }
 
       .intro-actions {
-        flex-direction: column;
+        flex-direction: row;
+        justify-content: center;
         width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+        gap: 8px;
       }
 
       .intro-actions .btn-primary,
       .intro-actions .btn-secondary {
-        width: 100%;
-        padding: 14px 20px;
+        flex: 1;
+        width: auto;
+        font-size: 12.5px;
+        padding: 10px 10px;
+        white-space: nowrap;
       }
 
       .portfolio-toolbar {
@@ -549,24 +603,41 @@
       .latest-guide {
         justify-content: center;
         text-align: center;
-        font-size: 12.5px;
+        font-size: 12px;
       }
 
       .filter-group {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
       }
 
       .filter-group .filter-btn[data-filter="ALL"] {
-        grid-column: span 2;
+        grid-column: span 3;
       }
 
       .filter-btn {
         min-width: 0;
         width: 100%;
-        height: 42px;
+        height: 36px;
+        font-size: 12px;
+        padding: 0 8px;
+      }
+
+      .portfolio-body {
+        padding: 10px 10px;
+      }
+
+      .portfolio-title {
+        font-size: 12.5px;
+        line-height: 1.38;
+      }
+
+      .play-circle {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
       }
     }
 
@@ -690,30 +761,56 @@
 
     @media (max-width: 768px) {
       .price-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
       }
 
       .price-notice-banner {
-        padding: 14px 16px;
+        padding: 12px 14px;
         word-break: keep-all;
         flex-direction: column;
         align-items: flex-start;
-        gap: 6px;
+        gap: 4px;
       }
 
       .price-notice-banner strong,
       .price-notice-banner span {
-        font-size: 13.5px;
+        font-size: 12.5px;
       }
 
       .price-card {
-        padding: 20px 18px;
+        padding: 14px 12px;
+        border-radius: var(--radius-md);
+      }
+
+      .type-badge {
+        font-size: 12px;
+        padding: 5px 9px;
+        margin-bottom: 10px;
       }
 
       .type-price {
-        min-height: auto;
-        font-size: 21px;
+        min-height: 54px;
+        font-size: 17px;
+        padding-left: 2px;
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+      }
+
+      .type-price .price-or {
+        font-size: 12.5px;
+      }
+
+      .type-features {
+        font-size: 12px;
+        gap: 6px;
+        margin-bottom: 14px;
+        word-break: keep-all;
+      }
+
+      .type-select-link {
+        padding: 8px 6px;
+        font-size: 11.5px;
       }
     }
 
@@ -1502,13 +1599,6 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-    footer {
-      padding: 36px 20px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
   </style>
 </head>
 <body>
@@ -1516,7 +1606,7 @@
   <!-- 상단 네비게이션 -->
   <header class="navbar">
     <div class="nav-container">
-      <a href="#intro" class="brand">HYUN</a>
+      <a href="#intro" class="brand">Hyun</a>
       <nav class="nav-links" id="topNavLinks">
         <a href="#intro">홈</a>
         <a href="#portfolio">포트폴리오</a>
@@ -1530,46 +1620,50 @@
 
   <!-- SECTION 1: INTRO -->
   <section id="intro" class="intro-section">
-    <div class="container">
-      <!-- 홈 대표 작업물 슬라이드 (slide1.png ~ slide8.png 순서대로 자동 재생) -->
-      <div class="intro-slider-wrap" id="introSliderWrap">
-        <div class="intro-slider-track" id="introSliderTrack">
-          <div class="intro-slide">
-            <img src="slide1.png" data-slide-num="1" alt="대표 작업물 슬라이드 1" />
-          </div>
-          <div class="intro-slide">
-            <img src="slide2.png" data-slide-num="2" alt="대표 작업물 슬라이드 2" />
-          </div>
-          <div class="intro-slide">
-            <img src="slide3.png" data-slide-num="3" alt="대표 작업물 슬라이드 3" />
-          </div>
-          <div class="intro-slide">
-            <img src="slide4.png" data-slide-num="4" alt="대표 작업물 슬라이드 4" />
-          </div>
-          <div class="intro-slide">
-            <img src="slide5.png" data-slide-num="5" alt="대표 작업물 슬라이드 5" />
-          </div>
-          <div class="intro-slide">
-            <img src="slide6.png" data-slide-num="6" alt="대표 작업물 슬라이드 6" />
-          </div>
-          <div class="intro-slide">
-            <img src="slide7.png" data-slide-num="7" alt="대표 작업물 슬라이드 7" />
-          </div>
-          <div class="intro-slide">
-            <img src="slide8.png" data-slide-num="8" alt="대표 작업물 슬라이드 8" />
-          </div>
+    <!-- 1920x700 비율 풀-와이드 배경 슬라이더 (slide1.png ~ slide8.png) -->
+    <div class="intro-slider-bg" id="introSliderWrap">
+      <div class="intro-slider-track" id="introSliderTrack">
+        <div class="intro-slide">
+          <img src="slide1.png" data-slide-num="1" alt="대표 작업물 배경 1" />
         </div>
-        <button type="button" class="slider-nav-btn slider-prev" id="sliderPrevBtn" aria-label="이전 슬라이드">‹</button>
-        <button type="button" class="slider-nav-btn slider-next" id="sliderNextBtn" aria-label="다음 슬라이드">›</button>
-        <div class="slider-dots" id="sliderDots"></div>
+        <div class="intro-slide">
+          <img src="slide2.png" data-slide-num="2" alt="대표 작업물 배경 2" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide3.png" data-slide-num="3" alt="대표 작업물 배경 3" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide4.png" data-slide-num="4" alt="대표 작업물 배경 4" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide5.png" data-slide-num="5" alt="대표 작업물 배경 5" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide6.png" data-slide-num="6" alt="대표 작업물 배경 6" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide7.png" data-slide-num="7" alt="대표 작업물 배경 7" />
+        </div>
+        <div class="intro-slide">
+          <img src="slide8.png" data-slide-num="8" alt="대표 작업물 배경 8" />
+        </div>
       </div>
+      <div class="intro-bg-dim"></div>
+    </div>
 
-      <h1 class="intro-title">곡에 몰입할 수 있는 영상을 디자인합니다.</h1>
+    <!-- 배경 슬라이드 위 중앙 오버레이 타이틀 & 버튼 -->
+    <div class="intro-overlay-content">
+      <h1 class="intro-title">곡에 몰입할 수 있는 영상을 디자인합니다</h1>
       <div class="intro-actions">
         <a href="#portfolio" class="btn-primary">포트폴리오 보러가기 ↓</a>
         <a href="#calculator" class="btn-secondary">실시간 견적 계산기</a>
       </div>
     </div>
+
+    <!-- 좌우 화살표 & 하단 인디케이터 -->
+    <button type="button" class="slider-nav-btn slider-prev" id="sliderPrevBtn" aria-label="이전 슬라이드">‹</button>
+    <button type="button" class="slider-nav-btn slider-next" id="sliderNextBtn" aria-label="다음 슬라이드">›</button>
+    <div class="slider-dots" id="sliderDots"></div>
   </section>
 
   <!-- SECTION 2: PORTFOLIO -->
@@ -1919,10 +2013,6 @@
       </div>
     </div>
   </section>
-
-  <footer>
-    © 2026 HYUN. All Rights Reserved.
-  </footer>
 
   <!-- 포트폴리오 영상 재생 모달 -->
   <div class="modal-backdrop" id="videoModal" onclick="handleModalBackdropClick(event)">
@@ -2498,13 +2588,14 @@
        0. 홈 인트로 이미지 슬라이드쇼 (slide1.png ~ slide8.png)
        ========================================================================== */
     function initIntroSlider() {
+      const heroSection = document.getElementById("intro");
       const wrap = document.getElementById("introSliderWrap");
       const track = document.getElementById("introSliderTrack");
       const dotsContainer = document.getElementById("sliderDots");
       const prevBtn = document.getElementById("sliderPrevBtn");
       const nextBtn = document.getElementById("sliderNextBtn");
 
-      if (!wrap || !track || !dotsContainer) return;
+      if (!heroSection || !wrap || !track || !dotsContainer) return;
 
       const slides = track.querySelectorAll(".intro-slide");
       const totalSlides = slides.length;
@@ -2545,9 +2636,11 @@
 
       function goToSlide(index) {
         currentIndex = (index + totalSlides) % totalSlides;
-        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        slides.forEach((slide, i) => slide.classList.toggle("active", i === currentIndex));
         dots.forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
       }
+
+      goToSlide(0);
 
       function startAutoPlay() {
         stopAutoPlay();
@@ -2585,16 +2678,16 @@
         });
       });
 
-      wrap.addEventListener("mouseenter", stopAutoPlay);
-      wrap.addEventListener("mouseleave", startAutoPlay);
+      heroSection.addEventListener("mouseenter", stopAutoPlay);
+      heroSection.addEventListener("mouseleave", startAutoPlay);
 
       let touchStartX = 0;
-      wrap.addEventListener("touchstart", (e) => {
+      heroSection.addEventListener("touchstart", (e) => {
         touchStartX = e.touches[0].clientX;
         stopAutoPlay();
       }, { passive: true });
 
-      wrap.addEventListener("touchend", (e) => {
+      heroSection.addEventListener("touchend", (e) => {
         const diffX = touchStartX - e.changedTouches[0].clientX;
         if (Math.abs(diffX) > 40) {
           goToSlide(diffX > 0 ? currentIndex + 1 : currentIndex - 1);
