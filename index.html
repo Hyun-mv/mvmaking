@@ -1780,120 +1780,6 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-    /* ==========================================================================
-       11. 우측 플로팅 퀵 메뉴 리모콘 (6개 메뉴 심플 구성)
-       ========================================================================== */
-    .quick-remote {
-      position: fixed;
-      right: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 950;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-    }
-
-    .quick-remote-panel {
-      background-color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 8px;
-      box-shadow: 0 10px 26px rgba(70, 75, 113, 0.14);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      width: 108px;
-    }
-
-    .quick-remote-links {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .quick-remote-links a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 33px;
-      padding: 0 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      border-radius: 9px;
-      background-color: transparent;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .quick-remote-links a:hover {
-      background-color: var(--bg-subtle);
-      color: var(--accent-navy);
-    }
-
-    .quick-remote-links a.active {
-      background-color: var(--accent-blue);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(17, 138, 178, 0.28);
-    }
-
-    .quick-remote-toggle {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background-color: var(--accent-navy);
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 800;
-      box-shadow: 0 4px 14px rgba(70, 75, 113, 0.28);
-      cursor: pointer;
-    }
-
-    @media (max-width: 1280px) {
-      .quick-remote {
-        right: 12px;
-      }
-      .quick-remote-panel {
-        width: 98px;
-        padding: 7px;
-      }
-      .quick-remote-links a {
-        height: 31px;
-        font-size: 12px;
-        padding: 0 8px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .quick-remote {
-        top: auto;
-        bottom: 18px;
-        right: 14px;
-        transform: none;
-      }
-
-      .quick-remote-panel {
-        display: none;
-        width: 112px;
-        margin-bottom: 8px;
-      }
-
-      .quick-remote.open .quick-remote-panel {
-        display: flex;
-      }
-
-      .quick-remote-toggle {
-        display: inline-flex;
-      }
-    }
   </style>
 </head>
 <body>
@@ -2327,23 +2213,6 @@
 
   <!-- 알림 토스트 -->
   <div class="toast-msg" id="toastMsg">복사되었습니다!</div>
-
-  <!-- 우측 플로팅 퀵 메뉴 리모콘 (6개 메뉴만 심플 구성) -->
-  <aside class="quick-remote" id="quickRemote" aria-label="빠른 이동 리모콘">
-    <div class="quick-remote-panel">
-      <nav class="quick-remote-links" id="quickRemoteLinks">
-        <a href="#intro">홈</a>
-        <a href="#portfolio">포트폴리오</a>
-        <a href="#pricing">타입 &amp; 가격</a>
-        <a href="#calculator">견적 계산기</a>
-        <a href="#notice">필독사항</a>
-        <a href="#apply">신청양식</a>
-      </nav>
-    </div>
-    <button type="button" class="quick-remote-toggle" id="quickRemoteToggle" aria-expanded="false">
-      메뉴 ▲
-    </button>
-  </aside>
 
   <script>
     /* ==========================================================================
@@ -3011,18 +2880,17 @@
     }
 
     /* ==========================================================================
-       5. 상단 네비게이션 & 우측 리모콘 스크롤 스파이
+       5. 상단 네비게이션 스크롤 스파이 (현재 섹션 자동 활성화)
        ========================================================================== */
     function setupScrollSpy() {
       const navContainer = document.getElementById("topNavLinks");
       const navLinks = document.querySelectorAll("#topNavLinks a");
-      const remoteLinks = document.querySelectorAll("#quickRemoteLinks a");
       const sectionIds = ["intro", "portfolio", "pricing", "calculator", "notice", "apply"];
       const sections = sectionIds
         .map(id => document.getElementById(id))
         .filter(Boolean);
 
-      if ((!navLinks.length && !remoteLinks.length) || !sections.length) return;
+      if (!navLinks.length || !sections.length) return;
 
       function updateActiveNav() {
         const scrollPosition = window.scrollY + 140;
@@ -3050,44 +2918,10 @@
             });
           }
         });
-
-        remoteLinks.forEach(link => {
-          const isMatch = link.getAttribute("href") === `#${currentId}`;
-          link.classList.toggle("active", isMatch);
-        });
       }
 
       window.addEventListener("scroll", updateActiveNav, { passive: true });
       updateActiveNav();
-    }
-
-    function setupQuickRemote() {
-      const remote = document.getElementById("quickRemote");
-      const toggleBtn = document.getElementById("quickRemoteToggle");
-      if (!remote || !toggleBtn) return;
-
-      toggleBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isOpen = remote.classList.toggle("open");
-        toggleBtn.setAttribute("aria-expanded", String(isOpen));
-        toggleBtn.textContent = isOpen ? "닫기 ✕" : "메뉴 ▲";
-      });
-
-      remote.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-          remote.classList.remove("open");
-          toggleBtn.setAttribute("aria-expanded", "false");
-          toggleBtn.textContent = "메뉴 ▲";
-        });
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!remote.contains(e.target) && remote.classList.contains("open")) {
-          remote.classList.remove("open");
-          toggleBtn.setAttribute("aria-expanded", "false");
-          toggleBtn.textContent = "메뉴 ▲";
-        }
-      });
     }
 
     function initPage() {
@@ -3101,7 +2935,6 @@
       setupLanguageToggle();
       calculateEstimate();
       setupScrollSpy();
-      setupQuickRemote();
       notifyParentHeight();
     }
 
