@@ -214,8 +214,106 @@
        4. SECTION 1: INTRO
        ========================================================================== */
     .intro-section {
-      padding: 84px 0 72px;
+      padding: 64px 0 72px;
       text-align: center;
+    }
+
+    .intro-slider-wrap {
+      position: relative;
+      max-width: 880px;
+      margin: 0 auto 36px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: #222638;
+      box-shadow: 0 12px 32px rgba(70, 75, 113, 0.12);
+    }
+
+    .intro-slider-track {
+      display: flex;
+      transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+      will-change: transform;
+    }
+
+    .intro-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      background-color: #222638;
+    }
+
+    .intro-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .slider-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background-color: rgba(34, 38, 56, 0.55);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .slider-nav-btn:hover {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .slider-prev {
+      left: 14px;
+    }
+
+    .slider-next {
+      right: 14px;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: rgba(34, 38, 56, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 5;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background-color: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .slider-dot.active {
+      width: 22px;
+      background-color: var(--accent-mint);
     }
 
     .intro-title {
@@ -387,7 +485,41 @@
       }
 
       .intro-section {
-        padding: 52px 0 46px;
+        padding: 36px 0 46px;
+      }
+
+      .intro-slider-wrap {
+        margin-bottom: 24px;
+        border-radius: var(--radius-md);
+      }
+
+      .slider-nav-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+      }
+
+      .slider-prev {
+        left: 8px;
+      }
+
+      .slider-next {
+        right: 8px;
+      }
+
+      .slider-dots {
+        bottom: 8px;
+        gap: 6px;
+        padding: 5px 10px;
+      }
+
+      .slider-dot {
+        width: 7px;
+        height: 7px;
+      }
+
+      .slider-dot.active {
+        width: 18px;
       }
 
       .intro-title {
@@ -1399,6 +1531,39 @@
   <!-- SECTION 1: INTRO -->
   <section id="intro" class="intro-section">
     <div class="container">
+      <!-- 홈 대표 작업물 슬라이드 (slide1.png ~ slide8.png 순서대로 자동 재생) -->
+      <div class="intro-slider-wrap" id="introSliderWrap">
+        <div class="intro-slider-track" id="introSliderTrack">
+          <div class="intro-slide">
+            <img src="slide1.png" data-slide-num="1" alt="대표 작업물 슬라이드 1" />
+          </div>
+          <div class="intro-slide">
+            <img src="slide2.png" data-slide-num="2" alt="대표 작업물 슬라이드 2" />
+          </div>
+          <div class="intro-slide">
+            <img src="slide3.png" data-slide-num="3" alt="대표 작업물 슬라이드 3" />
+          </div>
+          <div class="intro-slide">
+            <img src="slide4.png" data-slide-num="4" alt="대표 작업물 슬라이드 4" />
+          </div>
+          <div class="intro-slide">
+            <img src="slide5.png" data-slide-num="5" alt="대표 작업물 슬라이드 5" />
+          </div>
+          <div class="intro-slide">
+            <img src="slide6.png" data-slide-num="6" alt="대표 작업물 슬라이드 6" />
+          </div>
+          <div class="intro-slide">
+            <img src="slide7.png" data-slide-num="7" alt="대표 작업물 슬라이드 7" />
+          </div>
+          <div class="intro-slide">
+            <img src="slide8.png" data-slide-num="8" alt="대표 작업물 슬라이드 8" />
+          </div>
+        </div>
+        <button type="button" class="slider-nav-btn slider-prev" id="sliderPrevBtn" aria-label="이전 슬라이드">‹</button>
+        <button type="button" class="slider-nav-btn slider-next" id="sliderNextBtn" aria-label="다음 슬라이드">›</button>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+
       <h1 class="intro-title">곡에 몰입할 수 있는 영상을 디자인합니다.</h1>
       <div class="intro-actions">
         <a href="#portfolio" class="btn-primary">포트폴리오 보러가기 ↓</a>
@@ -1876,7 +2041,7 @@
         ? PORTFOLIO_ITEMS
         : PORTFOLIO_ITEMS.filter(item => item.types.includes(currentFilter));
 
-      grid.innerHTML = filtered.map((item, idx) => {
+      grid.innerHTML = filtered.map((item) => {
         const thumbUrl = `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`;
         return `
           <article class="portfolio-card" onclick="openVideoModal('${item.youtubeId}', '${escapeHtml(item.title)}', '${item.url}')">
@@ -2045,7 +2210,6 @@
     }
 
     function setupCalculatorControls() {
-      // 제작 타입 선택
       const typeBtns = document.querySelectorAll("#calcTypeGrid .type-option-btn");
       typeBtns.forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2056,7 +2220,6 @@
         });
       });
 
-      // 인원 구성 선택 (개인/듀엣, 단체곡, 4인 초과)
       const hcBtns = document.querySelectorAll("#headcountBox .headcount-btn");
       hcBtns.forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2262,7 +2425,6 @@
     function copyApplicationForm() {
       const channel = document.getElementById("inputChannel").value.trim() || "(미입력)";
       const selectEl = document.getElementById("inputType");
-      const memberSelect = document.getElementById("inputMemberCount");
       let type = selectEl.options[selectEl.selectedIndex]?.textContent || selectEl.value;
 
       if (selectEl.value === "TYPE B - 단체곡 4인 초과" || selectEl.value === "FULL QUALITY - 단체곡 4인 초과") {
@@ -2333,41 +2495,153 @@
     }
 
     /* ==========================================================================
-       5. 초기화 실행 (GitHub Pages / 로컬 / iframe 환경 모두 즉시 동작 보장)
+       0. 홈 인트로 이미지 슬라이드쇼 (slide1.png ~ slide8.png)
+       ========================================================================== */
+    function initIntroSlider() {
+      const wrap = document.getElementById("introSliderWrap");
+      const track = document.getElementById("introSliderTrack");
+      const dotsContainer = document.getElementById("sliderDots");
+      const prevBtn = document.getElementById("sliderPrevBtn");
+      const nextBtn = document.getElementById("sliderNextBtn");
+
+      if (!wrap || !track || !dotsContainer) return;
+
+      const slides = track.querySelectorAll(".intro-slide");
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+      let autoTimer = null;
+
+      // GitHub Pages 환경(루트/하위폴더/대소문자/확장자) 다중 경로 자동 폴백 처리
+      slides.forEach((slide, idx) => {
+        const img = slide.querySelector("img");
+        if (!img) return;
+        const num = img.getAttribute("data-slide-num") || String(idx + 1);
+        const candidates = [
+          `slide${num}.png`,
+          `슬라이드 이미지/slide${num}.png`,
+          encodeURI(`슬라이드 이미지/slide${num}.png`),
+          `slide${num}.PNG`,
+          `slide${num}.jpg`
+        ];
+        let attempt = 0;
+
+        img.addEventListener("error", function handleImgError() {
+          attempt += 1;
+          if (attempt < candidates.length) {
+            img.src = candidates[attempt];
+          } else {
+            img.removeEventListener("error", handleImgError);
+            img.src = `https://placehold.co/1280x720/222638/7CD5C7?text=HYUN+PORTFOLIO+0${num}`;
+          }
+        });
+      });
+
+      // 하단 인디케이터 점 생성
+      dotsContainer.innerHTML = Array.from({ length: totalSlides })
+        .map((_, idx) => `<button type="button" class="slider-dot ${idx === 0 ? "active" : ""}" data-index="${idx}" aria-label="${idx + 1}번 슬라이드"></button>`)
+        .join("");
+
+      const dots = dotsContainer.querySelectorAll(".slider-dot");
+
+      function goToSlide(index) {
+        currentIndex = (index + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
+      }
+
+      function startAutoPlay() {
+        stopAutoPlay();
+        autoTimer = setInterval(() => {
+          goToSlide(currentIndex + 1);
+        }, 3500);
+      }
+
+      function stopAutoPlay() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          goToSlide(currentIndex - 1);
+          startAutoPlay();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          goToSlide(currentIndex + 1);
+          startAutoPlay();
+        });
+      }
+
+      dots.forEach(dot => {
+        dot.addEventListener("click", () => {
+          const idx = parseInt(dot.getAttribute("data-index"), 10);
+          goToSlide(idx);
+          startAutoPlay();
+        });
+      });
+
+      wrap.addEventListener("mouseenter", stopAutoPlay);
+      wrap.addEventListener("mouseleave", startAutoPlay);
+
+      let touchStartX = 0;
+      wrap.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+        stopAutoPlay();
+      }, { passive: true });
+
+      wrap.addEventListener("touchend", (e) => {
+        const diffX = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diffX) > 40) {
+          goToSlide(diffX > 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+        startAutoPlay();
+      }, { passive: true });
+
+      startAutoPlay();
+    }
+
+    /* ==========================================================================
+       5. 상단 네비게이션 스크롤 스파이 (현재 섹션 자동 활성화)
        ========================================================================== */
     function setupScrollSpy() {
-      const sectionIds = ["intro", "portfolio", "pricing", "calculator", "notice", "apply"];
       const navContainer = document.getElementById("topNavLinks");
       const navLinks = document.querySelectorAll("#topNavLinks a");
+      const sectionIds = ["intro", "portfolio", "pricing", "calculator", "notice", "apply"];
+      const sections = sectionIds
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      if (!navLinks.length || !sections.length) return;
 
       function updateActiveNav() {
-        const scrollPos = window.scrollY + 140;
-        let currentSectionId = "intro";
+        const scrollPosition = window.scrollY + 140;
+        let currentId = sections[0].id;
 
-        // 페이지 맨 아래에 도달한 경우 마지막 메뉴 활성화
-        if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 20) {
-          currentSectionId = sectionIds[sectionIds.length - 1];
-        } else {
-          for (let i = 0; i < sectionIds.length; i++) {
-            const sec = document.getElementById(sectionIds[i]);
-            if (sec) {
-              const top = sec.offsetTop;
-              const bottom = top + sec.offsetHeight;
-              if (scrollPos >= top && scrollPos < bottom) {
-                currentSectionId = sectionIds[i];
-                break;
-              }
-            }
+        for (const section of sections) {
+          if (scrollPosition >= section.offsetTop) {
+            currentId = section.id;
           }
         }
 
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
+          currentId = sections[sections.length - 1].id;
+        }
+
         navLinks.forEach(link => {
-          const targetId = link.getAttribute("href").replace("#", "");
-          const isActive = targetId === currentSectionId;
-          link.classList.toggle("active", isActive);
-          if (isActive && navContainer && window.innerWidth <= 768) {
-            const targetScrollLeft = link.offsetLeft - (navContainer.clientWidth / 2) + (link.offsetWidth / 2);
-            navContainer.scrollTo({ left: Math.max(0, targetScrollLeft), behavior: "smooth" });
+          const isMatch = link.getAttribute("href") === `#${currentId}`;
+          link.classList.toggle("active", isMatch);
+
+          if (isMatch && navContainer && window.innerWidth <= 768) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth / 2) + (link.offsetWidth / 2);
+            navContainer.scrollTo({
+              left: Math.max(0, targetLeft),
+              behavior: "smooth"
+            });
           }
         });
       }
@@ -2377,6 +2651,7 @@
     }
 
     function initPage() {
+      initIntroSlider();
       renderPortfolio();
       setupPortfolioFilters();
       initDurationDropdown();
