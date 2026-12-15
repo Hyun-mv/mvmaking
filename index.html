@@ -776,56 +776,80 @@
 
     @media (max-width: 768px) {
       .price-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        grid-template-columns: 1fr;
+        gap: 8px;
       }
 
       .price-notice-banner {
-        padding: 12px 14px;
+        padding: 10px 12px;
+        margin-bottom: 14px;
         word-break: keep-all;
         flex-direction: column;
         align-items: flex-start;
-        gap: 4px;
+        gap: 3px;
       }
 
       .price-notice-banner strong,
       .price-notice-banner span {
-        font-size: 12.5px;
+        font-size: 12px;
+        line-height: 1.4;
       }
 
       .price-card {
-        padding: 14px 12px;
+        padding: 12px 14px;
         border-radius: var(--radius-md);
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .price-card > div:first-child {
+        flex: 1;
+        min-width: 0;
       }
 
       .type-badge {
-        font-size: 12px;
-        padding: 5px 9px;
-        margin-bottom: 10px;
+        font-size: 11px;
+        padding: 4px 8px;
+        margin-bottom: 6px;
       }
 
       .type-price {
-        min-height: 54px;
-        font-size: 17px;
-        padding-left: 2px;
-        margin-bottom: 10px;
-        padding-bottom: 10px;
+        min-height: auto;
+        font-size: 15px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: flex-start;
+        gap: 4px;
+        padding-left: 0;
+        margin-bottom: 6px;
+        padding-bottom: 6px;
       }
 
       .type-price .price-or {
-        font-size: 12.5px;
+        font-size: 11.5px;
+        margin-right: 2px;
       }
 
       .type-features {
-        font-size: 12px;
-        gap: 6px;
-        margin-bottom: 14px;
+        font-size: 11.5px;
+        gap: 3px;
+        margin-bottom: 0;
         word-break: keep-all;
       }
 
+      .type-features li {
+        gap: 5px;
+      }
+
       .type-select-link {
-        padding: 8px 6px;
-        font-size: 11.5px;
+        width: auto;
+        flex-shrink: 0;
+        padding: 8px 10px;
+        font-size: 11px;
+        white-space: nowrap;
       }
     }
 
@@ -953,45 +977,187 @@
       .result-panel,
       .notice-box,
       .form-card {
-        padding: 20px 16px;
+        padding: 15px 13px;
+        border-radius: var(--radius-md);
+      }
+
+      .calc-step {
+        margin-bottom: 14px;
+      }
+
+      .calc-label {
+        font-size: 12.5px;
+        margin-bottom: 7px;
+      }
+
+      .type-radio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+      }
+
+      .type-option-btn {
+        padding: 9px 10px;
+        border-radius: var(--radius-sm);
+      }
+
+      .type-option-btn .opt-title {
+        font-size: 13px;
+      }
+
+      .type-option-btn .opt-sub {
+        font-size: 10.5px;
+        line-height: 1.3;
+      }
+
+      .headcount-box {
+        padding: 11px;
+        margin-bottom: 14px;
+      }
+
+      .headcount-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .headcount-btn {
+        padding: 8px 6px;
+        font-size: 11.5px;
+      }
+
+      .dropdown-trigger {
+        padding: 10px 12px;
+        font-size: 13px;
+        border-radius: var(--radius-sm);
+      }
+
+      .dropdown-item {
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      .result-badge {
+        font-size: 10.5px;
+        padding: 3px 8px;
+        margin-bottom: 8px;
       }
 
       .result-row {
-        gap: 12px;
-        font-size: 13.5px;
+        padding: 8px 0;
+        gap: 10px;
+        font-size: 12.5px;
       }
 
       .result-row strong {
-        font-size: 14px;
+        font-size: 13px;
         text-align: right;
       }
 
-      .result-total-price {
-        font-size: 28px;
+      .result-total-box {
+        margin-top: 12px;
+        padding-top: 10px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
       }
 
-      .form-control {
-        font-size: 16px;
+      .result-total-label {
+        font-size: 12.5px;
+        margin-bottom: 0;
+      }
+
+      .result-total-price {
+        font-size: 22px;
+      }
+
+      .result-disclaimer {
+        margin-top: 10px;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      .btn-apply-calc {
+        margin-top: 12px;
+        padding: 11px;
+        font-size: 13px;
+      }
+
+      .notice-list {
+        gap: 8px;
+      }
+
+      .notice-list li {
+        gap: 8px;
+        font-size: 12.5px;
+        line-height: 1.45;
+        padding-bottom: 8px;
+        word-break: keep-all;
+      }
+
+      .notice-num {
+        min-width: 19px;
+        height: 19px;
+        font-size: 11px;
       }
 
       .sync-banner {
+        padding: 10px 12px;
+        margin-bottom: 14px;
         flex-direction: column;
         align-items: stretch;
+        gap: 8px;
+      }
+
+      .sync-banner-text {
+        font-size: 12px;
+      }
+
+      .form-grid-2 {
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .form-group {
+        margin-bottom: 12px;
+      }
+
+      .form-label {
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+
+      .form-control {
+        padding: 9px 11px;
+        font-size: 16px;
+        border-radius: var(--radius-sm);
+      }
+
+      textarea.form-control {
+        min-height: 76px;
+      }
+
+      .lang-btn {
+        padding: 9px;
+        font-size: 13px;
+        border-radius: var(--radius-sm);
       }
 
       .btn-sync-load {
         width: 100%;
-        padding: 10px 14px;
-        font-size: 13px;
+        padding: 9px 12px;
+        font-size: 12px;
       }
 
       .form-actions {
         flex-direction: column;
+        gap: 8px;
+        margin-top: 16px;
       }
 
       .btn-copy-submit,
       .btn-reset-form {
         width: 100%;
+        padding: 12px 16px;
+        font-size: 13.5px;
       }
 
       .modal-backdrop {
