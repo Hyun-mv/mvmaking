@@ -63,15 +63,20 @@
     }
 
     /* ==========================================================================
-       2. 상단 네비게이션
+       2. 상단 네비게이션 (스크롤 시에도 항상 화면 최상단 고정 + 버튼 크기 통일)
        ========================================================================== */
     .navbar {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 100;
-      background-color: rgba(242, 242, 237, 0.94);
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(242, 242, 237, 0.96);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 10px rgba(70, 75, 113, 0.06);
     }
 
     .nav-container {
@@ -100,10 +105,17 @@
     }
 
     .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 88px;
+      height: 34px;
+      padding: 0 12px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      line-height: 1;
+      text-align: center;
       color: var(--text-secondary);
-      padding: 7px 12px;
       border-radius: var(--radius-sm);
       white-space: nowrap;
       transition: background-color 0.2s, color 0.2s;
@@ -129,8 +141,10 @@
       }
 
       .nav-links a {
-        font-size: 13px;
-        padding: 8px 12px;
+        min-width: 82px;
+        height: 34px;
+        font-size: 12.5px;
+        padding: 0 10px;
         flex-shrink: 0;
       }
     }
@@ -162,6 +176,7 @@
     section {
       padding: 64px 0;
       border-bottom: 1px solid var(--border-color);
+      scroll-margin-top: 64px;
     }
 
     section:last-of-type {
@@ -211,7 +226,7 @@
     }
 
     /* ==========================================================================
-       4. SECTION 1: INTRO (1920x700 풀-와이드 배경 슬라이더 + 오버레이 텍스트/버튼)
+       4. SECTION 1: INTRO (1920x700 풀-와이드 배경 슬라이더 + 디졸브 전환)
        ========================================================================== */
     .intro-section {
       position: relative;
@@ -2744,6 +2759,7 @@
     }
 
     function initPage() {
+      syncNavbarOffset();
       initIntroSlider();
       renderPortfolio();
       setupPortfolioFilters();
@@ -2754,6 +2770,16 @@
       calculateEstimate();
       setupScrollSpy();
       notifyParentHeight();
+    }
+
+    function syncNavbarOffset() {
+      const navbar = document.querySelector(".navbar");
+      if (!navbar) return;
+      const navHeight = navbar.offsetHeight;
+      document.body.style.paddingTop = navHeight + "px";
+      document.querySelectorAll("section").forEach(sec => {
+        sec.style.scrollMarginTop = navHeight + "px";
+      });
     }
 
     function notifyParentHeight() {
@@ -2769,8 +2795,14 @@
       initPage();
     }
 
-    window.addEventListener("load", notifyParentHeight);
-    window.addEventListener("resize", notifyParentHeight);
+    window.addEventListener("load", () => {
+      syncNavbarOffset();
+      notifyParentHeight();
+    });
+    window.addEventListener("resize", () => {
+      syncNavbarOffset();
+      notifyParentHeight();
+    });
   </script>
 </body>
 </html>
