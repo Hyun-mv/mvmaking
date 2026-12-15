@@ -1664,4 +1664,281 @@
        ========================================================================== */
     function initDurationDropdown() {
       const menu = document.getElementById("durationMenu");
-      const ... (12KB 남음)
+      const dropdown = document.getElementById("durationDropdown");
+      const trigger = document.getElementById("durationTrigger");
+
+      if (!menu || !dropdown || !trigger) return;
+
+      let html = "";
+      for (let sec = 60; sec <= 600; sec += 30) {
+        const label = formatTimeLabel(sec);
+        const isBase = sec <= 240;
+        const extraUnits = isBase ? 0 : Math.ceil((sec - 240) / 30);
+        const tagText = sec === 240 ? "기본 시간" : (isBase ? "기본 요금 적용" : `+${extraUnits * 30}초 초과`);
+        const selectedClass = sec === calcState.durationSec ? "selected" : "";
+
+        html += `
+          <div class="dropdown-item ${selectedClass}" data-sec="${sec}">
+            <span>${label}</span>
+            <span class="extra-tag">${tagText}</span>
+          </div>
+        `;
+      }
+      menu.innerHTML = html;
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle("open");
+      });
+
+      menu.querySelectorAll(".dropdown-item").forEach(item => {
+        item.addEventListener("click", () => {
+          const sec = parseInt(item.getAttribute("data-sec"), 10);
+          calcState.durationSec = sec;
+
+          menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+          item.classList.add("selected");
+
+          document.getElementById("selectedDurationText").textContent =
+            sec === 240 ? `${formatTimeLabel(sec)} (기본 시간)` : formatTimeLabel(sec);
+
+          dropdown.classList.remove("open");
+          calculateEstimate();
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove("open");
+        }
+      });
+    }
+
+    function setupCalculatorControls() {
+      // 제작 타입 선택
+      const typeBtns = document.querySelectorAll("#calcTypeGrid .type-option-btn");
+      typeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          typeBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          calcState.type = btn.getAttribute("data-type");
+          calculateEstimate();
+        });
+      });
+
+      // 인원수 선택 (TYPE B, FULL QUALITY)
+      const hcBtns = document.querySelectorAll("#headcountBox .headcount-btn");
+      hcBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          hcBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          calcState.headcount = btn.getAttribute("data-hc");
+          calculateEstimate();
+        });
+      });
+    }
+
+    function calculateEstimate() {
+      const headcountBox = document.getElementById("headcountBox");
+      const durationStepLabel = document.getElementById("durationStepLabel");
+
+      const showHeadcount = (calcState.type === "TYPE_B" || calcState.type === "FULL");
+      headcountBox.style.display = showHeadcount ? "block" : "none";
+      durationStepLabel.textContent = showHeadcount
+        ? "3. 영상 길이 선택 (기본 4분 / 초과 시 30초 단위 추가)"
+        : "2. 영상 길이 선택 (기본 4분 / 초과 시 30초 단위 추가)";
+
+      const timeStr = formatTimeLabel(calcState.durationSec);
+      const extraUnits = calcState.durationSec > 240 ? Math.ceil((calcState.durationSec - 240) / 30) : 0;
+
+      let typeDisplay = "";
+      let basePrice = 0;
+      let extraPerUnit = 0;
+      let daysText = "";
+      let formOptionValue = "";
+
+      if (calcState.type === "TYPE_A") {
+        typeDisplay = "TYPE A";
+        basePrice = 45000;
+        extraPerUnit = 5000;
+        daysText = "5일";
+        formOptionValue = "TYPE A (45,000원 / 작업기간 5일)";
+      } else if (calcState.type === "TYPE_B") {
+        const isThreePlus = calcState.headcount === "3_PLUS";
+        typeDisplay = isThreePlus ? "TYPE B (3인 이상)" : "TYPE B (1~2인)";
+        basePrice = isThreePlus ? 225000 : 175000;
+        extraPerUnit = 10000;
+        daysText = "14일";
+        formOptionValue = isThreePlus
+          ? "TYPE B - 3인 이상 (225,000원 / 작업기간 14일)"
+          : "TYPE B - 1~2인 (175,000원 / 작업기간 14일)";
+      } else if (calcState.type === "FULL") {
+        const isThreePlus = calcState.headcount === "3_PLUS";
+        typeDisplay = isThreePlus ? "FULL QUALITY (3인 이상)" : "FULL QUALITY (1~2인)";
+        basePrice = isThreePlus ? 300000 : 225000;
+        extraPerUnit = 20000;
+        daysText = "30일";
+        formOptionValue = isThreePlus
+          ? "FULL QUALITY - 3인 이상 (300,000원 / 작업기간 30일)"
+          : "FULL QUALITY - 1~2인 (225,000원 / 작업기간 30일)";
+      } else if (calcState.type === "COPY") {
+        typeDisplay = "원본 카피";
+        daysText = "협의 후 안내";
+        formOptionValue = "원본 카피 (별도 문의)";
+      }
+
+      document.getElementById("resTypeName").textContent = typeDisplay;
+      document.getElementById("resDurationDays").textContent = daysText;
+
+      if (calcState.type === "COPY") {
+        document.getElementById("resBasePrice").textContent = "별도 문의";
+        document.getElementById("resExtraPrice").textContent = `${timeStr} (별도 산출)`;
+        document.getElementById("resTotalPrice").textContent = "별도 문의";
+        document.getElementById("syncStatusText").textContent = `${typeDisplay} / ${timeStr} (별도 문의)`;
+      } else {
+        const extraTotal = extraUnits * extraPerUnit;
+        const grandTotal = basePrice + extraTotal;
+
+        document.getElementById("resBasePrice").textContent = formatKRW(basePrice);
+        document.getElementById("resExtraPrice").textContent = `${timeStr} (+${formatKRW(extraTotal)})`;
+        document.getElementById("resTotalPrice").textContent = formatKRW(grandTotal);
+        document.getElementById("syncStatusText").textContent = `${typeDisplay} / ${timeStr} (예상 ${formatKRW(grandTotal)})`;
+      }
+
+      return { formOptionValue, timeStr };
+    }
+
+    function selectTypeAndScroll(typeKey) {
+      calcState.type = typeKey;
+      const typeBtns = document.querySelectorAll("#calcTypeGrid .type-option-btn");
+      typeBtns.forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-type") === typeKey);
+      });
+      calculateEstimate();
+      const calcEl = document.getElementById("calculator");
+      if (calcEl) calcEl.scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* ==========================================================================
+       4. 신청양식 연동 & 클립보드 복사
+       ========================================================================== */
+    function applyCalcToForm(shouldScroll) {
+      const { formOptionValue, timeStr } = calculateEstimate();
+      const selectEl = document.getElementById("inputType");
+      const lengthEl = document.getElementById("inputLength");
+
+      if (selectEl) selectEl.value = formOptionValue;
+      if (lengthEl) lengthEl.value = timeStr;
+
+      showToast("견적 계산기 선택값이 신청양식에 반영되었습니다!");
+
+      if (shouldScroll) {
+        const applyEl = document.getElementById("apply");
+        if (applyEl) applyEl.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function setupLanguageToggle() {
+      const langBtns = document.querySelectorAll("#langToggleGroup .lang-btn");
+      langBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          langBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedLanguage = btn.getAttribute("data-lang");
+        });
+      });
+    }
+
+    function copyApplicationForm() {
+      const channel = document.getElementById("inputChannel").value.trim() || "(미입력)";
+      const type = document.getElementById("inputType").value;
+      const length = document.getElementById("inputLength").value.trim() || "4분 00초";
+      const songUrl = document.getElementById("inputSongUrl").value.trim() || "(미입력)";
+      const ref = document.getElementById("inputRef").value.trim() || "(미입력)";
+      const lineup = document.getElementById("inputLineup").value.trim() || "(미입력)";
+
+      const formattedText = [
+        "[Hyun 영상 제작 신청양식]",
+        `- 채널 활동명: ${channel}`,
+        `- 제작 타입: ${type}`,
+        `- 예상 영상 길이: ${length}`,
+        `- 자막 언어: ${selectedLanguage}`,
+        `- 원곡 주소: ${songUrl}`,
+        `- 레퍼런스: ${ref}`,
+        `- 라인업: ${lineup}`
+      ].join("\n");
+
+      const tempTextarea = document.createElement("textarea");
+      tempTextarea.value = formattedText;
+      tempTextarea.style.position = "fixed";
+      tempTextarea.style.opacity = "0";
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+
+      try {
+        document.execCommand("copy");
+        showToast("신청양식이 복사되었습니다! 아트머그 문의창에 붙여넣어 주세요.");
+      } catch (err) {
+        showToast("복사에 실패했습니다. 직접 드래그하여 복사해 주세요.");
+      } finally {
+        document.body.removeChild(tempTextarea);
+      }
+    }
+
+    function resetApplicationForm() {
+      document.getElementById("inputChannel").value = "";
+      document.getElementById("inputSongUrl").value = "";
+      document.getElementById("inputRef").value = "";
+      document.getElementById("inputLineup").value = "";
+      document.getElementById("inputLength").value = "4분 00초";
+      document.getElementById("inputType").selectedIndex = 0;
+
+      const langBtns = document.querySelectorAll("#langToggleGroup .lang-btn");
+      langBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-lang") === "한국어"));
+      selectedLanguage = "한국어";
+
+      showToast("신청양식이 초기화되었습니다.");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toastMsg");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    /* ==========================================================================
+       5. 초기화 실행 (GitHub Pages / 로컬 / iframe 환경 모두 즉시 동작 보장)
+       ========================================================================== */
+    function initPage() {
+      renderPortfolio();
+      setupPortfolioFilters();
+      initDurationDropdown();
+      setupCalculatorControls();
+      setupLanguageToggle();
+      calculateEstimate();
+      notifyParentHeight();
+    }
+
+    function notifyParentHeight() {
+      if (window.parent && window.parent !== window) {
+        const height = document.documentElement.scrollHeight;
+        window.parent.postMessage({ type: "setHeight", height: height }, "*");
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initPage);
+    } else {
+      initPage();
+    }
+
+    window.addEventListener("load", notifyParentHeight);
+    window.addEventListener("resize", notifyParentHeight);
+  </script>
+</body>
+</html>
