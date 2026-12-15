@@ -3,40 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hyun — 영상 제작 포트폴리오 & 견적 안내</title>
+  <title>Hyun — 영상 제작 포트폴리오 &amp; 견적 안내</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       1. 컬러 팔레트 & 디자인 토큰 (No Gradient, No Glow)
-       - Palette: #464B71 (Navy), #118AB2 (Blue), #7CD5C7 (Mint), #F2F2ED (Ivory)
+       1. 컬러 팔레트 & 디자인 토큰 (#F2F2ED, #7CD5C7, #118AB2, #464B71)
        ========================================================================== */
     :root {
-      --palette-navy: #464b71;
-      --palette-blue: #118ab2;
-      --palette-mint: #7cd5c7;
-      --palette-ivory: #f2f2ed;
-
-      --bg-primary: var(--palette-ivory);
-      --bg-surface: #ffffff;
-      --bg-surface-soft: #f7f7f3;
-      --border-subtle: rgba(70, 75, 113, 0.14);
-      --border-strong: rgba(70, 75, 113, 0.28);
-
-      --text-primary: var(--palette-navy);
-      --text-secondary: #5c6285;
-      --text-muted: #7d83a1;
-
-      --accent-primary: var(--palette-blue);
-      --accent-secondary: var(--palette-mint);
-      --accent-dark: var(--palette-navy);
-
-      --radius-sm: 8px;
+      --bg-base: #F2F2ED;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EAEAE4;
+      --text-primary: #464B71;
+      --text-secondary: #5C6285;
+      --text-muted: #7C82A1;
+      --accent-blue: #118AB2;
+      --accent-blue-hover: #0E7394;
+      --accent-mint: #7CD5C7;
+      --accent-mint-soft: #E5F6F3;
+      --accent-navy: #464B71;
+      --border-color: #DCDCD4;
+      --radius-lg: 18px;
       --radius-md: 12px;
-      --radius-lg: 20px;
-      --shadow-card: 0 4px 14px rgba(70, 75, 113, 0.06);
-      --transition: all 0.2s ease;
+      --radius-sm: 8px;
     }
 
     * {
@@ -47,16 +37,14 @@
 
     html {
       scroll-behavior: smooth;
-      font-size: 16px;
     }
 
     body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
       font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
     a {
@@ -64,18 +52,8 @@
       text-decoration: none;
     }
 
-    button {
+    button, input, select, textarea {
       font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
     }
 
     /* ==========================================================================
@@ -85,139 +63,142 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: #f2f2ed;
-      border-bottom: 1px solid var(--border-subtle);
+      background-color: rgba(242, 242, 237, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
     }
 
-    .nav-inner {
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
+      font-size: 20px;
       font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: var(--accent-primary);
+      letter-spacing: 0.04em;
+      color: var(--accent-navy);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .nav-link {
-      padding: 8px 13px;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
+    .nav-links a {
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-secondary);
-      transition: var(--transition);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.2s, color 0.2s;
     }
 
-    .nav-link:hover {
-      color: var(--text-primary);
-      background: rgba(70, 75, 113, 0.08);
+    .nav-links a:hover {
+      background-color: var(--bg-subtle);
+      color: var(--accent-navy);
     }
 
     .nav-cta {
-      padding: 9px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 700;
-      background: var(--accent-primary);
-      color: #ffffff;
-      transition: var(--transition);
-      white-space: nowrap;
+      background-color: var(--accent-blue) !important;
+      color: #FFFFFF !important;
     }
 
     .nav-cta:hover {
-      background: var(--accent-dark);
-    }
-
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-      }
+      background-color: var(--accent-blue-hover) !important;
     }
 
     /* ==========================================================================
-       3. 공통 섹션 헤더
+       3. 공통 레이아웃 & 섹션 헤더
        ========================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
     section {
-      padding: 76px 0;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-color);
     }
 
     section:last-of-type {
       border-bottom: none;
     }
 
+    .section-header {
+      margin-bottom: 28px;
+    }
+
     .section-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent-primary);
-      margin-bottom: 10px;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
     }
 
     .section-title {
-      font-size: 2rem;
+      font-size: 26px;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 10px;
-      line-height: 1.25;
+      color: var(--accent-navy);
+      letter-spacing: -0.02em;
     }
 
     .section-desc {
-      font-size: 0.98rem;
+      font-size: 14px;
       color: var(--text-secondary);
-      margin-bottom: 32px;
+      margin-top: 6px;
+    }
+
+    .notice-warning-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 7px 14px;
+      background-color: #FFF2F2;
+      border: 1.5px solid #E5484D;
+      border-radius: var(--radius-sm);
+      color: #C92A2A;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     /* ==========================================================================
        4. SECTION 1: INTRO
        ========================================================================== */
     .intro-section {
-      padding: 96px 0 84px;
+      padding: 84px 0 72px;
+      text-align: center;
     }
 
     .intro-title {
-      font-size: clamp(2.1rem, 4.8vw, 3.1rem);
+      font-size: clamp(26px, 4.5vw, 42px);
       font-weight: 800;
-      line-height: 1.22;
-      letter-spacing: -0.035em;
-      color: var(--text-primary);
+      color: var(--accent-navy);
+      letter-spacing: -0.03em;
+      line-height: 1.3;
       margin-bottom: 40px;
-    }
-
-    .intro-title .highlight {
-      color: var(--accent-primary);
     }
 
     .intro-actions {
       display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 14px;
     }
 
     .btn-primary {
@@ -225,18 +206,20 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 15px 28px;
-      border-radius: var(--radius-md);
-      background: var(--accent-primary);
-      color: #ffffff;
+      padding: 14px 26px;
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 15px;
       font-weight: 700;
-      font-size: 0.98rem;
-      transition: var(--transition);
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
     }
 
     .btn-primary:hover {
-      background: var(--accent-dark);
-      transform: translateY(-2px);
+      background-color: var(--accent-blue-hover);
+      transform: translateY(-1px);
     }
 
     .btn-secondary {
@@ -244,75 +227,91 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 15px 26px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1.5px solid var(--border-strong);
+      padding: 14px 26px;
+      background-color: var(--bg-card);
+      color: var(--accent-navy);
+      font-size: 15px;
       font-weight: 700;
-      font-size: 0.98rem;
-      transition: var(--transition);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
     }
 
     .btn-secondary:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
-      transform: translateY(-2px);
+      background-color: var(--bg-subtle);
+      border-color: var(--accent-navy);
     }
 
     /* ==========================================================================
        5. SECTION 2: PORTFOLIO
        ========================================================================== */
-    .latest-notice-bar {
-      display: inline-flex;
+    .portfolio-toolbar {
+      display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 11px 18px;
-      border-radius: var(--radius-md);
-      background: rgba(124, 213, 199, 0.28);
-      border: 1px solid var(--accent-secondary);
-      color: var(--text-primary);
-      font-weight: 700;
-      font-size: 0.92rem;
-      margin-bottom: 20px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
-    .portfolio-filter-bar {
+    .latest-guide {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--accent-mint-soft);
+      color: var(--accent-navy);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-mint);
+    }
+
+    .filter-group {
       display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 26px;
     }
 
     .filter-btn {
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 108px;
+      height: 38px;
+      padding: 0 16px;
+      font-size: 13px;
       font-weight: 700;
-      transition: var(--transition);
+      line-height: 1;
+      white-space: nowrap;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
     .filter-btn:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
     }
 
     .filter-btn.active {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-      color: #ffffff;
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
     }
 
     .portfolio-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 20px;
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 900px) {
       .portfolio-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -325,108 +324,77 @@
     }
 
     .portfolio-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
       overflow: hidden;
-      transition: var(--transition);
       cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-card);
     }
 
     .portfolio-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-primary);
+      transform: translateY(-3px);
+      border-color: var(--accent-blue);
     }
 
-    .thumb-wrapper {
+    .thumb-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: var(--accent-dark);
+      background-color: #222638;
       overflow: hidden;
     }
 
-    .thumb-wrapper img {
+    .thumb-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
+      display: block;
+      transition: transform 0.3s ease;
     }
 
-    .portfolio-card:hover .thumb-wrapper img {
-      transform: scale(1.04);
+    .portfolio-card:hover .thumb-wrap img {
+      transform: scale(1.03);
     }
 
-    .thumb-overlay {
+    .play-badge {
       position: absolute;
       inset: 0;
-      background: rgba(70, 75, 113, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: var(--transition);
+      background-color: rgba(70, 75, 113, 0.22);
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
 
-    .portfolio-card:hover .thumb-overlay {
-      background: rgba(70, 75, 113, 0.48);
+    .portfolio-card:hover .play-badge {
+      opacity: 1;
     }
 
     .play-circle {
-      width: 50px;
-      height: 50px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      background: var(--accent-primary);
-      color: #ffffff;
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
-      padding-left: 3px;
-      transition: var(--transition);
-    }
-
-    .portfolio-card:hover .play-circle {
-      transform: scale(1.08);
-      background: var(--accent-dark);
-    }
-
-    .badge-latest {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: var(--accent-secondary);
-      color: var(--accent-dark);
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-
-    .badge-type {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: var(--accent-dark);
-      color: #ffffff;
-      font-size: 0.7rem;
-      font-weight: 700;
+      font-size: 16px;
     }
 
     .portfolio-body {
-      padding: 16px 18px;
+      padding: 14px 16px;
     }
 
     .portfolio-title {
-      font-size: 0.98rem;
+      font-size: 14px;
       font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.4;
+      color: var(--accent-navy);
+      line-height: 1.45;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -437,289 +405,264 @@
        6. SECTION 3: PRICE & TYPE
        ========================================================================== */
     .price-notice-banner {
+      background-color: var(--accent-mint-soft);
+      border: 1px solid var(--accent-mint);
+      border-left: 5px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 16px 20px;
-      border-radius: var(--radius-md);
-      background: rgba(124, 213, 199, 0.24);
-      border: 1.5px solid var(--accent-secondary);
-      margin-bottom: 28px;
-    }
-
-    .price-notice-left {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
-      font-size: 0.94rem;
-      color: var(--text-primary);
     }
 
-    .price-notice-tag {
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--accent-dark);
-      color: #ffffff;
-      font-size: 0.76rem;
+    .price-notice-banner strong {
+      color: var(--accent-navy);
+      font-size: 15px;
+    }
+
+    .price-notice-banner span {
+      color: var(--accent-blue);
       font-weight: 800;
+      font-size: 15px;
     }
 
-    .price-notice-right {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--accent-primary);
-    }
-
-    .pricing-grid {
+    .price-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
     }
 
-    @media (max-width: 780px) {
-      .pricing-grid {
+    @media (max-width: 980px) {
+      .price-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .price-grid {
         grid-template-columns: 1fr;
       }
     }
 
     .price-card {
-      position: relative;
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 28px 24px;
+      padding: 24px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow-card);
-      transition: var(--transition);
-    }
-
-    .price-card:hover {
-      border-color: var(--accent-primary);
     }
 
     .price-card.featured {
-      border: 2px solid var(--accent-primary);
+      border: 2px solid var(--accent-blue);
     }
 
-    .featured-ribbon {
-      position: absolute;
-      top: 18px;
-      right: 20px;
+    .type-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
       padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-secondary);
-      color: var(--accent-dark);
-      font-size: 0.72rem;
-      font-weight: 800;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--accent-navy);
+      margin-bottom: 12px;
+      width: fit-content;
     }
 
-    .type-label {
-      font-size: 0.88rem;
+    .price-card.featured .type-badge {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .type-name {
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--accent-primary);
+      color: var(--accent-navy);
       margin-bottom: 8px;
     }
 
     .type-price {
-      font-size: 1.65rem;
+      font-size: 22px;
       font-weight: 800;
-      color: var(--text-primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      color: var(--accent-blue);
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
     }
 
-    .type-future-note {
-      display: inline-block;
-      font-size: 0.8rem;
-      color: var(--accent-dark);
-      background: rgba(124, 213, 199, 0.32);
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-weight: 700;
-      margin-bottom: 12px;
+    .type-price small {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 4px;
     }
 
-    .price-divider {
-      height: 1px;
-      background: var(--border-subtle);
-      margin: 16px 0;
-    }
-
-    .feature-list {
+    .type-features {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      margin-bottom: 24px;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
     }
 
-    .feature-list li {
+    .type-features li {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      font-size: 0.93rem;
-      color: var(--text-secondary);
+      gap: 8px;
     }
 
-    .feature-check {
-      color: var(--accent-primary);
+    .type-features li::before {
+      content: "•";
+      color: var(--accent-blue);
       font-weight: 800;
-      flex-shrink: 0;
     }
 
-    .feature-list strong {
-      color: var(--text-primary);
-    }
-
-    .btn-select-type {
+    .type-select-link {
       width: 100%;
-      padding: 13px;
-      border-radius: var(--radius-md);
-      background: var(--bg-primary);
-      border: 1.5px solid var(--border-strong);
-      color: var(--text-primary);
+      padding: 11px;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 0.92rem;
-      transition: var(--transition);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-base);
+      color: var(--accent-navy);
+      cursor: pointer;
+      transition: all 0.18s;
     }
 
-    .btn-select-type:hover {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-      color: #ffffff;
-    }
-
-    .price-card.featured .btn-select-type {
-      background: var(--accent-primary);
-      border-color: var(--accent-primary);
-      color: #ffffff;
-    }
-
-    .price-card.featured .btn-select-type:hover {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
+    .type-select-link:hover {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
     }
 
     /* ==========================================================================
        7. SECTION 4: ESTIMATE CALCULATOR
        ========================================================================== */
-    .calculator-layout {
+    .calc-wrapper {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.25fr 0.95fr;
       gap: 24px;
       align-items: start;
     }
 
-    @media (max-width: 880px) {
-      .calculator-layout {
+    @media (max-width: 860px) {
+      .calc-wrapper {
         grid-template-columns: 1fr;
       }
     }
 
-    .calc-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+    .calc-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-card);
+      padding: 26px;
     }
 
-    .calc-group {
-      margin-bottom: 26px;
+    .calc-step {
+      margin-bottom: 24px;
     }
 
-    .calc-group:last-child {
+    .calc-step:last-child {
       margin-bottom: 0;
     }
 
     .calc-label {
       display: block;
-      font-size: 0.96rem;
+      font-size: 14px;
       font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 4px;
+      color: var(--accent-navy);
+      margin-bottom: 10px;
     }
 
-    .calc-sublabel {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-
-    .type-selector-grid {
+    .type-radio-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    @media (max-width: 520px) {
-      .type-selector-grid {
+    @media (max-width: 480px) {
+      .type-radio-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .type-option {
-      position: relative;
-      cursor: pointer;
-    }
-
-    .type-option input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .type-option-card {
-      padding: 14px 12px;
+    .type-option-btn {
+      text-align: left;
+      padding: 14px 16px;
       border-radius: var(--radius-md);
-      background: var(--bg-surface-soft);
-      border: 1.5px solid var(--border-subtle);
-      text-align: center;
-      transition: var(--transition);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-base);
+      cursor: pointer;
+      transition: all 0.18s;
     }
 
-    .type-option input:checked + .type-option-card {
-      border-color: var(--accent-primary);
-      background: rgba(17, 138, 178, 0.1);
+    .type-option-btn:hover {
+      border-color: var(--accent-blue);
     }
 
-    .type-option-title {
-      font-size: 0.9rem;
+    .type-option-btn.active {
+      background-color: var(--accent-mint-soft);
+      border-color: var(--accent-blue);
+    }
+
+    .type-option-btn .opt-title {
+      display: block;
+      font-size: 15px;
       font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 3px;
+      color: var(--accent-navy);
     }
 
-    .type-option-sub {
-      font-size: 0.76rem;
+    .type-option-btn .opt-sub {
+      display: block;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
+      margin-top: 2px;
     }
 
-    /* 인원수 선택 패널 (TYPE B / FULL QUALITY 전용) */
+    /* 인원수 선택 박스 */
     .headcount-box {
-      margin-top: 14px;
-      padding: 14px;
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      background: var(--bg-surface-soft);
-      border: 1px solid var(--border-subtle);
+      padding: 16px;
+      margin-bottom: 24px;
     }
 
     .headcount-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-top: 8px;
     }
 
-    /* 커스텀 드롭다운 (1분 ~ 10분 30초 단위) */
+    .headcount-btn {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--accent-navy);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .headcount-btn.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    /* 커스텀 드롭다운 (영상 길이 1분~10분 30초 단위) */
     .custom-dropdown {
       position: relative;
       width: 100%;
@@ -728,28 +671,27 @@
     .dropdown-trigger {
       width: 100%;
       padding: 14px 16px;
+      background-color: var(--bg-base);
+      border: 1.5px solid var(--border-color);
       border-radius: var(--radius-md);
-      background: var(--bg-surface-soft);
-      border: 1.5px solid var(--border-strong);
-      color: var(--text-primary);
-      font-size: 0.98rem;
-      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: var(--transition);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-navy);
+      cursor: pointer;
+      transition: border-color 0.18s;
     }
 
     .dropdown-trigger:hover,
     .custom-dropdown.open .dropdown-trigger {
-      border-color: var(--accent-primary);
-      background: #ffffff;
+      border-color: var(--accent-blue);
     }
 
     .dropdown-arrow {
-      font-size: 0.8rem;
-      color: var(--accent-primary);
-      transition: transform 0.2s ease;
+      font-size: 12px;
+      transition: transform 0.2s;
     }
 
     .custom-dropdown.open .dropdown-arrow {
@@ -761,12 +703,11 @@
       top: calc(100% + 6px);
       left: 0;
       right: 0;
-      max-height: 250px;
+      max-height: 240px;
       overflow-y: auto;
-      background: #ffffff;
-      border: 1.5px solid var(--accent-primary);
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--accent-blue);
       border-radius: var(--radius-md);
-      box-shadow: 0 10px 24px rgba(70, 75, 113, 0.14);
       z-index: 50;
       display: none;
     }
@@ -777,15 +718,14 @@
 
     .dropdown-item {
       padding: 11px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.92rem;
+      font-size: 14px;
       font-weight: 600;
-      color: var(--text-primary);
+      color: var(--accent-navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       cursor: pointer;
-      border-bottom: 1px solid var(--border-subtle);
-      transition: var(--transition);
+      border-bottom: 1px solid var(--bg-base);
     }
 
     .dropdown-item:last-child {
@@ -793,363 +733,364 @@
     }
 
     .dropdown-item:hover {
-      background: rgba(17, 138, 178, 0.08);
+      background-color: var(--bg-base);
     }
 
     .dropdown-item.selected {
-      background: var(--accent-primary);
-      color: #ffffff;
-    }
-
-    .dropdown-item .item-tag {
-      font-size: 0.76rem;
-      opacity: 0.85;
-    }
-
-    /* 견적 결과 패널 */
-    .result-box {
-      background: var(--accent-dark);
-      color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      position: sticky;
-      top: 88px;
-    }
-
-    .result-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .result-header h3 {
-      font-size: 1.08rem;
+      background-color: var(--accent-mint-soft);
+      color: var(--accent-blue);
       font-weight: 800;
+    }
+
+    .dropdown-item .extra-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* 우측 견적 결과 패널 */
+    .result-panel {
+      background-color: var(--accent-navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
     }
 
     .result-badge {
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--accent-secondary);
-      color: var(--accent-dark);
-      font-size: 0.78rem;
+      display: inline-block;
+      background-color: var(--accent-mint);
+      color: var(--accent-navy);
+      font-size: 12px;
       font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
     }
 
     .result-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      font-size: 0.93rem;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14px;
     }
 
-    .result-row-label {
-      color: rgba(242, 242, 237, 0.82);
+    .result-row span:first-child {
+      color: rgba(255, 255, 255, 0.78);
     }
 
-    .result-row-val {
+    .result-row strong {
       font-weight: 700;
-      color: #ffffff;
+      font-size: 15px;
     }
 
-    .overtime-badge {
-      font-size: 0.82rem;
-      color: var(--accent-dark);
-      background: var(--accent-secondary);
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      margin: 16px 0 18px;
+    .result-total-box {
+      margin-top: 20px;
+      padding-top: 16px;
+    }
+
+    .result-total-label {
+      font-size: 13px;
+      color: var(--accent-mint);
       font-weight: 700;
-      line-height: 1.5;
-    }
-
-    .total-panel {
-      background: rgba(242, 242, 237, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .total-label {
-      font-size: 0.82rem;
-      color: rgba(242, 242, 237, 0.82);
       margin-bottom: 4px;
     }
 
-    .total-amount {
-      font-size: 1.9rem;
+    .result-total-price {
+      font-size: 32px;
       font-weight: 800;
-      color: var(--accent-secondary);
       letter-spacing: -0.02em;
+      color: #FFFFFF;
     }
 
-    .estimate-disclaimer {
-      font-size: 0.78rem;
-      color: rgba(242, 242, 237, 0.76);
+    .result-disclaimer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
       line-height: 1.5;
-      margin-bottom: 18px;
     }
 
-    .btn-apply-estimate {
+    .btn-apply-calc {
       width: 100%;
+      margin-top: 20px;
       padding: 14px;
-      border-radius: var(--radius-md);
-      background: var(--accent-primary);
-      color: #ffffff;
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 14px;
       font-weight: 800;
-      font-size: 0.95rem;
-      transition: var(--transition);
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.2s;
     }
 
-    .btn-apply-estimate:hover {
-      background: #ffffff;
-      color: var(--accent-dark);
+    .btn-apply-calc:hover {
+      background-color: var(--accent-blue-hover);
     }
 
     /* ==========================================================================
-       8. SECTION 5 & 6: NOTICE & APPLICATION FORM
+       8. SECTION 5: NOTICE
        ========================================================================== */
-    .notice-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+    .notice-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
       padding: 28px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .notice-subtitle {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 6px;
-      background: var(--accent-dark);
-      color: #ffffff;
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-bottom: 20px;
     }
 
     .notice-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .notice-list li {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 13px 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-primary);
-      font-size: 0.94rem;
-      color: var(--text-primary);
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent-navy);
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .notice-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
     .notice-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--accent-primary);
-      color: #ffffff;
-      font-size: 0.76rem;
-      font-weight: 800;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background-color: var(--accent-mint-soft);
+      color: var(--accent-blue);
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 1px;
     }
 
-    .form-grid {
+    /* ==========================================================================
+       9. SECTION 6: APPLICATION FORM
+       ========================================================================== */
+    .form-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .sync-banner {
+      background-color: var(--accent-mint-soft);
+      border: 1px solid var(--accent-mint);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sync-banner-text {
+      font-size: 13px;
+      color: var(--accent-navy);
+    }
+
+    .btn-sync-load {
+      padding: 8px 14px;
+      background-color: var(--accent-navy);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-sync-load:hover {
+      opacity: 0.9;
+    }
+
+    .form-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 18px;
+      margin-bottom: 18px;
     }
 
     @media (max-width: 680px) {
-      .form-grid {
+      .form-grid-2 {
         grid-template-columns: 1fr;
       }
     }
 
-    .form-group.full {
-      grid-column: 1 / -1;
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-grid-2 .form-group {
+      margin-bottom: 0;
     }
 
     .form-label {
       display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-navy);
+      margin-bottom: 8px;
     }
 
-    .form-input,
-    .form-select,
-    .form-textarea {
+    .form-control {
       width: 100%;
       padding: 12px 14px;
+      font-size: 14px;
+      color: var(--accent-navy);
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      background: var(--bg-surface-soft);
-      border: 1.5px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.94rem;
-      transition: var(--transition);
-    }
-
-    .form-input:focus,
-    .form-select:focus,
-    .form-textarea:focus {
       outline: none;
-      border-color: var(--accent-primary);
-      background: #ffffff;
+      transition: border-color 0.18s;
     }
 
-    .form-textarea {
+    .form-control:focus {
+      border-color: var(--accent-blue);
+      background-color: #FFFFFF;
+    }
+
+    textarea.form-control {
       min-height: 96px;
       resize: vertical;
     }
 
-    .lang-radio-group {
-      display: flex;
+    .lang-toggle-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    .lang-option {
-      flex: 1;
-      cursor: pointer;
-    }
-
-    .lang-option input {
-      display: none;
-    }
-
-    .lang-pill {
+    .lang-btn {
       padding: 12px;
       border-radius: var(--radius-md);
-      background: var(--bg-surface-soft);
-      border: 1.5px solid var(--border-subtle);
-      text-align: center;
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-base);
+      color: var(--accent-navy);
+      font-size: 14px;
       font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--text-primary);
-      transition: var(--transition);
+      cursor: pointer;
+      transition: all 0.18s;
     }
 
-    .lang-option input:checked + .lang-pill {
-      background: var(--accent-primary);
-      border-color: var(--accent-primary);
-      color: #ffffff;
+    .lang-btn.active {
+      background-color: var(--accent-mint-soft);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
     }
 
-    .copy-box-actions {
-      margin-top: 22px;
+    .form-actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
     }
 
-    .btn-copy {
+    .btn-copy-submit {
       flex: 1;
       min-width: 220px;
       padding: 15px 24px;
-      border-radius: var(--radius-md);
-      background: var(--accent-primary);
-      color: #ffffff;
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 15px;
       font-weight: 800;
-      font-size: 0.98rem;
-      transition: var(--transition);
-    }
-
-    .btn-copy:hover {
-      background: var(--accent-dark);
-    }
-
-    .btn-reset {
-      padding: 15px 20px;
+      border: none;
       border-radius: var(--radius-md);
-      background: var(--bg-primary);
-      border: 1.5px solid var(--border-strong);
-      color: var(--text-primary);
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: var(--transition);
+      cursor: pointer;
+      transition: background-color 0.2s;
     }
 
-    .btn-reset:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
+    .btn-copy-submit:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .btn-reset-form {
+      padding: 15px 20px;
+      background-color: var(--bg-base);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .btn-reset-form:hover {
+      background-color: var(--bg-subtle);
+      color: var(--accent-navy);
     }
 
     /* ==========================================================================
-       9. 유튜브 영상 재생 모달 & 토스트 메시지
+       10. 모달 & 토스트 메시지
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(70, 75, 113, 0.82);
-      z-index: 999;
+      background-color: rgba(34, 38, 56, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      z-index: 999;
     }
 
-    .modal-backdrop.active {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-content {
+    .modal-dialog {
       width: 100%;
-      max-width: 860px;
-      background: #ffffff;
+      max-width: 840px;
+      background-color: var(--bg-card);
       border-radius: var(--radius-lg);
       overflow: hidden;
     }
 
     .modal-header {
-      padding: 16px 20px;
-      background: var(--accent-dark);
-      color: #ffffff;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      border-bottom: 1px solid var(--border-color);
     }
 
     .modal-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-navy);
     }
 
     .modal-close {
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .modal-close:hover {
-      background: var(--accent-primary);
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
     }
 
     .modal-video-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #000000;
+      background-color: #000000;
     }
 
     .modal-video-wrap iframe {
@@ -1158,33 +1099,45 @@
       border: none;
     }
 
-    .toast {
+    .modal-footer {
+      padding: 12px 20px;
+      display: flex;
+      justify-content: flex-end;
+      background-color: var(--bg-base);
+    }
+
+    .modal-yt-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .toast-msg {
       position: fixed;
-      bottom: 28px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: var(--accent-dark);
-      color: #ffffff;
-      padding: 13px 22px;
-      border-radius: 999px;
-      font-size: 0.9rem;
+      background-color: var(--accent-navy);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
       z-index: 1000;
-      box-shadow: 0 8px 20px rgba(70, 75, 113, 0.25);
     }
 
-    .toast.show {
+    .toast-msg.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
     footer {
-      padding: 36px 0 48px;
+      padding: 36px 20px;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 13px;
       color: var(--text-muted);
     }
   </style>
@@ -1193,30 +1146,24 @@
 
   <!-- 상단 네비게이션 -->
   <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#intro" class="brand">
-        <span class="brand-dot"></span>
-        <span>HYUN</span>
-      </a>
+    <div class="nav-container">
+      <a href="#intro" class="brand">HYUN</a>
       <nav class="nav-links">
-        <a href="#portfolio" class="nav-link">포트폴리오</a>
-        <a href="#pricing" class="nav-link">타입별 가격</a>
-        <a href="#calculator" class="nav-link">견적 계산기</a>
-        <a href="#notice" class="nav-link">필독사항</a>
-        <a href="#application" class="nav-link">신청양식</a>
+        <a href="#portfolio">포트폴리오</a>
+        <a href="#pricing">타입 &amp; 가격</a>
+        <a href="#calculator" class="nav-cta">견적 계산기</a>
+        <a href="#notice">필독사항</a>
+        <a href="#apply">신청양식</a>
       </nav>
-      <a href="#calculator" class="nav-cta">견적 계산하기</a>
     </div>
   </header>
 
   <!-- SECTION 1: INTRO -->
   <section id="intro" class="intro-section">
     <div class="container">
-      <h1 class="intro-title">
-        곡에 몰입할 수 있는 영상을 <span class="highlight">디자인</span>합니다.
-      </h1>
+      <h1 class="intro-title">곡에 몰입할 수 있는 영상을 디자인합니다.</h1>
       <div class="intro-actions">
-        <a href="#portfolio" class="btn-primary">포트폴리오 보러가기 →</a>
+        <a href="#portfolio" class="btn-primary">포트폴리오 보러가기 ↓</a>
         <a href="#calculator" class="btn-secondary">실시간 견적 계산기</a>
       </div>
     </div>
@@ -1225,22 +1172,22 @@
   <!-- SECTION 2: PORTFOLIO -->
   <section id="portfolio">
     <div class="container">
-      <span class="section-eyebrow">01 / PORTFOLIO</span>
-      <h2 class="section-title">작업 포트폴리오</h2>
-      <p class="section-desc">영상을 클릭하면 페이지 내에서 바로 재생됩니다.</p>
-
-      <div class="latest-notice-bar">↓ 왼쪽 상단일수록 최신 영상입니다! ↓</div>
-
-      <!-- 타입별 필터 버튼 -->
-      <div class="portfolio-filter-bar" id="portfolioFilterBar">
-        <button type="button" class="filter-btn active" data-filter="ALL">전체 보기</button>
-        <button type="button" class="filter-btn" data-filter="TYPE A">TYPE A</button>
-        <button type="button" class="filter-btn" data-filter="TYPE B">TYPE B</button>
-        <button type="button" class="filter-btn" data-filter="FULL QUALITY">FULL QUALITY</button>
-        <button type="button" class="filter-btn" data-filter="원본 카피">원본 카피</button>
+      <div class="section-header">
+        <span class="section-eyebrow">Portfolio</span>
+        <h2 class="section-title">작업 포트폴리오</h2>
       </div>
 
-      <!-- 포트폴리오 그리드 (JS 렌더링) -->
+      <div class="portfolio-toolbar">
+        <div class="latest-guide">↓ 왼쪽 상단일수록 최신 영상입니다! ↓</div>
+        <div class="filter-group" id="portfolioFilterGroup">
+          <button type="button" class="filter-btn active" data-filter="ALL">전체 보기</button>
+          <button type="button" class="filter-btn" data-filter="TYPE_A">TYPE A</button>
+          <button type="button" class="filter-btn" data-filter="TYPE_B">TYPE B</button>
+          <button type="button" class="filter-btn" data-filter="FULL">FULL QUALITY</button>
+          <button type="button" class="filter-btn" data-filter="COPY">원본 카피</button>
+        </div>
+      </div>
+
       <div class="portfolio-grid" id="portfolioGrid"></div>
     </div>
   </section>
@@ -1248,82 +1195,89 @@
   <!-- SECTION 3: PRICE & TYPE -->
   <section id="pricing">
     <div class="container">
-      <span class="section-eyebrow">02 / PRICE &amp; TYPE</span>
-      <h2 class="section-title">제작 타입 및 가격 안내</h2>
-      <p class="section-desc">곡의 분위기와 원하시는 연출 밀도에 맞춰 제작 타입을 선택해 주세요.</p>
-
-      <div class="price-notice-banner">
-        <div class="price-notice-left">
-          <span class="price-notice-tag">가격 변경 안내</span>
-          <span>3월 31일 이후 <strong>FULL QUALITY</strong> 타입 가격이 인상됩니다.</span>
-        </div>
-        <div class="price-notice-right">인상 후 가격: 1~2인 250,000원 / 3인 이상 350,000원</div>
+      <div class="section-header">
+        <span class="section-eyebrow">Price &amp; Type</span>
+        <h2 class="section-title">제작 타입 및 가격 안내</h2>
+        <p class="section-desc">모든 타입은 기본 4분 기준이며, 4분 초과 시 30초 단위로 추가 요금이 발생합니다.</p>
       </div>
 
-      <div class="pricing-grid">
+      <div class="price-notice-banner">
+        <strong>📢 가격 변경 안내: 3월 31일 이후 FULL QUALITY 가격 인상</strong>
+        <span>인상 후 가격: 250,000 ~ 350,000원</span>
+      </div>
+
+      <div class="price-grid">
         <!-- TYPE A -->
         <div class="price-card">
           <div>
-            <div class="type-label">TYPE A</div>
-            <div class="type-price">45,000원</div>
-            <div class="price-divider"></div>
-            <ul class="feature-list">
-              <li><span class="feature-check">✓</span><span><strong>자막 + 간단한 효과</strong> 중심의 깔끔한 구성</span></li>
-              <li><span class="feature-check">✓</span><span>인원 제한 없음 (단일 단가 적용)</span></li>
-              <li><span class="feature-check">✓</span><span>작업 기간: <strong>5일</strong></span></li>
-              <li><span class="feature-check">✓</span><span>4분 초과 시 30초당 <strong>+5,000원</strong></span></li>
+            <span class="type-badge">TYPE A</span>
+            <h3 class="type-name">TYPE A</h3>
+            <div class="type-price">
+              45,000원
+              <small>인원 무관 동일 단가</small>
+            </div>
+            <ul class="type-features">
+              <li>자막 + 간단한 효과</li>
+              <li>작업 기간: <strong>5일</strong></li>
+              <li>4분 초과 시 30초당 +5,000원</li>
             </ul>
           </div>
-          <button type="button" class="btn-select-type" onclick="selectTypeAndScroll('TYPE A')">이 타입으로 견적 계산하기</button>
+          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('TYPE_A')">이 타입으로 견적 계산 →</button>
         </div>
 
         <!-- TYPE B -->
         <div class="price-card">
           <div>
-            <div class="type-label">TYPE B</div>
-            <div class="type-price">175,000 ~ 225,000원</div>
-            <div class="price-divider"></div>
-            <ul class="feature-list">
-              <li><span class="feature-check">✓</span><span><strong>간단한 카메라 촬영 + 연출 추가</strong></span></li>
-              <li><span class="feature-check">✓</span><span>인원별 가격: <strong>1~2인 175,000원 / 3인 이상 225,000원</strong></span></li>
-              <li><span class="feature-check">✓</span><span>작업 기간: <strong>14일</strong></span></li>
-              <li><span class="feature-check">✓</span><span>4분 초과 시 30초당 <strong>+10,000원</strong></span></li>
+            <span class="type-badge">TYPE B</span>
+            <h3 class="type-name">TYPE B</h3>
+            <div class="type-price">
+              175,000 ~ 225,000원
+              <small>1~2인: 175,000원 / 3인 이상: 225,000원</small>
+            </div>
+            <ul class="type-features">
+              <li>간단한 카메라 촬영 + 연출 추가</li>
+              <li>작업 기간: <strong>14일</strong></li>
+              <li>4분 초과 시 30초당 +10,000원</li>
             </ul>
           </div>
-          <button type="button" class="btn-select-type" onclick="selectTypeAndScroll('TYPE B')">이 타입으로 견적 계산하기</button>
+          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('TYPE_B')">이 타입으로 견적 계산 →</button>
         </div>
 
         <!-- FULL QUALITY -->
         <div class="price-card featured">
-          <span class="featured-ribbon">SIGNATURE</span>
           <div>
-            <div class="type-label">FULL QUALITY</div>
-            <div class="type-price">225,000 ~ 300,000원</div>
-            <div class="type-future-note">3/31 이후: 1~2인 250,000원 / 3인 이상 350,000원</div>
-            <div class="price-divider"></div>
-            <ul class="feature-list">
-              <li><span class="feature-check">✓</span><span><strong>다양한 연출 + 모션 등 추가</strong> 고밀도 작업</span></li>
-              <li><span class="feature-check">✓</span><span>인원별 가격: <strong>1~2인 225,000원 / 3인 이상 300,000원</strong></span></li>
-              <li><span class="feature-check">✓</span><span>작업 기간: <strong>30일</strong></span></li>
-              <li><span class="feature-check">✓</span><span>4분 초과 시 30초당 <strong>+20,000원</strong></span></li>
+            <span class="type-badge">FULL QUALITY</span>
+            <h3 class="type-name">FULL QUALITY</h3>
+            <div class="type-price">
+              225,000 ~ 300,000원
+              <small>1~2인: 225,000원 / 3인 이상: 300,000원</small>
+            </div>
+            <ul class="type-features">
+              <li>다양한 연출 + 모션 등 추가</li>
+              <li>작업 기간: <strong>30일</strong></li>
+              <li>4분 초과 시 30초당 +20,000원</li>
+              <li>3/31 이후: 250,000 ~ 350,000원</li>
             </ul>
           </div>
-          <button type="button" class="btn-select-type" onclick="selectTypeAndScroll('FULL QUALITY')">이 타입으로 견적 계산하기</button>
+          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('FULL')">이 타입으로 견적 계산 →</button>
         </div>
 
-        <!-- 원본 카피 -->
+        <!-- ORIGINAL COPY -->
         <div class="price-card">
           <div>
-            <div class="type-label">원본 카피 (ORIGINAL COPY)</div>
-            <div class="type-price">별도 문의</div>
-            <div class="price-divider"></div>
-            <ul class="feature-list">
-              <li><span class="feature-check">✓</span><span><strong>원곡 MV 연출 및 모션 재현</strong> 맞춤 제작</span></li>
-              <li><span class="feature-check">✓</span><span>원곡 영상의 길이, 인원수, 연출 난이도에 따라 개별 산정</span></li>
-              <li><span class="feature-check">✓</span><span>작업 기간 및 상세 견적: <strong>상담 후 안내</strong></span></li>
+            <span class="type-badge">ORIGINAL COPY</span>
+            <h3 class="type-name">원본 카피</h3>
+            <div class="type-price">
+              별도 문의
+              <small>원곡 PV 연출 및 모션 재현</small>
+            </div>
+            <ul class="type-features">
+              <li>원곡 영상 레퍼런스 기반 정밀 카피</li>
+              <li>작업 기간: <strong>협의 후 안내</strong></li>
+              <li>곡 난이도·분량에 따라 개별 견적 산출</li>
             </ul>
           </div>
-          <button type="button" class="btn-select-type" onclick="selectTypeAndScroll('원본 카피')">이 타입으로 견적 확인하기</button>
+          <button type="button" class="type-select-link" onclick="selectTypeAndScroll('COPY')">원본 카피 선택하기 →</button>
         </div>
       </div>
     </div>
@@ -1332,76 +1286,52 @@
   <!-- SECTION 4: ESTIMATE CALCULATOR -->
   <section id="calculator">
     <div class="container">
-      <span class="section-eyebrow">03 / ESTIMATE CALCULATOR</span>
-      <h2 class="section-title">실시간 예상 견적 계산기</h2>
-      <p class="section-desc">제작 타입과 인원, 영상 길이를 선택하면 예상 견적이 자동으로 계산됩니다.</p>
+      <div class="section-header">
+        <span class="section-eyebrow">Estimate Calculator</span>
+        <h2 class="section-title">실시간 예상 견적 계산기</h2>
+        <p class="section-desc">원하시는 제작 타입과 영상 길이를 선택하시면 예상 견적이 자동으로 계산됩니다.</p>
+      </div>
 
-      <div class="calculator-layout">
+      <div class="calc-wrapper">
         <!-- 좌측 옵션 선택 -->
-        <div class="calc-box">
-          <div class="calc-group">
+        <div class="calc-panel">
+          <div class="calc-step">
             <label class="calc-label">1. 제작 타입 선택</label>
-            <span class="calc-sublabel">원하시는 제작 퀄리티와 스타일을 선택해 주세요.</span>
-            <div class="type-selector-grid">
-              <label class="type-option">
-                <input type="radio" name="calcType" value="TYPE A" checked />
-                <div class="type-option-card">
-                  <div class="type-option-title">TYPE A</div>
-                  <div class="type-option-sub">45,000원 · 5일</div>
-                </div>
-              </label>
-              <label class="type-option">
-                <input type="radio" name="calcType" value="TYPE B" />
-                <div class="type-option-card">
-                  <div class="type-option-title">TYPE B</div>
-                  <div class="type-option-sub">175,000~225,000원 · 14일</div>
-                </div>
-              </label>
-              <label class="type-option">
-                <input type="radio" name="calcType" value="FULL QUALITY" />
-                <div class="type-option-card">
-                  <div class="type-option-title">FULL QUALITY</div>
-                  <div class="type-option-sub">225,000~300,000원 · 30일</div>
-                </div>
-              </label>
-              <label class="type-option">
-                <input type="radio" name="calcType" value="원본 카피" />
-                <div class="type-option-card">
-                  <div class="type-option-title">원본 카피</div>
-                  <div class="type-option-sub">별도 문의</div>
-                </div>
-              </label>
-            </div>
-
-            <!-- 인원수 선택 (TYPE B, FULL QUALITY 선택 시 표시) -->
-            <div class="headcount-box" id="headcountBox" style="display: none;">
-              <label class="calc-label" style="font-size: 0.88rem;">인원수 선택 (3인 이상 단가 상이)</label>
-              <div class="headcount-grid">
-                <label class="type-option">
-                  <input type="radio" name="headcount" value="1-2" checked />
-                  <div class="type-option-card" style="padding: 10px;">
-                    <div class="type-option-title" id="hcLabel12">1~2인</div>
-                    <div class="type-option-sub" id="hcPrice12">175,000원</div>
-                  </div>
-                </label>
-                <label class="type-option">
-                  <input type="radio" name="headcount" value="3+" />
-                  <div class="type-option-card" style="padding: 10px;">
-                    <div class="type-option-title" id="hcLabel3">3인 이상</div>
-                    <div class="type-option-sub" id="hcPrice3">225,000원</div>
-                  </div>
-                </label>
-              </div>
+            <div class="type-radio-grid" id="calcTypeGrid">
+              <button type="button" class="type-option-btn active" data-type="TYPE_A">
+                <span class="opt-title">TYPE A</span>
+                <span class="opt-sub">45,000원 · 작업 5일</span>
+              </button>
+              <button type="button" class="type-option-btn" data-type="TYPE_B">
+                <span class="opt-title">TYPE B</span>
+                <span class="opt-sub">175,000~225,000원 · 작업 14일</span>
+              </button>
+              <button type="button" class="type-option-btn" data-type="FULL">
+                <span class="opt-title">FULL QUALITY</span>
+                <span class="opt-sub">225,000~300,000원 · 작업 30일</span>
+              </button>
+              <button type="button" class="type-option-btn" data-type="COPY">
+                <span class="opt-title">원본 카피</span>
+                <span class="opt-sub">별도 문의 · 개별 견적</span>
+              </button>
             </div>
           </div>
 
-          <div class="calc-group" id="durationGroup">
-            <label class="calc-label">2. 영상 길이 선택 (1분 ~ 10분 / 30초 단위)</label>
-            <span class="calc-sublabel">기본 4분 이하는 추가 요금이 없으며, 4분 초과 시 30초 단위 올림 계산됩니다.</span>
+          <!-- TYPE B / FULL QUALITY 인원 선택 -->
+          <div class="headcount-box" id="headcountBox" style="display: none;">
+            <label class="calc-label">2. 참여 인원 선택 (3인부터 단가 상이)</label>
+            <div class="headcount-grid">
+              <button type="button" class="headcount-btn active" data-hc="1_2">1~2인</button>
+              <button type="button" class="headcount-btn" data-hc="3_PLUS">3인 이상</button>
+            </div>
+          </div>
 
+          <!-- 영상 길이 드롭다운 -->
+          <div class="calc-step">
+            <label class="calc-label" id="durationStepLabel">2. 영상 길이 선택 (기본 4분 / 초과 시 30초 단위 추가)</label>
             <div class="custom-dropdown" id="durationDropdown">
               <button type="button" class="dropdown-trigger" id="durationTrigger">
-                <span id="selectedDurationText">4분 00초 (기본 포함)</span>
+                <span id="selectedDurationText">4분 00초 (기본 시간)</span>
                 <span class="dropdown-arrow">▼</span>
               </button>
               <div class="dropdown-menu" id="durationMenu"></div>
@@ -1409,42 +1339,36 @@
           </div>
         </div>
 
-        <!-- 우측 견적 결과 패널 -->
-        <div class="result-box">
-          <div class="result-header">
-            <h3>예상 견적 내역</h3>
-            <span class="result-badge" id="resTypeBadge">TYPE A</span>
-          </div>
-
+        <!-- 우측 계산 결과 -->
+        <div class="result-panel">
+          <span class="result-badge">ESTIMATE SUMMARY</span>
           <div class="result-row">
-            <span class="result-row-label">기본 가격 (4분 이하)</span>
-            <span class="result-row-val" id="resBasePrice">45,000원</span>
+            <span>선택 제작 타입</span>
+            <strong id="resTypeName">TYPE A</strong>
           </div>
           <div class="result-row">
-            <span class="result-row-label">선택 영상 길이</span>
-            <span class="result-row-val" id="resDuration">4분 00초</span>
+            <span>기본 가격 (4분 기준)</span>
+            <strong id="resBasePrice">45,000원</strong>
           </div>
           <div class="result-row">
-            <span class="result-row-label">영상 길이 추가 요금</span>
-            <span class="result-row-val" id="resExtraPrice">0원</span>
+            <span>영상 길이 / 추가 요금</span>
+            <strong id="resExtraPrice">4분 00초 (+0원)</strong>
+          </div>
+          <div class="result-row">
+            <span>예상 작업 기간</span>
+            <strong id="resDurationDays">5일</strong>
           </div>
 
-          <div class="overtime-badge" id="resRuleNote">
-            TYPE A는 4분 초과 시 30초당 +5,000원이 합산됩니다.
+          <div class="result-total-box">
+            <div class="result-total-label">총 예상 견적 금액</div>
+            <div class="result-total-price" id="resTotalPrice">45,000원</div>
           </div>
 
-          <div class="total-panel">
-            <div class="total-label">총 예상 견적 금액</div>
-            <div class="total-amount" id="resTotalPrice">45,000원</div>
-          </div>
-
-          <p class="estimate-disclaimer">
-            * 본 금액은 선택하신 옵션을 바탕으로 산출된 <strong>예상 견적</strong>이며, 연출 난이도 및 세부 협의 사항에 따라 실제 최종 견적은 달라질 수 있습니다.
+          <p class="result-disclaimer">
+            ※ 본 금액은 입력하신 옵션을 바탕으로 산출된 <strong>예상 견적</strong>이며, 곡 구성 및 연출 난이도에 따라 최종 확정 견적은 상담 후 안내됩니다.
           </p>
 
-          <button type="button" class="btn-apply-estimate" onclick="applyEstimateToForm()">
-            이 견적 내용으로 신청양식 채우기 ↓
-          </button>
+          <button type="button" class="btn-apply-calc" onclick="applyCalcToForm(true)">선택한 견적 옵션 신청양식에 반영하기 ↓</button>
         </div>
       </div>
     </div>
@@ -1453,193 +1377,291 @@
   <!-- SECTION 5: NOTICE -->
   <section id="notice">
     <div class="container">
-      <span class="section-eyebrow">04 / NOTICE</span>
-      <h2 class="section-title">필독사항 및 신청양식</h2>
-      <div class="notice-subtitle">(읽지 않아 발생하는 문제는 책임지지 않습니다)</div>
+      <div class="section-header">
+        <span class="section-eyebrow">Notice</span>
+        <h2 class="section-title">필독사항 및 신청양식</h2>
+        <div class="notice-warning-pill">⚠️ (읽지 않아 발생하는 문제는 책임지지 않습니다)</div>
+      </div>
 
-      <div class="notice-card">
+      <div class="notice-box">
         <ul class="notice-list">
-          <li><span class="notice-num">1</span><span>일러스트는 가급적 잘리는 부분 없는 형태 + <strong>PNG 또는 PSD</strong>로 전달 바랍니다!</span></li>
-          <li><span class="notice-num">2</span><span><strong>원본 카피 영상</strong>은 별도로 문의주시면 견적 내드리겠습니다!</span></li>
-          <li><span class="notice-num">3</span><span>영상 업로드 후 설명에 제작자 이름(<strong>Hyun</strong>) 필히 기재 부탁드립니다!</span></li>
-          <li><span class="notice-num">4</span><span>보통 <strong>1절 작업 후 컨펌 진행</strong>합니다! 컨펌 끝난 부분은 수정 어려우니 참고해주세요!</span></li>
+          <li><span class="notice-num">1</span><span>일러스트는 가급적 잘리는 부분 없는 형태 + PNG 또는 PSD로 전달 바랍니다!</span></li>
+          <li><span class="notice-num">2</span><span>원본 카피 영상은 별도로 문의주시면 견적 내드리겠습니다!</span></li>
+          <li><span class="notice-num">3</span><span>영상 업로드 후 설명에 제작자 이름(Hyun) 필히 기재 부탁드립니다!</span></li>
+          <li><span class="notice-num">4</span><span>보통 1절 작업 후 컨펌 진행합니다! 컨펌 끝난 부분은 수정 어려우니 참고해주세요!</span></li>
           <li><span class="notice-num">5</span><span>반복되는 구간은 연출이 비슷할 수 있습니다! (ex. 하이라이트)</span></li>
           <li><span class="notice-num">6</span><span>제작자 본인 실수는 수정 횟수에 반영되지 않습니다! (ex. 오타 등)</span></li>
-          <li><span class="notice-num">7</span><span>쇼츠용 업로드 제외 제작한 영상의 <strong>2차 사용은 허가를 금합니다!</strong></span></li>
-          <li><span class="notice-num">8</span><span>작업물은 <strong>포트폴리오로 사용</strong>될 수 있습니다!</span></li>
+          <li><span class="notice-num">7</span><span>쇼츠용 업로드 제외 제작한 영상의 2차 사용은 허가를 금합니다!</span></li>
+          <li><span class="notice-num">8</span><span>작업물은 포트폴리오로 사용될 수 있습니다!</span></li>
         </ul>
       </div>
     </div>
   </section>
 
   <!-- SECTION 6: APPLICATION FORM -->
-  <section id="application">
+  <section id="apply">
     <div class="container">
-      <span class="section-eyebrow">05 / APPLICATION FORM</span>
-      <h2 class="section-title">신청양식</h2>
-      <p class="section-desc">아래 항목을 작성하신 후 복사 버튼을 누르시면 아트머그 문의창에 바로 붙여넣을 수 있는 양식으로 복사됩니다.</p>
+      <div class="section-header">
+        <span class="section-eyebrow">Application Form</span>
+        <h2 class="section-title">신청양식</h2>
+        <p class="section-desc">항목을 작성하신 후 아래 복사 버튼을 누르시면 문의창에 바로 붙여넣기 가능한 양식이 복사됩니다.</p>
+      </div>
 
-      <div class="notice-card">
-        <form id="applicationForm" onsubmit="return false;">
-          <div class="form-grid">
-            <div class="form-group">
-              <label class="form-label" for="channelName">채널 활동명</label>
-              <input type="text" id="channelName" class="form-input" placeholder="예: Hyun / 활동 닉네임" />
-            </div>
+      <div class="form-card">
+        <!-- 실시간 견적 계산기 연동 바 -->
+        <div class="sync-banner">
+          <div class="sync-banner-text">
+            현재 견적 계산기 설정: <strong id="syncStatusText">TYPE A / 4분 00초 (예상 45,000원)</strong>
+          </div>
+          <button type="button" class="btn-sync-load" onclick="applyCalcToForm(false)">계산기 선택값 불러오기</button>
+        </div>
 
-            <div class="form-group">
-              <label class="form-label" for="originalUrl">원곡 주소</label>
-              <input type="text" id="originalUrl" class="form-input" placeholder="예: https://youtu.be/..." />
-            </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="inputChannel">채널 활동명</label>
+            <input type="text" id="inputChannel" class="form-control" placeholder="예: 현 (Hyun)" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputType">제작 타입</label>
+            <select id="inputType" class="form-control">
+              <option value="TYPE A (45,000원 / 작업기간 5일)">TYPE A (45,000원 / 작업기간 5일)</option>
+              <option value="TYPE B - 1~2인 (175,000원 / 작업기간 14일)">TYPE B - 1~2인 (175,000원 / 작업기간 14일)</option>
+              <option value="TYPE B - 3인 이상 (225,000원 / 작업기간 14일)">TYPE B - 3인 이상 (225,000원 / 작업기간 14일)</option>
+              <option value="FULL QUALITY - 1~2인 (225,000원 / 작업기간 30일)">FULL QUALITY - 1~2인 (225,000원 / 작업기간 30일)</option>
+              <option value="FULL QUALITY - 3인 이상 (300,000원 / 작업기간 30일)">FULL QUALITY - 3인 이상 (300,000원 / 작업기간 30일)</option>
+              <option value="원본 카피 (별도 문의)">원본 카피 (별도 문의)</option>
+            </select>
+          </div>
+        </div>
 
-            <div class="form-group">
-              <label class="form-label" for="formType">제작 타입</label>
-              <select id="formType" class="form-select">
-                <option value="TYPE A">TYPE A (45,000원)</option>
-                <option value="TYPE B (1~2인)">TYPE B (1~2인 / 175,000원)</option>
-                <option value="TYPE B (3인 이상)">TYPE B (3인 이상 / 225,000원)</option>
-                <option value="FULL QUALITY (1~2인)">FULL QUALITY (1~2인 / 225,000원)</option>
-                <option value="FULL QUALITY (3인 이상)">FULL QUALITY (3인 이상 / 300,000원)</option>
-                <option value="원본 카피">원본 카피 (별도 문의)</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">자막 언어</label>
-              <div class="lang-radio-group">
-                <label class="lang-option">
-                  <input type="radio" name="subLang" value="한국어" checked />
-                  <div class="lang-pill">한국어</div>
-                </label>
-                <label class="lang-option">
-                  <input type="radio" name="subLang" value="일본어" />
-                  <div class="lang-pill">일본어</div>
-                </label>
-              </div>
-            </div>
-
-            <div class="form-group full">
-              <label class="form-label" for="referenceUrl">레퍼런스 (참고 영상 링크 또는 원하는 분위기)</label>
-              <input type="text" id="referenceUrl" class="form-input" placeholder="참고할 영상 URL이나 원하시는 색감/분위기를 자유롭게 적어주세요." />
-            </div>
-
-            <div class="form-group full">
-              <label class="form-label" for="lineupText">라인업 (보컬 / 믹싱 / 일러 등)</label>
-              <textarea id="lineupText" class="form-textarea" placeholder="예:&#10;Vocal: OOO&#10;Mix: OOO&#10;Illust: OOO&#10;Movie: Hyun"></textarea>
-            </div>
-
-            <div class="form-group full">
-              <label class="form-label" for="calcSummaryInput">예상 견적 계산기 반영 내역 (선택 사항)</label>
-              <input type="text" id="calcSummaryInput" class="form-input" readonly placeholder="위 견적 계산기에서 '이 견적 내용으로 신청양식 채우기'를 누르면 자동 입력됩니다." />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="inputLength">예상 영상 길이</label>
+            <input type="text" id="inputLength" class="form-control" value="4분 00초" placeholder="예: 4분 00초" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">자막 언어</label>
+            <div class="lang-toggle-group" id="langToggleGroup">
+              <button type="button" class="lang-btn active" data-lang="한국어">한국어</button>
+              <button type="button" class="lang-btn" data-lang="일본어">일본어</button>
             </div>
           </div>
+        </div>
 
-          <div class="copy-box-actions">
-            <button type="button" class="btn-copy" onclick="copyApplicationText()">📋 신청양식 한 번에 복사하기</button>
-            <button type="button" class="btn-reset" onclick="resetApplicationForm()">초기화</button>
-          </div>
-        </form>
+        <div class="form-group">
+          <label class="form-label" for="inputSongUrl">원곡 주소</label>
+          <input type="text" id="inputSongUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputRef">레퍼런스 (참고 영상 링크 또는 분위기 설명)</label>
+          <input type="text" id="inputRef" class="form-control" placeholder="원하시는 연출 느낌의 참고 영상 URL이나 분위기를 적어주세요." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputLineup">라인업 (보컬 / 믹싱 / 일러 등)</label>
+          <textarea id="inputLineup" class="form-control" placeholder="영상 크레딧에 들어갈 작업자분들의 활동명을 자유롭게 적어주세요.&#10;예) Vocal: OOO / Mix: OOO / Illust: OOO / Movie: Hyun"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-copy-submit" onclick="copyApplicationForm()">📋 신청양식 한 번에 복사하기</button>
+          <button type="button" class="btn-reset-form" onclick="resetApplicationForm()">초기화</button>
+        </div>
       </div>
     </div>
   </section>
 
   <footer>
-    © HYUN. All rights reserved. | Artmug Video Creator Portfolio &amp; Estimate Guide
+    © 2026 HYUN. All Rights Reserved.
   </footer>
 
-  <!-- 유튜브 재생 모달 -->
+  <!-- 포트폴리오 영상 재생 모달 -->
   <div class="modal-backdrop" id="videoModal" onclick="handleModalBackdropClick(event)">
-    <div class="modal-content">
+    <div class="modal-dialog">
       <div class="modal-header">
-        <div class="modal-title" id="modalVideoTitle">영상 제목</div>
-        <button type="button" class="modal-close" onclick="closeVideoModal()">닫기 ✕</button>
+        <div class="modal-title" id="modalVideoTitle">포트폴리오 영상</div>
+        <button type="button" class="modal-close" onclick="closeVideoModal()">✕</button>
       </div>
       <div class="modal-video-wrap">
-        <iframe id="modalYoutubeFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="modalVideoFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="modal-footer">
+        <a id="modalYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="modal-yt-link">YouTube 새 창에서 열기 ↗</a>
       </div>
     </div>
   </div>
 
   <!-- 알림 토스트 -->
-  <div class="toast" id="toastMsg">클립보드에 복사되었습니다!</div>
+  <div class="toast-msg" id="toastMsg">복사되었습니다!</div>
 
   <script>
     /* ==========================================================================
-       [포트폴리오 데이터 관리 영역]
-       - 맨 위(배열 첫 번째)에 추가할수록 좌측 상단(최신작)에 배치됩니다.
-       - youtubeId: 유튜브 영상 ID만 입력하면 썸네일과 모달 재생이 자동 연결됩니다.
+       [포트폴리오 데이터 설정]
+       - 배열의 맨 위에 추가할수록 왼쪽 상단(최신순)에 가장 먼저 표시됩니다.
+       - youtubeId: 유튜브 링크의 v= 뒤 11자리 코드
+       - types: ['TYPE_A'], ['TYPE_B'], ['FULL'], ['COPY'] 중 해당하는 태그 입력
        ========================================================================== */
     const PORTFOLIO_ITEMS = [
       {
         title: "Booo! Cover | 지우너×김오월×유나스타×넵튜나이프",
-        types: ["FULL QUALITY"],
         youtubeId: "0lWYAVV39rQ",
-        isLatest: true
+        url: "https://youtu.be/0lWYAVV39rQ",
+        types: ["FULL"]
       },
       {
-        title: "ネバーフィクション (Never Fiction) ĺĺA2DUCK X AKURU COVER",
-        types: ["TYPE A"],
+        title: "ネバーフィクション (Never Fiction) ｜ A2DUCK X AKURU COVER",
         youtubeId: "6qVmPIw0fig",
-        isLatest: false
+        url: "https://youtu.be/6qVmPIw0fig",
+        types: ["TYPE_A"]
       },
       {
         title: "전생사과 Cover | 보라멜×소랑×시아×유나스타×시안",
-        types: ["TYPE B"],
         youtubeId: "5Tr6-JwybjA",
-        isLatest: false
+        url: "https://youtu.be/5Tr6-JwybjA",
+        types: ["TYPE_B"]
       },
       {
         title: "붉은 노을 Cover | 퓨마×앙금×김날쥐×유나스타×송한라",
-        types: ["TYPE B"],
         youtubeId: "mV7OoiX-GP0",
-        isLatest: false
+        url: "https://youtu.be/mV7OoiX-GP0",
+        types: ["TYPE_B"]
       },
       {
         title: "Supernova Cover | 보라멜×소랑×시안×루나×리야×넵튜나이프",
-        types: ["FULL QUALITY"],
         youtubeId: "rJyubVtB6UM",
-        isLatest: false
+        url: "https://youtu.be/rJyubVtB6UM",
+        types: ["FULL"]
       },
       {
         title: "퓨전 Cover | 김날쥐×유나스타×송한라×시안×아인즈×지우너×만아×보라멜",
-        types: ["FULL QUALITY", "원본 카피"],
         youtubeId: "afrUWvG_r74",
-        isLatest: false
+        url: "https://youtu.be/afrUWvG_r74",
+        types: ["FULL", "COPY"]
       },
       {
         title: "혼돈부기 【混沌ブギ】 ⭐ Cover - YunaStar",
-        types: ["FULL QUALITY", "원본 카피"],
         youtubeId: "mJRoxRGDSwA",
-        isLatest: false
+        url: "https://youtu.be/mJRoxRGDSwA",
+        types: ["FULL", "COPY"]
       },
       {
         title: "아이돌 「アイドル」 ⭐ cover - YunaStar",
-        types: ["FULL QUALITY", "원본 카피"],
         youtubeId: "DLp_nRr5V9k",
-        isLatest: false
+        url: "https://youtu.be/DLp_nRr5V9k",
+        types: ["FULL", "COPY"]
       },
       {
         title: "그래도 나 사랑하지 💛 Cover - YunaStar",
-        types: ["TYPE A"],
         youtubeId: "R1bORCSX7A4",
-        isLatest: false
+        url: "https://youtu.be/R1bORCSX7A4",
+        types: ["TYPE_A"]
       }
     ];
 
     /* ==========================================================================
-       포트폴리오 렌더링 & 필터링
+       견적 계산기 상태 및 단가 테이블
        ========================================================================== */
-    let currentFilter = "ALL";
+    const calcState = {
+      type: "TYPE_A",       // TYPE_A | TYPE_B | FULL | COPY
+      headcount: "1_2",     // 1_2 | 3_PLUS
+      durationSec: 240      // 기본 4분 = 240초
+    };
 
+    let currentFilter = "ALL";
+    let selectedLanguage = "한국어";
+
+    function formatKRW(num) {
+      return num.toLocaleString("ko-KR") + "원";
+    }
+
+    function formatTimeLabel(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${m}분 ${String(s).padStart(2, "0")}초`;
+    }
+
+    /* ==========================================================================
+       1. 포트폴리오 렌더링 & 필터링
+       ========================================================================== */
     function renderPortfolio() {
       const grid = document.getElementById("portfolioGrid");
-      const filtered = PORTFOLIO_ITEMS.filter(item =>
-        currentFilter === "ALL" ? true : item.types.includes(currentFilter)
-      );
+      if (!grid) return;
 
-      grid.innerHTML = filtered.map(item => `
-        <article class="portfolio-card" onclick="openVideoModal('${item.youtubeId}', '${item.title.replace(/'/g, "\\'")}')">
-          <div class="thumb-wrapper">
-            ${item.isLatest ? '<span class="badge-latest">LATEST</span>' : ''}
-            <span class="badge-type">${item.types.join(" · ")}</span>
-            <img src="https:/... (11KB 남음)
+      const filtered = currentFilter === "ALL"
+        ? PORTFOLIO_ITEMS
+        : PORTFOLIO_ITEMS.filter(item => item.types.includes(currentFilter));
+
+      grid.innerHTML = filtered.map((item, idx) => {
+        const thumbUrl = `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`;
+        return `
+          <article class="portfolio-card" onclick="openVideoModal('${item.youtubeId}', '${escapeHtml(item.title)}', '${item.url}')">
+            <div class="thumb-wrap">
+              <img src="${thumbUrl}" alt="${escapeHtml(item.title)}" loading="lazy" />
+              <div class="play-badge">
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="portfolio-body">
+              <h3 class="portfolio-title">${escapeHtml(item.title)}</h3>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function setupPortfolioFilters() {
+      const btns = document.querySelectorAll("#portfolioFilterGroup .filter-btn");
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          btns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.getAttribute("data-filter");
+          renderPortfolio();
+          notifyParentHeight();
+        });
+      });
+    }
+
+    /* ==========================================================================
+       2. 영상 재생 모달 제어
+       ========================================================================== */
+    function openVideoModal(youtubeId, title, originalUrl) {
+      const modal = document.getElementById("videoModal");
+      const frame = document.getElementById("modalVideoFrame");
+      const titleEl = document.getElementById("modalVideoTitle");
+      const ytLink = document.getElementById("modalYoutubeLink");
+
+      titleEl.textContent = title;
+      ytLink.href = originalUrl || `https://youtu.be/${youtubeId}`;
+      frame.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`;
+      modal.classList.add("open");
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById("videoModal");
+      const frame = document.getElementById("modalVideoFrame");
+      frame.src = "";
+      modal.classList.remove("open");
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === "videoModal") {
+        closeVideoModal();
+      }
+    }
+
+    /* ==========================================================================
+       3. 견적 계산기 로직 (1분 ~ 10분 30초 단위 드롭다운 + 3인 이상 분기 + 원본 카피)
+       ========================================================================== */
+    function initDurationDropdown() {
+      const menu = document.getElementById("durationMenu");
+      const ... (12KB 남음)
