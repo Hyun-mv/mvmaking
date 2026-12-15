@@ -107,13 +107,14 @@
       color: var(--accent-navy);
     }
 
-    .nav-cta {
-      background-color: var(--accent-blue) !important;
-      color: #FFFFFF !important;
+    .nav-links a.active {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
     }
 
-    .nav-cta:hover {
-      background-color: var(--accent-blue-hover) !important;
+    .nav-links a.active:hover {
+      background-color: var(--accent-blue-hover);
+      color: #FFFFFF;
     }
 
     /* ==========================================================================
@@ -462,15 +463,17 @@
     }
 
     .type-badge {
-      display: inline-block;
-      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border-radius: 6px;
+      letter-spacing: 0.04em;
+      padding: 7px 14px;
+      border-radius: 8px;
       background-color: var(--bg-subtle);
       color: var(--accent-navy);
-      margin-bottom: 12px;
+      margin-left: 0;
+      margin-bottom: 14px;
       width: fit-content;
     }
 
@@ -479,28 +482,31 @@
       color: #FFFFFF;
     }
 
-    .type-name {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--accent-navy);
-      margin-bottom: 8px;
-    }
-
     .type-price {
       font-size: 22px;
       font-weight: 800;
+      line-height: 1.35;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
       color: var(--accent-blue);
+      padding-left: 4px;
       margin-bottom: 16px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border-color);
     }
 
-    .type-price small {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
+    .type-price .price-second-line {
+      letter-spacing: -0.01em;
+    }
+
+    .type-price .price-or {
+      font-size: 15px;
+      font-weight: 700;
       color: var(--text-secondary);
-      margin-top: 4px;
+      margin-right: 4px;
     }
 
     .type-features {
@@ -640,12 +646,18 @@
 
     .headcount-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
+    @media (max-width: 480px) {
+      .headcount-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .headcount-btn {
-      padding: 12px;
+      padding: 12px 10px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border-color);
       background-color: var(--bg-card);
@@ -660,6 +672,25 @@
       background-color: var(--accent-blue);
       border-color: var(--accent-blue);
       color: #FFFFFF;
+    }
+
+    .extra-members-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+      display: none;
+    }
+
+    .extra-members-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    #memberCountTrigger {
+      background-color: var(--bg-card);
     }
 
     /* 커스텀 드롭다운 (영상 길이 1분~10분 30초 단위) */
@@ -1148,10 +1179,11 @@
   <header class="navbar">
     <div class="nav-container">
       <a href="#intro" class="brand">HYUN</a>
-      <nav class="nav-links">
+      <nav class="nav-links" id="topNavLinks">
+        <a href="#intro">홈</a>
         <a href="#portfolio">포트폴리오</a>
         <a href="#pricing">타입 &amp; 가격</a>
-        <a href="#calculator" class="nav-cta">견적 계산기</a>
+        <a href="#calculator">견적 계산기</a>
         <a href="#notice">필독사항</a>
         <a href="#apply">신청양식</a>
       </nav>
@@ -1174,7 +1206,7 @@
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Portfolio</span>
-        <h2 class="section-title">작업 포트폴리오</h2>
+        <h2 class="section-title">포트폴리오</h2>
       </div>
 
       <div class="portfolio-toolbar">
@@ -1198,12 +1230,12 @@
       <div class="section-header">
         <span class="section-eyebrow">Price &amp; Type</span>
         <h2 class="section-title">제작 타입 및 가격 안내</h2>
-        <p class="section-desc">모든 타입은 기본 4분 기준이며, 4분 초과 시 30초 단위로 추가 요금이 발생합니다.</p>
+        <p class="section-desc">모든 타입은 기본 4분 기준이며, 4분 초과 시 30초 단위로 추가 요금이 발생합니다. (전체 타입 공통: 무료 수정 2회 제공, 초과 시 회당 +5,000원)</p>
       </div>
 
       <div class="price-notice-banner">
         <strong>📢 가격 변경 안내: 3월 31일 이후 FULL QUALITY 가격 인상</strong>
-        <span>인상 후 가격: 250,000 ~ 350,000원</span>
+        <span>인상 후 가격: 250,000 ~ 350,000원 (단체곡 4인 초과 시 인당 +20,000원)</span>
       </div>
 
       <div class="price-grid">
@@ -1211,15 +1243,12 @@
         <div class="price-card">
           <div>
             <span class="type-badge">TYPE A</span>
-            <h3 class="type-name">TYPE A</h3>
             <div class="type-price">
-              45,000원
-              <small>인원 무관 동일 단가</small>
+              45,000
             </div>
             <ul class="type-features">
               <li>자막 + 간단한 효과</li>
               <li>작업 기간: <strong>5일</strong></li>
-              <li>4분 초과 시 30초당 +5,000원</li>
             </ul>
           </div>
           <button type="button" class="type-select-link" onclick="selectTypeAndScroll('TYPE_A')">이 타입으로 견적 계산 →</button>
@@ -1229,15 +1258,13 @@
         <div class="price-card">
           <div>
             <span class="type-badge">TYPE B</span>
-            <h3 class="type-name">TYPE B</h3>
             <div class="type-price">
-              175,000 ~ 225,000원
-              <small>1~2인: 175,000원 / 3인 이상: 225,000원</small>
+              <span>175,000</span>
+              <span class="price-second-line"><span class="price-or">or</span>225,000</span>
             </div>
             <ul class="type-features">
               <li>간단한 카메라 촬영 + 연출 추가</li>
               <li>작업 기간: <strong>14일</strong></li>
-              <li>4분 초과 시 30초당 +10,000원</li>
             </ul>
           </div>
           <button type="button" class="type-select-link" onclick="selectTypeAndScroll('TYPE_B')">이 타입으로 견적 계산 →</button>
@@ -1247,16 +1274,13 @@
         <div class="price-card featured">
           <div>
             <span class="type-badge">FULL QUALITY</span>
-            <h3 class="type-name">FULL QUALITY</h3>
             <div class="type-price">
-              225,000 ~ 300,000원
-              <small>1~2인: 225,000원 / 3인 이상: 300,000원</small>
+              <span>225,000</span>
+              <span class="price-second-line"><span class="price-or">or</span>300,000</span>
             </div>
             <ul class="type-features">
               <li>다양한 연출 + 모션 등 추가</li>
               <li>작업 기간: <strong>30일</strong></li>
-              <li>4분 초과 시 30초당 +20,000원</li>
-              <li>3/31 이후: 250,000 ~ 350,000원</li>
             </ul>
           </div>
           <button type="button" class="type-select-link" onclick="selectTypeAndScroll('FULL')">이 타입으로 견적 계산 →</button>
@@ -1265,16 +1289,13 @@
         <!-- ORIGINAL COPY -->
         <div class="price-card">
           <div>
-            <span class="type-badge">ORIGINAL COPY</span>
-            <h3 class="type-name">원본 카피</h3>
+            <span class="type-badge">원본 카피</span>
             <div class="type-price">
               별도 문의
-              <small>원곡 PV 연출 및 모션 재현</small>
             </div>
             <ul class="type-features">
-              <li>원곡 영상 레퍼런스 기반 정밀 카피</li>
+              <li>원곡 PV 연출 및 모션 재현</li>
               <li>작업 기간: <strong>협의 후 안내</strong></li>
-              <li>곡 난이도·분량에 따라 개별 견적 산출</li>
             </ul>
           </div>
           <button type="button" class="type-select-link" onclick="selectTypeAndScroll('COPY')">원본 카피 선택하기 →</button>
@@ -1319,10 +1340,23 @@
 
           <!-- TYPE B / FULL QUALITY 인원 선택 -->
           <div class="headcount-box" id="headcountBox" style="display: none;">
-            <label class="calc-label">2. 참여 인원 선택 (3인부터 단가 상이)</label>
+            <label class="calc-label">2. 참여 인원 구성 선택 (단체곡 4인 초과 시 인당 추가금)</label>
             <div class="headcount-grid">
-              <button type="button" class="headcount-btn active" data-hc="1_2">1~2인</button>
-              <button type="button" class="headcount-btn" data-hc="3_PLUS">3인 이상</button>
+              <button type="button" class="headcount-btn active" data-hc="SOLO_DUET">개인/듀엣</button>
+              <button type="button" class="headcount-btn" data-hc="GROUP">단체곡 (3~4인)</button>
+              <button type="button" class="headcount-btn" data-hc="OVER_4">4인 초과</button>
+            </div>
+
+            <!-- 4인 초과 선택 시 노출되는 5~15인 드롭다운 -->
+            <div class="extra-members-wrap" id="extraMembersWrap">
+              <span class="extra-members-label">총 참여 인원수 선택 (5인 ~ 최대 15인)</span>
+              <div class="custom-dropdown" id="memberCountDropdown">
+                <button type="button" class="dropdown-trigger" id="memberCountTrigger">
+                  <span id="selectedMemberCountText">5인</span>
+                  <span class="dropdown-arrow">▼</span>
+                </button>
+                <div class="dropdown-menu" id="memberCountMenu"></div>
+              </div>
             </div>
           </div>
 
@@ -1339,7 +1373,7 @@
           </div>
         </div>
 
-        <!-- 우측 계산 결과 -->
+        <!-- 우측 견적 요약 패널 -->
         <div class="result-panel">
           <span class="result-badge">ESTIMATE SUMMARY</span>
           <div class="result-row">
@@ -1347,8 +1381,12 @@
             <strong id="resTypeName">TYPE A</strong>
           </div>
           <div class="result-row">
-            <span>기본 가격 (4분 기준)</span>
+            <span>기본 금액 (4분 기준)</span>
             <strong id="resBasePrice">45,000원</strong>
+          </div>
+          <div class="result-row" id="resMemberExtraRow" style="display: none;">
+            <span>단체곡 인원 추가금</span>
+            <strong id="resMemberExtraPrice">5인 (+10,000원)</strong>
           </div>
           <div class="result-row">
             <span>영상 길이 / 추가 요금</span>
@@ -1358,17 +1396,23 @@
             <span>예상 작업 기간</span>
             <strong id="resDurationDays">5일</strong>
           </div>
+          <div class="result-row">
+            <span>무료 수정 횟수</span>
+            <strong>2회</strong>
+          </div>
 
           <div class="result-total-box">
-            <div class="result-total-label">총 예상 견적 금액</div>
+            <div class="result-total-label">예상 최종 견적 금액</div>
             <div class="result-total-price" id="resTotalPrice">45,000원</div>
           </div>
 
           <p class="result-disclaimer">
-            ※ 본 금액은 입력하신 옵션을 바탕으로 산출된 <strong>예상 견적</strong>이며, 곡 구성 및 연출 난이도에 따라 최종 확정 견적은 상담 후 안내됩니다.
+            ※ 위 금액은 기본 기준 예상 견적이며, 연출 난이도 및 특수 요청 사항에 따라 상담 후 최종 금액이 안내됩니다.
           </p>
 
-          <button type="button" class="btn-apply-calc" onclick="applyCalcToForm(true)">선택한 견적 옵션 신청양식에 반영하기 ↓</button>
+          <button type="button" class="btn-apply-calc" onclick="applyCalcToForm(true)">
+            이 견적으로 신청양식 채우기 ↓
+          </button>
         </div>
       </div>
     </div>
@@ -1379,20 +1423,36 @@
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Notice</span>
-        <h2 class="section-title">필독사항 및 신청양식</h2>
-        <div class="notice-warning-pill">⚠️ (읽지 않아 발생하는 문제는 책임지지 않습니다)</div>
+        <h2 class="section-title">필독사항</h2>
+        <div class="notice-warning-pill">(읽지 않아 발생하는 문제는 책임지지 않습니다)</div>
       </div>
 
       <div class="notice-box">
         <ul class="notice-list">
-          <li><span class="notice-num">1</span><span>일러스트는 가급적 잘리는 부분 없는 형태 + PNG 또는 PSD로 전달 바랍니다!</span></li>
-          <li><span class="notice-num">2</span><span>원본 카피 영상은 별도로 문의주시면 견적 내드리겠습니다!</span></li>
-          <li><span class="notice-num">3</span><span>영상 업로드 후 설명에 제작자 이름(Hyun) 필히 기재 부탁드립니다!</span></li>
-          <li><span class="notice-num">4</span><span>보통 1절 작업 후 컨펌 진행합니다! 컨펌 끝난 부분은 수정 어려우니 참고해주세요!</span></li>
-          <li><span class="notice-num">5</span><span>반복되는 구간은 연출이 비슷할 수 있습니다! (ex. 하이라이트)</span></li>
-          <li><span class="notice-num">6</span><span>제작자 본인 실수는 수정 횟수에 반영되지 않습니다! (ex. 오타 등)</span></li>
-          <li><span class="notice-num">7</span><span>쇼츠용 업로드 제외 제작한 영상의 2차 사용은 허가를 금합니다!</span></li>
-          <li><span class="notice-num">8</span><span>작업물은 포트폴리오로 사용될 수 있습니다!</span></li>
+          <li>
+            <span class="notice-num">1</span>
+            <span>모든 작업물의 저작권은 작업자 <strong>Hyun</strong>에게 있습니다!</span>
+          </li>
+          <li>
+            <span class="notice-num">2</span>
+            <span>작업물은 포트폴리오 및 SNS 홍보용으로 업로드될 수 있습니다! (비공개 요청 시 미리 말씀해주세요!)</span>
+          </li>
+          <li>
+            <span class="notice-num">3</span>
+            <span>작업 시작 후 단순 변심으로 인한 환불은 불가능합니다!</span>
+          </li>
+          <li>
+            <span class="notice-num">4</span>
+            <span>작업에 필요한 일러스트가 모두 전달된 시점부터 작업 기간이 카운트됩니다!</span>
+          </li>
+          <li>
+            <span class="notice-num">5</span>
+            <span>일러스트는 반드시 <strong>배경 투명화 PNG</strong> 또는 <strong>파츠 분리가 완료된 PSD 파일</strong>로 전달해주세요!</span>
+          </li>
+          <li>
+            <span class="notice-num">6</span>
+            <span>무료 수정은 <strong>2회</strong>까지 제공되며, 초과 시 회당 <strong>5,000원</strong>의 추가금이 발생합니다!<br>(단, 자막 오타 등 제작자 실수로 인한 수정은 횟수에 포함되지 않습니다!)</span>
+          </li>
         </ul>
       </div>
     </div>
@@ -1404,14 +1464,13 @@
       <div class="section-header">
         <span class="section-eyebrow">Application Form</span>
         <h2 class="section-title">신청양식</h2>
-        <p class="section-desc">항목을 작성하신 후 아래 복사 버튼을 누르시면 문의창에 바로 붙여넣기 가능한 양식이 복사됩니다.</p>
+        <p class="section-desc">아래 항목을 작성하신 뒤 복사 버튼을 눌러 문의창에 붙여넣어 주세요.</p>
       </div>
 
       <div class="form-card">
-        <!-- 실시간 견적 계산기 연동 바 -->
         <div class="sync-banner">
           <div class="sync-banner-text">
-            현재 견적 계산기 설정: <strong id="syncStatusText">TYPE A / 4분 00초 (예상 45,000원)</strong>
+            현재 계산기 선택값: <strong id="syncStatusText">TYPE A / 4분 00초 (예상 45,000원)</strong>
           </div>
           <button type="button" class="btn-sync-load" onclick="applyCalcToForm(false)">계산기 선택값 불러오기</button>
         </div>
@@ -1419,19 +1478,38 @@
         <div class="form-grid-2">
           <div class="form-group">
             <label class="form-label" for="inputChannel">채널 활동명</label>
-            <input type="text" id="inputChannel" class="form-control" placeholder="예: 현 (Hyun)" />
+            <input type="text" id="inputChannel" class="form-control" placeholder="활동명을 입력해주세요." />
           </div>
           <div class="form-group">
             <label class="form-label" for="inputType">제작 타입</label>
-            <select id="inputType" class="form-control">
+            <select id="inputType" class="form-control" onchange="handleFormTypeChange()">
               <option value="TYPE A (45,000원 / 작업기간 5일)">TYPE A (45,000원 / 작업기간 5일)</option>
-              <option value="TYPE B - 1~2인 (175,000원 / 작업기간 14일)">TYPE B - 1~2인 (175,000원 / 작업기간 14일)</option>
-              <option value="TYPE B - 3인 이상 (225,000원 / 작업기간 14일)">TYPE B - 3인 이상 (225,000원 / 작업기간 14일)</option>
-              <option value="FULL QUALITY - 1~2인 (225,000원 / 작업기간 30일)">FULL QUALITY - 1~2인 (225,000원 / 작업기간 30일)</option>
-              <option value="FULL QUALITY - 3인 이상 (300,000원 / 작업기간 30일)">FULL QUALITY - 3인 이상 (300,000원 / 작업기간 30일)</option>
+              <option value="TYPE B - 개인/듀엣 (175,000원 / 작업기간 14일)">TYPE B - 개인/듀엣 (175,000원 / 작업기간 14일)</option>
+              <option value="TYPE B - 단체곡 (225,000원 / 작업기간 14일)">TYPE B - 단체곡 (225,000원 / 작업기간 14일)</option>
+              <option value="TYPE B - 단체곡 4인 초과">TYPE B - 단체곡 5인 (235,000원 / 작업기간 14일)</option>
+              <option value="FULL QUALITY - 개인/듀엣 (225,000원 / 작업기간 30일)">FULL QUALITY - 개인/듀엣 (225,000원 / 작업기간 30일)</option>
+              <option value="FULL QUALITY - 단체곡 (300,000원 / 작업기간 30일)">FULL QUALITY - 단체곡 (300,000원 / 작업기간 30일)</option>
+              <option value="FULL QUALITY - 단체곡 4인 초과">FULL QUALITY - 단체곡 5인 (320,000원 / 작업기간 30일)</option>
               <option value="원본 카피 (별도 문의)">원본 카피 (별도 문의)</option>
             </select>
           </div>
+        </div>
+
+        <div class="form-group" id="formMemberCountWrap" style="display: none;">
+          <label class="form-label" for="inputMemberCount">참여 인원수 선택 (5인 ~ 15인)</label>
+          <select id="inputMemberCount" class="form-control" onchange="syncFormMemberLabel()">
+            <option value="5">5인</option>
+            <option value="6">6인</option>
+            <option value="7">7인</option>
+            <option value="8">8인</option>
+            <option value="9">9인</option>
+            <option value="10">10인</option>
+            <option value="11">11인</option>
+            <option value="12">12인</option>
+            <option value="13">13인</option>
+            <option value="14">14인</option>
+            <option value="15">15인</option>
+          </select>
         </div>
 
         <div class="form-grid-2">
@@ -1464,7 +1542,7 @@
         </div>
 
         <div class="form-actions">
-          <button type="button" class="btn-copy-submit" onclick="copyApplicationForm()">📋 신청양식 한 번에 복사하기</button>
+          <button type="button" class="btn-copy-submit" onclick="copyApplicationForm()">신청양식 복사하기</button>
           <button type="button" class="btn-reset-form" onclick="resetApplicationForm()">초기화</button>
         </div>
       </div>
@@ -1562,9 +1640,10 @@
        견적 계산기 상태 및 단가 테이블
        ========================================================================== */
     const calcState = {
-      type: "TYPE_A",       // TYPE_A | TYPE_B | FULL | COPY
-      headcount: "1_2",     // 1_2 | 3_PLUS
-      durationSec: 240      // 기본 4분 = 240초
+      type: "TYPE_A",           // TYPE_A | TYPE_B | FULL | COPY
+      headcount: "SOLO_DUET",   // SOLO_DUET | GROUP | OVER_4
+      memberCount: 5,           // 4인 초과 선택 시 5 ~ 15인
+      durationSec: 240          // 기본 4분 = 240초
     };
 
     let currentFilter = "ALL";
@@ -1714,6 +1793,51 @@
       });
     }
 
+    function initMemberCountDropdown() {
+      const menu = document.getElementById("memberCountMenu");
+      const dropdown = document.getElementById("memberCountDropdown");
+      const trigger = document.getElementById("memberCountTrigger");
+
+      if (!menu || !dropdown || !trigger) return;
+
+      let html = "";
+      for (let count = 5; count <= 15; count++) {
+        const selectedClass = count === calcState.memberCount ? "selected" : "";
+        html += `
+          <div class="dropdown-item ${selectedClass}" data-count="${count}">
+            <span>${count}인</span>
+          </div>
+        `;
+      }
+      menu.innerHTML = html;
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle("open");
+      });
+
+      menu.querySelectorAll(".dropdown-item").forEach(item => {
+        item.addEventListener("click", () => {
+          const count = parseInt(item.getAttribute("data-count"), 10);
+          calcState.memberCount = count;
+
+          menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+          item.classList.add("selected");
+
+          document.getElementById("selectedMemberCountText").textContent = `${count}인`;
+
+          dropdown.classList.remove("open");
+          calculateEstimate();
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove("open");
+        }
+      });
+    }
+
     function setupCalculatorControls() {
       // 제작 타입 선택
       const typeBtns = document.querySelectorAll("#calcTypeGrid .type-option-btn");
@@ -1726,7 +1850,7 @@
         });
       });
 
-      // 인원수 선택 (TYPE B, FULL QUALITY)
+      // 인원 구성 선택 (개인/듀엣, 단체곡, 4인 초과)
       const hcBtns = document.querySelectorAll("#headcountBox .headcount-btn");
       hcBtns.forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1740,51 +1864,90 @@
 
     function calculateEstimate() {
       const headcountBox = document.getElementById("headcountBox");
+      const extraMembersWrap = document.getElementById("extraMembersWrap");
       const durationStepLabel = document.getElementById("durationStepLabel");
+      const memberExtraRow = document.getElementById("resMemberExtraRow");
 
-      const showHeadcount = (calcState.type === "TYPE_B" || calcState.type === "FULL");
+      const showHeadcount = (calcState.type === "TYPE_B" || calcState.type === "FULL" || calcState.type === "COPY");
       headcountBox.style.display = showHeadcount ? "block" : "none";
+      extraMembersWrap.style.display = (showHeadcount && calcState.headcount === "OVER_4") ? "block" : "none";
+
       durationStepLabel.textContent = showHeadcount
         ? "3. 영상 길이 선택 (기본 4분 / 초과 시 30초 단위 추가)"
         : "2. 영상 길이 선택 (기본 4분 / 초과 시 30초 단위 추가)";
 
       const timeStr = formatTimeLabel(calcState.durationSec);
-      const extraUnits = calcState.durationSec > 240 ? Math.ceil((calcState.durationSec - 240) / 30) : 0;
+      const extraTimeUnits = calcState.durationSec > 240 ? Math.ceil((calcState.durationSec - 240) / 30) : 0;
 
       let typeDisplay = "";
       let basePrice = 0;
-      let extraPerUnit = 0;
+      let extraTimePerUnit = 0;
+      let extraMemberTotal = 0;
       let daysText = "";
       let formOptionValue = "";
 
       if (calcState.type === "TYPE_A") {
         typeDisplay = "TYPE A";
         basePrice = 45000;
-        extraPerUnit = 5000;
+        extraTimePerUnit = 5000;
         daysText = "5일";
         formOptionValue = "TYPE A (45,000원 / 작업기간 5일)";
+        memberExtraRow.style.display = "none";
       } else if (calcState.type === "TYPE_B") {
-        const isThreePlus = calcState.headcount === "3_PLUS";
-        typeDisplay = isThreePlus ? "TYPE B (3인 이상)" : "TYPE B (1~2인)";
-        basePrice = isThreePlus ? 225000 : 175000;
-        extraPerUnit = 10000;
+        extraTimePerUnit = 10000;
         daysText = "14일";
-        formOptionValue = isThreePlus
-          ? "TYPE B - 3인 이상 (225,000원 / 작업기간 14일)"
-          : "TYPE B - 1~2인 (175,000원 / 작업기간 14일)";
+        if (calcState.headcount === "SOLO_DUET") {
+          typeDisplay = "TYPE B (개인/듀엣)";
+          basePrice = 175000;
+          formOptionValue = "TYPE B - 개인/듀엣 (175,000원 / 작업기간 14일)";
+          memberExtraRow.style.display = "none";
+        } else if (calcState.headcount === "GROUP") {
+          typeDisplay = "TYPE B (단체곡)";
+          basePrice = 225000;
+          formOptionValue = "TYPE B - 단체곡 (225,000원 / 작업기간 14일)";
+          memberExtraRow.style.display = "none";
+        } else {
+          const extraPeople = calcState.memberCount - 4;
+          typeDisplay = `TYPE B (단체곡 · ${calcState.memberCount}인)`;
+          basePrice = 225000;
+          extraMemberTotal = extraPeople * 10000;
+          formOptionValue = "TYPE B - 단체곡 4인 초과";
+          memberExtraRow.style.display = "flex";
+          document.getElementById("resMemberExtraPrice").textContent = `${calcState.memberCount}인 (+${formatKRW(extraMemberTotal)})`;
+        }
       } else if (calcState.type === "FULL") {
-        const isThreePlus = calcState.headcount === "3_PLUS";
-        typeDisplay = isThreePlus ? "FULL QUALITY (3인 이상)" : "FULL QUALITY (1~2인)";
-        basePrice = isThreePlus ? 300000 : 225000;
-        extraPerUnit = 20000;
+        extraTimePerUnit = 20000;
         daysText = "30일";
-        formOptionValue = isThreePlus
-          ? "FULL QUALITY - 3인 이상 (300,000원 / 작업기간 30일)"
-          : "FULL QUALITY - 1~2인 (225,000원 / 작업기간 30일)";
+        if (calcState.headcount === "SOLO_DUET") {
+          typeDisplay = "FULL QUALITY (개인/듀엣)";
+          basePrice = 225000;
+          formOptionValue = "FULL QUALITY - 개인/듀엣 (225,000원 / 작업기간 30일)";
+          memberExtraRow.style.display = "none";
+        } else if (calcState.headcount === "GROUP") {
+          typeDisplay = "FULL QUALITY (단체곡)";
+          basePrice = 300000;
+          formOptionValue = "FULL QUALITY - 단체곡 (300,000원 / 작업기간 30일)";
+          memberExtraRow.style.display = "none";
+        } else {
+          const extraPeople = calcState.memberCount - 4;
+          typeDisplay = `FULL QUALITY (단체곡 · ${calcState.memberCount}인)`;
+          basePrice = 300000;
+          extraMemberTotal = extraPeople * 20000;
+          formOptionValue = "FULL QUALITY - 단체곡 4인 초과";
+          memberExtraRow.style.display = "flex";
+          document.getElementById("resMemberExtraPrice").textContent = `${calcState.memberCount}인 (+${formatKRW(extraMemberTotal)})`;
+        }
       } else if (calcState.type === "COPY") {
-        typeDisplay = "원본 카피";
         daysText = "협의 후 안내";
         formOptionValue = "원본 카피 (별도 문의)";
+        memberExtraRow.style.display = "none";
+        if (calcState.headcount === "SOLO_DUET") {
+          typeDisplay = "원본 카피 (개인/듀엣)";
+        } else if (calcState.headcount === "GROUP") {
+          typeDisplay = "원본 카피 (단체곡)";
+        } else {
+          typeDisplay = `원본 카피 (단체곡 · ${calcState.memberCount}인)`;
+        }
       }
 
       document.getElementById("resTypeName").textContent = typeDisplay;
@@ -1796,16 +1959,16 @@
         document.getElementById("resTotalPrice").textContent = "별도 문의";
         document.getElementById("syncStatusText").textContent = `${typeDisplay} / ${timeStr} (별도 문의)`;
       } else {
-        const extraTotal = extraUnits * extraPerUnit;
-        const grandTotal = basePrice + extraTotal;
+        const extraTimeTotal = extraTimeUnits * extraTimePerUnit;
+        const grandTotal = basePrice + extraMemberTotal + extraTimeTotal;
 
         document.getElementById("resBasePrice").textContent = formatKRW(basePrice);
-        document.getElementById("resExtraPrice").textContent = `${timeStr} (+${formatKRW(extraTotal)})`;
+        document.getElementById("resExtraPrice").textContent = `${timeStr} (+${formatKRW(extraTimeTotal)})`;
         document.getElementById("resTotalPrice").textContent = formatKRW(grandTotal);
         document.getElementById("syncStatusText").textContent = `${typeDisplay} / ${timeStr} (예상 ${formatKRW(grandTotal)})`;
       }
 
-      return { formOptionValue, timeStr };
+      return { formOptionValue, typeDisplay, timeStr };
     }
 
     function selectTypeAndScroll(typeKey) {
@@ -1822,12 +1985,53 @@
     /* ==========================================================================
        4. 신청양식 연동 & 클립보드 복사
        ========================================================================== */
-    function applyCalcToForm(shouldScroll) {
-      const { formOptionValue, timeStr } = calculateEstimate();
+    function handleFormTypeChange() {
       const selectEl = document.getElementById("inputType");
+      const memberWrap = document.getElementById("formMemberCountWrap");
+      if (!selectEl || !memberWrap) return;
+
+      const isOver4 = selectEl.value === "TYPE B - 단체곡 4인 초과" || selectEl.value === "FULL QUALITY - 단체곡 4인 초과";
+      memberWrap.style.display = isOver4 ? "block" : "none";
+      syncFormMemberLabel();
+    }
+
+    function syncFormMemberLabel() {
+      const selectEl = document.getElementById("inputType");
+      const memberSelect = document.getElementById("inputMemberCount");
+      if (!selectEl || !memberSelect) return;
+
+      const count = parseInt(memberSelect.value, 10) || 5;
+      const typeBOverOpt = Array.from(selectEl.options).find(opt => opt.value === "TYPE B - 단체곡 4인 초과");
+      const fullOverOpt = Array.from(selectEl.options).find(opt => opt.value === "FULL QUALITY - 단체곡 4인 초과");
+
+      if (typeBOverOpt) {
+        const extraCost = (count - 4) * 10000;
+        typeBOverOpt.textContent = `TYPE B - 단체곡 ${count}인 (${(225000 + extraCost).toLocaleString("ko-KR")}원 / 작업기간 14일)`;
+      }
+      if (fullOverOpt) {
+        const extraCost = (count - 4) * 20000;
+        fullOverOpt.textContent = `FULL QUALITY - 단체곡 ${count}인 (${(300000 + extraCost).toLocaleString("ko-KR")}원 / 작업기간 30일)`;
+      }
+    }
+
+    function applyCalcToForm(shouldScroll) {
+      const { formOptionValue, typeDisplay, timeStr } = calculateEstimate();
+      const selectEl = document.getElementById("inputType");
+      const memberSelect = document.getElementById("inputMemberCount");
       const lengthEl = document.getElementById("inputLength");
 
-      if (selectEl) selectEl.value = formOptionValue;
+      if (selectEl) {
+        selectEl.value = formOptionValue;
+        if (memberSelect) {
+          memberSelect.value = String(calcState.memberCount);
+        }
+        handleFormTypeChange();
+
+        const selectedOpt = selectEl.options[selectEl.selectedIndex];
+        if (selectedOpt && formOptionValue === "원본 카피 (별도 문의)") {
+          selectedOpt.textContent = `${typeDisplay} (별도 문의)`;
+        }
+      }
       if (lengthEl) lengthEl.value = timeStr;
 
       showToast("견적 계산기 선택값이 신청양식에 반영되었습니다!");
@@ -1851,7 +2055,15 @@
 
     function copyApplicationForm() {
       const channel = document.getElementById("inputChannel").value.trim() || "(미입력)";
-      const type = document.getElementById("inputType").value;
+      const selectEl = document.getElementById("inputType");
+      const memberSelect = document.getElementById("inputMemberCount");
+      let type = selectEl.options[selectEl.selectedIndex]?.textContent || selectEl.value;
+
+      if (selectEl.value === "TYPE B - 단체곡 4인 초과" || selectEl.value === "FULL QUALITY - 단체곡 4인 초과") {
+        syncFormMemberLabel();
+        type = selectEl.options[selectEl.selectedIndex]?.textContent || type;
+      }
+
       const length = document.getElementById("inputLength").value.trim() || "4분 00초";
       const songUrl = document.getElementById("inputSongUrl").value.trim() || "(미입력)";
       const ref = document.getElementById("inputRef").value.trim() || "(미입력)";
@@ -1892,6 +2104,9 @@
       document.getElementById("inputLineup").value = "";
       document.getElementById("inputLength").value = "4분 00초";
       document.getElementById("inputType").selectedIndex = 0;
+      const memberSelect = document.getElementById("inputMemberCount");
+      if (memberSelect) memberSelect.value = "5";
+      handleFormTypeChange();
 
       const langBtns = document.querySelectorAll("#langToggleGroup .lang-btn");
       langBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-lang") === "한국어"));
@@ -1914,31 +2129,12 @@
     /* ==========================================================================
        5. 초기화 실행 (GitHub Pages / 로컬 / iframe 환경 모두 즉시 동작 보장)
        ========================================================================== */
-    function initPage() {
-      renderPortfolio();
-      setupPortfolioFilters();
-      initDurationDropdown();
-      setupCalculatorControls();
-      setupLanguageToggle();
-      calculateEstimate();
-      notifyParentHeight();
-    }
+    function setupScrollSpy() {
+      const sectionIds = ["intro", "portfolio", "pricing", "calculator", "notice", "apply"];
+      const navLinks = document.querySelectorAll("#topNavLinks a");
 
-    function notifyParentHeight() {
-      if (window.parent && window.parent !== window) {
-        const height = document.documentElement.scrollHeight;
-        window.parent.postMessage({ type: "setHeight", height: height }, "*");
-      }
-    }
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 140;
+        let currentSectionId = "intro";
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initPage);
-    } else {
-      initPage();
-    }
-
-    window.addEventListener("load", notifyParentHeight);
-    window.addEventListener("resize", notifyParentHeight);
-  </script>
-</body>
-</html>
+        // 페이지 맨 아래에 도달
