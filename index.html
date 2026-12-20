@@ -9,24 +9,53 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       1. 컬러 팔레트 & 디자인 토큰 (#F2F2ED, #7CD5C7, #118AB2, #464B71)
+       1. 컬러 팔레트 & 디자인 토큰 (Light / Ivory & Navy-Blue Theme)
        ========================================================================== */
     :root {
       --bg-base: #F2F2ED;
       --bg-card: #FFFFFF;
-      --bg-subtle: #EAEAE4;
-      --text-primary: #464B71;
-      --text-secondary: #5C6285;
-      --text-muted: #7C82A1;
+      --bg-subtle: #E7E7E0;
       --accent-blue: #118AB2;
       --accent-blue-hover: #0E7394;
-      --accent-mint: #7CD5C7;
-      --accent-mint-soft: #E5F6F3;
       --accent-navy: #464B71;
+      --accent-mint: #7CD5C7;
+      --accent-mint-soft: rgba(124, 213, 199, 0.22);
+      --text-primary: #222638;
+      --text-secondary: #5A5F7D;
+      --text-muted: #7C819D;
       --border-color: #DCDCD4;
-      --radius-lg: 18px;
-      --radius-md: 12px;
       --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    /* ==========================================================================
+       2. 상단 네비게이션 (일반 브라우저 · 미리보기 · 아트머그 모두 최상단 고정)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(242, 242, 237, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 10px rgba(70, 75, 113, 0.06);
+      transition: transform 0.12s ease-out;
+    }
+
+    /* 부모 창 스크롤 동기화 신호를 받는 외부 임베드(아트머그 등) 전용 보정 */
+    html.has-parent-scroll .navbar {
+      position: sticky;
+      position: -webkit-sticky;
+      top: 0;
+    }
+
+    html.has-parent-scroll .intro-section {
+      margin-top: 0;
     }
 
     * {
@@ -37,7 +66,7 @@
 
     html {
       scroll-behavior: smooth;
-      overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
     }
 
@@ -48,7 +77,7 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       -webkit-text-size-adjust: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
       min-width: 320px;
     }
@@ -63,22 +92,8 @@
     }
 
     /* ==========================================================================
-       2. 상단 네비게이션 (스크롤 시에도 항상 화면 최상단 고정 + 버튼 크기 통일)
+       2-1. 상단 네비게이션 내부 레이아웃
        ========================================================================== */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      width: 100%;
-      z-index: 1000;
-      background-color: rgba(242, 242, 237, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-color);
-      box-shadow: 0 2px 10px rgba(70, 75, 113, 0.06);
-    }
-
     .nav-container {
       max-width: 1120px;
       margin: 0 auto;
@@ -95,6 +110,60 @@
       font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--accent-navy);
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--accent-navy);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .mobile-menu-toggle:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--accent-blue);
+    }
+
+    .hamburger-bars {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      width: 18px;
+      height: 18px;
+    }
+
+    .hamburger-bars span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background-color: var(--accent-navy);
+      border-radius: 2px;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .mobile-menu-toggle.is-open .hamburger-bars span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.is-open .hamburger-bars span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-menu-toggle.is-open .hamburger-bars span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
     }
 
     .nav-links {
@@ -119,34 +188,6 @@
       border-radius: var(--radius-sm);
       white-space: nowrap;
       transition: background-color 0.2s, color 0.2s;
-    }
-
-    @media (max-width: 768px) {
-      .nav-container {
-        padding: 10px 16px;
-        gap: 8px;
-      }
-
-      .nav-links {
-        width: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 2px;
-      }
-
-      .nav-links::-webkit-scrollbar {
-        display: none;
-      }
-
-      .nav-links a {
-        min-width: 82px;
-        height: 34px;
-        font-size: 12.5px;
-        padding: 0 10px;
-        flex-shrink: 0;
-      }
     }
 
     .nav-links a:hover {
@@ -232,8 +273,9 @@
       position: relative;
       width: 100%;
       aspect-ratio: 1920 / 700;
-      min-height: 460px;
-      max-height: 700px;
+      min-height: 0;
+      max-height: none;
+      margin-top: 64px;
       padding: 0;
       display: flex;
       align-items: center;
@@ -305,7 +347,11 @@
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 40px 24px 56px;
+      padding: 24px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .slider-nav-btn {
@@ -471,6 +517,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       min-width: 108px;
       height: 38px;
       padding: 0 16px;
@@ -503,159 +550,6 @@
       gap: 20px;
     }
 
-    @media (max-width: 900px) {
-      .portfolio-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 768px) {
-      .portfolio-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-
-      section {
-        padding: 40px 0;
-        scroll-margin-top: 86px;
-      }
-
-      .container {
-        padding: 0 14px;
-      }
-
-      .section-header {
-        margin-bottom: 18px;
-      }
-
-      .section-title {
-        font-size: 21px;
-        word-break: keep-all;
-      }
-
-      .section-desc {
-        font-size: 13px;
-        word-break: keep-all;
-      }
-
-      .notice-warning-pill {
-        font-size: 12px;
-        padding: 6px 10px;
-        word-break: keep-all;
-      }
-
-      .intro-section {
-        aspect-ratio: 16 / 9;
-        min-height: 280px;
-        max-height: 380px;
-        padding: 0;
-      }
-
-      .intro-overlay-content {
-        padding: 28px 16px 40px;
-      }
-
-      .slider-nav-btn {
-        width: 30px;
-        height: 30px;
-        font-size: 15px;
-      }
-
-      .slider-prev {
-        left: 8px;
-      }
-
-      .slider-next {
-        right: 8px;
-      }
-
-      .slider-dots {
-        bottom: 10px;
-        gap: 5px;
-        padding: 4px 9px;
-      }
-
-      .slider-dot {
-        width: 6px;
-        height: 6px;
-      }
-
-      .slider-dot.active {
-        width: 16px;
-      }
-
-      .intro-title {
-        font-size: 20px;
-        margin-bottom: 16px;
-        word-break: keep-all;
-        padding: 0 14px;
-      }
-
-      .intro-actions {
-        flex-direction: row;
-        justify-content: center;
-        width: 100%;
-        max-width: 340px;
-        margin: 0 auto;
-        gap: 8px;
-      }
-
-      .intro-actions .btn-primary,
-      .intro-actions .btn-secondary {
-        flex: 1;
-        width: auto;
-        font-size: 12.5px;
-        padding: 10px 10px;
-        white-space: nowrap;
-      }
-
-      .portfolio-toolbar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }
-
-      .latest-guide {
-        justify-content: center;
-        text-align: center;
-        font-size: 12px;
-      }
-
-      .filter-group {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-      }
-
-      .filter-group .filter-btn[data-filter="ALL"] {
-        grid-column: span 3;
-      }
-
-      .filter-btn {
-        min-width: 0;
-        width: 100%;
-        height: 36px;
-        font-size: 12px;
-        padding: 0 8px;
-      }
-
-      .portfolio-body {
-        padding: 10px 10px;
-      }
-
-      .portfolio-title {
-        font-size: 12.5px;
-        line-height: 1.38;
-      }
-
-      .play-circle {
-        width: 34px;
-        height: 34px;
-        font-size: 13px;
-      }
-    }
-
     .portfolio-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -686,6 +580,47 @@
       object-fit: cover;
       display: block;
       transition: transform 0.3s ease;
+    }
+
+    .thumb-type-badges {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .thumb-type-badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      color: #FFFFFF;
+      background-color: rgba(24, 27, 40, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .thumb-type-badge.badge-full {
+      background-color: rgba(17, 138, 178, 0.92);
+      border-color: rgba(124, 213, 199, 0.55);
+    }
+
+    .thumb-type-badge.badge-type-b {
+      background-color: rgba(70, 75, 113, 0.92);
+    }
+
+    .thumb-type-badge.badge-copy {
+      background-color: rgba(34, 38, 56, 0.9);
+      color: var(--accent-mint);
+      border-color: rgba(124, 213, 199, 0.45);
     }
 
     .portfolio-card:hover .thumb-wrap img {
@@ -766,91 +701,6 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
-    }
-
-    @media (max-width: 980px) {
-      .price-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 768px) {
-      .price-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-
-      .price-notice-banner {
-        padding: 10px 12px;
-        margin-bottom: 14px;
-        word-break: keep-all;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 3px;
-      }
-
-      .price-notice-banner strong,
-      .price-notice-banner span {
-        font-size: 12px;
-        line-height: 1.4;
-      }
-
-      .price-card {
-        padding: 12px 14px;
-        border-radius: var(--radius-md);
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-      }
-
-      .price-card > div:first-child {
-        flex: 1;
-        min-width: 0;
-      }
-
-      .type-badge {
-        font-size: 11px;
-        padding: 4px 8px;
-        margin-bottom: 6px;
-      }
-
-      .type-price {
-        min-height: auto;
-        font-size: 15px;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: flex-start;
-        gap: 4px;
-        padding-left: 0;
-        margin-bottom: 6px;
-        padding-bottom: 6px;
-      }
-
-      .type-price .price-or {
-        font-size: 11.5px;
-        margin-right: 2px;
-      }
-
-      .type-features {
-        font-size: 11.5px;
-        gap: 3px;
-        margin-bottom: 0;
-        word-break: keep-all;
-      }
-
-      .type-features li {
-        gap: 5px;
-      }
-
-      .type-select-link {
-        width: auto;
-        flex-shrink: 0;
-        padding: 8px 10px;
-        font-size: 11px;
-        white-space: nowrap;
-      }
     }
 
     .price-card {
@@ -965,223 +815,6 @@
       align-items: start;
     }
 
-    @media (max-width: 860px) {
-      .calc-wrapper {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .calc-panel,
-      .result-panel,
-      .notice-box,
-      .form-card {
-        padding: 15px 13px;
-        border-radius: var(--radius-md);
-      }
-
-      .calc-step {
-        margin-bottom: 14px;
-      }
-
-      .calc-label {
-        font-size: 12.5px;
-        margin-bottom: 7px;
-      }
-
-      .type-radio-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 7px;
-      }
-
-      .type-option-btn {
-        padding: 9px 10px;
-        border-radius: var(--radius-sm);
-      }
-
-      .type-option-btn .opt-title {
-        font-size: 13px;
-      }
-
-      .type-option-btn .opt-sub {
-        font-size: 10.5px;
-        line-height: 1.3;
-      }
-
-      .headcount-box {
-        padding: 11px;
-        margin-bottom: 14px;
-      }
-
-      .headcount-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-      }
-
-      .headcount-btn {
-        padding: 8px 6px;
-        font-size: 11.5px;
-      }
-
-      .dropdown-trigger {
-        padding: 10px 12px;
-        font-size: 13px;
-        border-radius: var(--radius-sm);
-      }
-
-      .dropdown-item {
-        padding: 9px 12px;
-        font-size: 13px;
-      }
-
-      .result-badge {
-        font-size: 10.5px;
-        padding: 3px 8px;
-        margin-bottom: 8px;
-      }
-
-      .result-row {
-        padding: 8px 0;
-        gap: 10px;
-        font-size: 12.5px;
-      }
-
-      .result-row strong {
-        font-size: 13px;
-        text-align: right;
-      }
-
-      .result-total-box {
-        margin-top: 12px;
-        padding-top: 10px;
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-      }
-
-      .result-total-label {
-        font-size: 12.5px;
-        margin-bottom: 0;
-      }
-
-      .result-total-price {
-        font-size: 22px;
-      }
-
-      .result-disclaimer {
-        margin-top: 10px;
-        font-size: 11px;
-        line-height: 1.4;
-      }
-
-      .btn-apply-calc {
-        margin-top: 12px;
-        padding: 11px;
-        font-size: 13px;
-      }
-
-      .notice-list {
-        gap: 8px;
-      }
-
-      .notice-list li {
-        gap: 8px;
-        font-size: 12.5px;
-        line-height: 1.45;
-        padding-bottom: 8px;
-        word-break: keep-all;
-      }
-
-      .notice-num {
-        min-width: 19px;
-        height: 19px;
-        font-size: 11px;
-      }
-
-      .sync-banner {
-        padding: 10px 12px;
-        margin-bottom: 14px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-      }
-
-      .sync-banner-text {
-        font-size: 12px;
-      }
-
-      .form-grid-2 {
-        gap: 12px;
-        margin-bottom: 12px;
-      }
-
-      .form-group {
-        margin-bottom: 12px;
-      }
-
-      .form-label {
-        font-size: 12px;
-        margin-bottom: 5px;
-      }
-
-      .form-control {
-        padding: 9px 11px;
-        font-size: 16px;
-        border-radius: var(--radius-sm);
-      }
-
-      textarea.form-control {
-        min-height: 76px;
-      }
-
-      .lang-btn {
-        padding: 9px;
-        font-size: 13px;
-        border-radius: var(--radius-sm);
-      }
-
-      .btn-sync-load {
-        width: 100%;
-        padding: 9px 12px;
-        font-size: 12px;
-      }
-
-      .form-actions {
-        flex-direction: column;
-        gap: 8px;
-        margin-top: 16px;
-      }
-
-      .btn-copy-submit,
-      .btn-reset-form {
-        width: 100%;
-        padding: 12px 16px;
-        font-size: 13.5px;
-      }
-
-      .modal-backdrop {
-        padding: 12px;
-      }
-
-      .modal-header {
-        padding: 12px 14px;
-      }
-
-      .modal-title {
-        font-size: 13.5px;
-        padding-right: 8px;
-      }
-
-      .toast-msg {
-        width: calc(100% - 32px);
-        max-width: 400px;
-        text-align: center;
-        font-size: 13px;
-        padding: 12px 16px;
-      }
-    }
-
     .calc-panel {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -1209,12 +842,6 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-    }
-
-    @media (max-width: 480px) {
-      .type-radio-grid {
-        grid-template-columns: 1fr;
-      }
     }
 
     .type-option-btn {
@@ -1266,12 +893,6 @@
       gap: 10px;
     }
 
-    @media (max-width: 480px) {
-      .headcount-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .headcount-btn {
       padding: 12px 10px;
       border-radius: var(--radius-sm);
@@ -1280,6 +901,7 @@
       color: var(--accent-navy);
       font-size: 13px;
       font-weight: 700;
+      line-height: 1.3;
       cursor: pointer;
       transition: all 0.18s;
     }
@@ -1288,6 +910,10 @@
       background-color: var(--accent-blue);
       border-color: var(--accent-blue);
       color: #FFFFFF;
+    }
+
+    .hc-group-sub {
+      display: inline;
     }
 
     .extra-members-wrap {
@@ -1574,12 +1200,6 @@
       margin-bottom: 18px;
     }
 
-    @media (max-width: 680px) {
-      .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .form-group {
       margin-bottom: 18px;
     }
@@ -1616,6 +1236,18 @@
     textarea.form-control {
       min-height: 96px;
       resize: vertical;
+    }
+
+    .form-card .dropdown-trigger {
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 400;
+      border-width: 1px;
+    }
+
+    .form-card .dropdown-item {
+      font-size: 14px;
+      font-weight: 400;
     }
 
     .lang-toggle-group {
@@ -1683,6 +1315,47 @@
       color: var(--accent-navy);
     }
 
+    /* 신청 양식 내 선택 타입 가격/작업기간 안내 박스 */
+    .form-type-summary {
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 24px;
+      font-size: 13.5px;
+      color: var(--accent-navy);
+    }
+
+    .form-type-summary-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-type-summary-label {
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .form-type-summary-value {
+      color: var(--accent-blue);
+      font-weight: 800;
+    }
+
+    .form-type-summary-note {
+      width: 100%;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-color);
+    }
+
     /* ==========================================================================
        10. 모달 & 토스트 메시지
        ========================================================================== */
@@ -1702,11 +1375,12 @@
     }
 
     .modal-dialog {
-      width: 100%;
-      max-width: 840px;
+      width: min(92vw, 860px);
+      max-width: 860px;
       background-color: var(--bg-card);
       border-radius: var(--radius-lg);
       overflow: hidden;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
     }
 
     .modal-header {
@@ -1721,6 +1395,10 @@
       font-size: 15px;
       font-weight: 800;
       color: var(--accent-navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 12px;
     }
 
     .modal-close {
@@ -1731,6 +1409,7 @@
       cursor: pointer;
       line-height: 1;
       padding: 4px;
+      flex-shrink: 0;
     }
 
     .modal-video-wrap {
@@ -1741,9 +1420,12 @@
     }
 
     .modal-video-wrap iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: none;
+      display: block;
     }
 
     .modal-footer {
@@ -1780,6 +1462,769 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* ==========================================================================
+       11. 반응형 레이아웃 (태블릿: 768px~1023px / 모바일: 767px 이하)
+       - 데스크톱(1024px 이상)은 위 기본 스타일을 100% 그대로 유지합니다.
+       ========================================================================== */
+
+    /* [태블릿 환경: 768px ~ 1023px] */
+    @media (max-width: 1023px) and (min-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .nav-container {
+        padding: 12px 24px;
+      }
+
+      .nav-links a {
+        min-width: 78px;
+        padding: 0 10px;
+        font-size: 12.5px;
+      }
+
+      .intro-section {
+        aspect-ratio: 1920 / 700;
+        min-height: 0;
+        max-height: none;
+        margin-top: 60px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .price-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .calc-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* [모바일 환경: 767px 이하 — 세로 스크롤 축소 & 2열 고밀도 배치] */
+    @media (max-width: 767px) {
+      /* 1. 전체 여백 & 섹션 수직 간격 압축 */
+      .container {
+        padding: 0 16px;
+      }
+
+      section {
+        padding: 28px 0;
+      }
+
+      .section-header {
+        margin-bottom: 14px;
+      }
+
+      .section-eyebrow {
+        font-size: 10.5px;
+        margin-bottom: 2px;
+      }
+
+      .section-title {
+        font-size: clamp(20px, 5.4vw, 23px);
+        line-height: 1.25;
+        word-break: keep-all;
+      }
+
+      .section-desc {
+        font-size: 12.5px;
+        line-height: 1.45;
+        margin-top: 4px;
+        word-break: keep-all;
+      }
+
+      .notice-warning-pill {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 12px;
+        padding: 6px 10px;
+        margin-top: 8px;
+        word-break: keep-all;
+      }
+
+      /* 2. 모바일 헤더 & 슬림 햄버거 메뉴 */
+      .nav-container {
+        padding: 8px 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        font-size: 18px;
+        min-height: 36px;
+      }
+
+      .mobile-menu-toggle {
+        display: inline-flex;
+        width: 36px;
+        height: 36px;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        padding-top: 8px;
+        margin-top: 6px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .nav-links.is-open {
+        display: grid;
+      }
+
+      .nav-links a {
+        width: 100%;
+        min-width: 0;
+        height: 38px;
+        justify-content: center;
+        padding: 0 10px;
+        font-size: 13px;
+        border-radius: var(--radius-sm);
+      }
+
+      /* 3. 메인 인트로 화면 (이전 모바일 화면비 복원 & 제목·버튼 정중앙 배치) */
+      .intro-section {
+        aspect-ratio: auto;
+        min-height: 230px;
+        max-height: none;
+        margin-top: 52px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .intro-slide img {
+        object-position: center center;
+      }
+
+      .intro-bg-dim {
+        background: linear-gradient(
+          180deg,
+          rgba(16, 19, 30, 0.44) 0%,
+          rgba(16, 19, 30, 0.58) 50%,
+          rgba(16, 19, 30, 0.68) 100%
+        );
+      }
+
+      .intro-overlay-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 42px 44px;
+        margin: 0 auto;
+      }
+
+      .intro-title {
+        font-size: clamp(18px, 5vw, 23px);
+        line-height: 1.32;
+        margin-bottom: 16px;
+        word-break: keep-all;
+      }
+
+      .intro-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        width: auto;
+        max-width: 100%;
+        margin: 0 auto;
+        gap: 8px;
+      }
+
+      .intro-actions .btn-primary,
+      .intro-actions .btn-secondary {
+        width: auto;
+        min-height: 32px;
+        padding: 6px 12px;
+        font-size: 11px;
+        border-radius: 8px;
+        white-space: nowrap;
+      }
+
+      .slider-nav-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
+      }
+
+      .slider-prev {
+        left: 8px;
+      }
+
+      .slider-next {
+        right: 8px;
+      }
+
+      .slider-dots {
+        bottom: 10px;
+        gap: 5px;
+        padding: 4px 9px;
+      }
+
+      .slider-dot {
+        width: 5px;
+        height: 5px;
+      }
+
+      .slider-dot.active {
+        width: 14px;
+      }
+
+      /* 4. 포트폴리오 (360px 포함 모든 모바일 2열 그리드 유지) */
+      .portfolio-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .latest-guide {
+        justify-content: center;
+        text-align: center;
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      .filter-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .filter-btn {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        min-height: 38px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        font-size: clamp(9.5px, 2.5vw, 11px);
+        line-height: 1.15;
+        padding: 4px 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-align: center;
+        letter-spacing: -0.03em;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .portfolio-card {
+        border-radius: 10px;
+      }
+
+      .portfolio-card:hover {
+        transform: none;
+      }
+
+      .thumb-wrap {
+        aspect-ratio: 16 / 9;
+      }
+
+      .portfolio-body {
+        padding: 8px 9px;
+      }
+
+      .portfolio-title {
+        font-size: 12px;
+        line-height: 1.35;
+        -webkit-line-clamp: 2;
+      }
+
+      .play-badge {
+        opacity: 1;
+        background-color: rgba(20, 24, 36, 0.14);
+      }
+
+      .play-circle {
+        width: 30px;
+        height: 30px;
+        font-size: 11px;
+      }
+
+      .thumb-type-badges {
+        top: 5px;
+        right: 5px;
+        gap: 3px;
+      }
+
+      .thumb-type-badge {
+        padding: 2px 5px;
+        font-size: 9px;
+        border-radius: 4px;
+      }
+
+      /* 5. 가격 및 제작 타입 (2열 컴팩트 그리드로 한눈에 비교 & 스크롤 대폭 축소) */
+      .price-notice-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        word-break: keep-all;
+      }
+
+      .price-notice-banner strong {
+        font-size: 12.5px;
+        line-height: 1.38;
+      }
+
+      .price-notice-banner span {
+        font-size: 12px;
+        line-height: 1.38;
+      }
+
+      .price-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .price-card {
+        padding: 13px 12px;
+        border-radius: var(--radius-md);
+      }
+
+      .type-badge {
+        font-size: 11.5px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        margin-bottom: 8px;
+      }
+
+      .type-price {
+        min-height: 44px;
+        font-size: 16px;
+        line-height: 1.25;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 1px;
+        padding-left: 0;
+        margin-bottom: 9px;
+        padding-bottom: 9px;
+      }
+
+      .type-price .price-or {
+        font-size: 11.5px;
+        margin-right: 3px;
+      }
+
+      .type-features {
+        font-size: 11.5px;
+        line-height: 1.4;
+        gap: 4px;
+        margin-bottom: 10px;
+        word-break: keep-all;
+      }
+
+      .type-features li {
+        gap: 5px;
+        letter-spacing: -0.03em;
+      }
+
+      .type-features li .feature-line {
+        white-space: nowrap;
+      }
+
+      .type-select-link {
+        min-height: 34px;
+        padding: 7px 6px;
+        font-size: 11.5px;
+      }
+
+      /* 6. 견적 계산기 (컴팩트 2열 옵션 & 요약 패널 높이 최소화) */
+      .calc-wrapper {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .calc-panel,
+      .result-panel {
+        padding: 15px 14px;
+        border-radius: var(--radius-md);
+      }
+
+      .calc-step {
+        margin-bottom: 14px;
+      }
+
+      .calc-label {
+        font-size: 12.5px;
+        margin-bottom: 7px;
+        word-break: keep-all;
+      }
+
+      .type-radio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+      }
+
+      .type-option-btn {
+        min-height: 46px;
+        padding: 9px 10px;
+        border-radius: 9px;
+      }
+
+      .type-option-btn .opt-title {
+        font-size: 13px;
+      }
+
+      .type-option-btn .opt-sub {
+        font-size: 10.5px;
+        line-height: 1.3;
+        margin-top: 2px;
+      }
+
+      .headcount-box {
+        padding: 10px 11px;
+        margin-bottom: 14px;
+      }
+
+      .headcount-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .headcount-btn {
+        min-height: 36px;
+        padding: 7px 4px;
+        font-size: 11.5px;
+      }
+
+      .hc-group-sub {
+        display: block;
+      }
+
+      .extra-members-wrap {
+        margin-top: 9px;
+        padding-top: 9px;
+      }
+
+      .extra-members-label {
+        font-size: 11.5px;
+        margin-bottom: 6px;
+      }
+
+      .dropdown-trigger {
+        min-height: 40px;
+        padding: 9px 12px;
+        font-size: 13px;
+        border-radius: 9px;
+      }
+
+      .dropdown-item {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+
+      .result-badge {
+        font-size: 10.5px;
+        padding: 3px 8px;
+        margin-bottom: 8px;
+      }
+
+      .result-row {
+        padding: 7px 0;
+        gap: 10px;
+        font-size: 12.5px;
+      }
+
+      .result-row strong {
+        font-size: 13px;
+        text-align: right;
+        word-break: keep-all;
+      }
+
+      .result-total-box {
+        margin-top: 10px;
+        padding-top: 10px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .result-total-label {
+        font-size: 12.5px;
+        margin-bottom: 0;
+      }
+
+      .result-total-price {
+        font-size: 22px;
+      }
+
+      .result-disclaimer {
+        margin-top: 8px;
+        font-size: 11px;
+        line-height: 1.4;
+        word-break: keep-all;
+      }
+
+      .btn-apply-calc {
+        min-height: 42px;
+        margin-top: 12px;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+
+      /* 7. 필독사항 (전체 내용 유지하면서 여백·줄간격 최적화) */
+      .notice-box {
+        padding: 15px 14px;
+        border-radius: var(--radius-md);
+      }
+
+      .notice-list {
+        gap: 8px;
+      }
+
+      .notice-list li {
+        gap: 8px;
+        font-size: 12.5px;
+        line-height: 1.48;
+        padding-bottom: 8px;
+        word-break: keep-all;
+      }
+
+      .notice-num {
+        min-width: 19px;
+        height: 19px;
+        font-size: 11px;
+        margin-top: 1px;
+      }
+
+      /* 8. 신청 양식 (입력창·placeholder 글씨 12.5px 축소 및 슬림 높이 적용) */
+      .form-card {
+        padding: 15px 14px;
+        border-radius: var(--radius-md);
+      }
+
+      .sync-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 11px;
+        margin-bottom: 12px;
+      }
+
+      .sync-banner-text {
+        font-size: 11.5px;
+        line-height: 1.38;
+        word-break: keep-all;
+      }
+
+      .btn-sync-load {
+        width: auto;
+        flex-shrink: 0;
+        min-height: 32px;
+        padding: 6px 10px;
+        font-size: 11.5px;
+        white-space: nowrap;
+      }
+
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .form-group {
+        margin-bottom: 10px;
+      }
+
+      .form-label {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      .form-control {
+        min-height: 38px;
+        padding: 8px 11px;
+        font-size: 12.5px;
+        line-height: 1.4;
+        border-radius: 9px;
+      }
+
+      .form-control::placeholder {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      textarea.form-control {
+        min-height: 68px;
+        padding: 8px 11px;
+        font-size: 12.5px;
+        line-height: 1.42;
+      }
+
+      .form-card .dropdown-trigger {
+        min-height: 38px;
+        padding: 8px 11px;
+        font-size: 12.5px;
+        font-weight: 400;
+        line-height: 1.4;
+        border-radius: 9px;
+      }
+
+      .form-card .dropdown-item {
+        min-height: 36px;
+        padding: 8px 11px;
+        font-size: 12.5px;
+        font-weight: 400;
+      }
+
+      .lang-toggle-group {
+        gap: 8px;
+      }
+
+      .lang-btn {
+        min-height: 38px;
+        padding: 8px;
+        font-size: 12.5px;
+        border-radius: 9px;
+      }
+
+      .form-actions {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .btn-copy-submit {
+        width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        padding: 10px 14px;
+        font-size: 13.5px;
+      }
+
+      .btn-reset-form {
+        width: auto;
+        min-width: 72px;
+        min-height: 42px;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+
+      .form-type-summary {
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        gap: 6px 14px;
+        font-size: 12px;
+        border-radius: 9px;
+      }
+
+      .form-type-summary-note {
+        display: none !important;
+      }
+
+      /* 9. 모달 & 토스트 */
+      .modal-backdrop {
+        padding: 12px;
+      }
+
+      .modal-dialog {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .modal-header {
+        padding: 10px 14px;
+      }
+
+      .modal-title {
+        font-size: 13px;
+        padding-right: 8px;
+        word-break: keep-all;
+      }
+
+      .modal-close {
+        min-width: 32px;
+        min-height: 32px;
+      }
+
+      .toast-msg {
+        width: calc(100% - 32px);
+        max-width: 380px;
+        text-align: center;
+        font-size: 12.5px;
+        padding: 10px 14px;
+        word-break: keep-all;
+      }
+    }
+
+    /* [초소형 스마트폰: 360px 이하 — 2열 그리드 유지 및 미세 여백 보정] */
+    @media (max-width: 360px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-container {
+        padding: 8px 16px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .portfolio-body {
+        padding: 7px 8px;
+      }
+
+      .portfolio-title {
+        font-size: 11.5px;
+      }
+
+      .price-grid {
+        gap: 8px;
+      }
+
+      .price-card {
+        padding: 11px 10px;
+      }
+
+      .type-price {
+        font-size: 15px;
+      }
+
+      .type-features li {
+        font-size: 10.5px;
+        letter-spacing: -0.04em;
+      }
+
+      .result-total-price {
+        font-size: 20px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1788,13 +2233,20 @@
   <header class="navbar">
     <div class="nav-container">
       <a href="#intro" class="brand">Hyun</a>
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="topNavLinks">
+        <span class="hamburger-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
       <nav class="nav-links" id="topNavLinks">
         <a href="#intro">홈</a>
         <a href="#portfolio">포트폴리오</a>
         <a href="#pricing">타입 &amp; 가격</a>
         <a href="#calculator">견적 계산기</a>
         <a href="#notice">필독사항</a>
-        <a href="#apply">신청양식</a>
+        <a href="#apply">신청 양식</a>
       </nav>
     </div>
   </header>
@@ -1861,7 +2313,7 @@
           <button type="button" class="filter-btn active" data-filter="ALL">전체 보기</button>
           <button type="button" class="filter-btn" data-filter="TYPE_A">TYPE A</button>
           <button type="button" class="filter-btn" data-filter="TYPE_B">TYPE B</button>
-          <button type="button" class="filter-btn" data-filter="FULL">FULL QUALITY</button>
+          <button type="button" class="filter-btn" data-filter="FULL"><span>FULL</span> <span>QUALITY</span></button>
           <button type="button" class="filter-btn" data-filter="COPY">원본 카피</button>
         </div>
       </div>
@@ -1893,8 +2345,8 @@
               45,000
             </div>
             <ul class="type-features">
-              <li>자막 + 간단한 효과</li>
-              <li>작업 기간: <strong>5일</strong></li>
+              <li><span>자막 + 간단한 효과</span></li>
+              <li><span class="feature-line">작업 기간: <strong>5일</strong></span></li>
             </ul>
           </div>
           <button type="button" class="type-select-link" onclick="selectTypeAndScroll('TYPE_A')">이 타입으로 견적 계산 →</button>
@@ -1909,8 +2361,8 @@
               <span class="price-second-line"><span class="price-or">or</span>225,000</span>
             </div>
             <ul class="type-features">
-              <li>간단한 카메라 촬영 + 연출 추가</li>
-              <li>작업 기간: <strong>14일</strong></li>
+              <li><span>간단한 카메라 촬영 + 연출 추가</span></li>
+              <li><span class="feature-line">작업 기간: <strong>14일</strong></span></li>
             </ul>
           </div>
           <button type="button" class="type-select-link" onclick="selectTypeAndScroll('TYPE_B')">이 타입으로 견적 계산 →</button>
@@ -1925,8 +2377,8 @@
               <span class="price-second-line"><span class="price-or">or</span>300,000</span>
             </div>
             <ul class="type-features">
-              <li>다양한 연출 + 모션 등 추가</li>
-              <li>작업 기간: <strong>30일</strong></li>
+              <li><span>다양한 연출 + 모션 등 추가</span></li>
+              <li><span class="feature-line">작업 기간: <strong>30일</strong></span></li>
             </ul>
           </div>
           <button type="button" class="type-select-link" onclick="selectTypeAndScroll('FULL')">이 타입으로 견적 계산 →</button>
@@ -1940,8 +2392,8 @@
               별도 문의
             </div>
             <ul class="type-features">
-              <li>원곡 PV 연출 및 모션 재현</li>
-              <li>작업 기간: <strong>협의 후 안내</strong></li>
+              <li><span>원곡 PV 연출 및 모션 재현</span></li>
+              <li><span class="feature-line">작업 기간: <strong>협의 후 안내</strong></span></li>
             </ul>
           </div>
           <button type="button" class="type-select-link" onclick="selectTypeAndScroll('COPY')">원본 카피 선택하기 →</button>
@@ -1955,7 +2407,7 @@
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Estimate Calculator</span>
-        <h2 class="section-title">실시간 예상 견적 계산기</h2>
+        <h2 class="section-title">견적 계산기</h2>
         <p class="section-desc">원하시는 제작 타입과 영상 길이를 선택하시면 예상 견적이 자동으로 계산됩니다.</p>
       </div>
 
@@ -1963,7 +2415,7 @@
         <!-- 좌측 옵션 선택 -->
         <div class="calc-panel">
           <div class="calc-step">
-            <label class="calc-label">1. 제작 타입 선택</label>
+            <label class="calc-label">1. 제작 타입</label>
             <div class="type-radio-grid" id="calcTypeGrid">
               <button type="button" class="type-option-btn active" data-type="TYPE_A">
                 <span class="opt-title">TYPE A</span>
@@ -1971,11 +2423,11 @@
               </button>
               <button type="button" class="type-option-btn" data-type="TYPE_B">
                 <span class="opt-title">TYPE B</span>
-                <span class="opt-sub">175,000~225,000원 · 작업 14일</span>
+                <span class="opt-sub">175,000 or 225,000원 · 작업 14일</span>
               </button>
               <button type="button" class="type-option-btn" data-type="FULL">
                 <span class="opt-title">FULL QUALITY</span>
-                <span class="opt-sub">225,000~300,000원 · 작업 30일</span>
+                <span class="opt-sub">225,000 or 300,000원 · 작업 30일</span>
               </button>
               <button type="button" class="type-option-btn" data-type="COPY">
                 <span class="opt-title">원본 카피</span>
@@ -1986,16 +2438,16 @@
 
           <!-- TYPE B / FULL QUALITY 인원 선택 -->
           <div class="headcount-box" id="headcountBox" style="display: none;">
-            <label class="calc-label">2. 참여 인원 구성 선택 (단체곡 4인 초과 시 인당 추가금)</label>
+            <label class="calc-label">2. 참여 인원 구성 (단체곡 4인 초과 시 인당 추가금)</label>
             <div class="headcount-grid">
               <button type="button" class="headcount-btn active" data-hc="SOLO_DUET">개인/듀엣</button>
-              <button type="button" class="headcount-btn" data-hc="GROUP">단체곡 (3~4인)</button>
+              <button type="button" class="headcount-btn" data-hc="GROUP">단체곡 <span class="hc-group-sub">(3~4인)</span></button>
               <button type="button" class="headcount-btn" data-hc="OVER_4">4인 초과</button>
             </div>
 
             <!-- 4인 초과 선택 시 노출되는 5~15인 드롭다운 -->
             <div class="extra-members-wrap" id="extraMembersWrap">
-              <span class="extra-members-label">총 참여 인원수 선택 (5인 ~ 최대 15인)</span>
+              <span class="extra-members-label">총 참여 인원수 (5인 ~ 최대 15인)</span>
               <div class="custom-dropdown" id="memberCountDropdown">
                 <button type="button" class="dropdown-trigger" id="memberCountTrigger">
                   <span id="selectedMemberCountText">5인</span>
@@ -2008,10 +2460,10 @@
 
           <!-- 영상 길이 드롭다운 -->
           <div class="calc-step">
-            <label class="calc-label" id="durationStepLabel">2. 영상 길이 선택 (기본 4분 / 초과 시 30초 단위 추가)</label>
+            <label class="calc-label" id="durationStepLabel">2. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)</label>
             <div class="custom-dropdown" id="durationDropdown">
               <button type="button" class="dropdown-trigger" id="durationTrigger">
-                <span id="selectedDurationText">4분 00초 (기본 시간)</span>
+                <span id="selectedDurationText">4분 00초</span>
                 <span class="dropdown-arrow">▼</span>
               </button>
               <div class="dropdown-menu" id="durationMenu"></div>
@@ -2089,7 +2541,7 @@
           </li>
           <li>
             <span class="notice-num">4</span>
-            <span>작업 기간은 <strong>입금 완료 시점</strong>부터 카운트됩니다! (단, 일러스트 및 음원 등 작업 자료 전달이 지연될 경우 일정이 조정될 수 있습니다.)</span>
+            <span>작업 기간은 <strong>입금 완료일 다음 날</strong>부터 카운트됩니다!<br>(단, 일러스트 및 음원 등 작업 자료 전달이 지연될 경우 일정이 조정될 수 있습니다.)</span>
           </li>
           <li>
             <span class="notice-num">5</span>
@@ -2109,7 +2561,7 @@
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Application Form</span>
-        <h2 class="section-title">신청양식</h2>
+        <h2 class="section-title">신청 양식</h2>
         <p class="section-desc">아래 항목을 작성하신 뒤 복사 버튼을 눌러 문의창에 붙여넣어 주세요.</p>
       </div>
 
@@ -2121,69 +2573,97 @@
           <button type="button" class="btn-sync-load" onclick="applyCalcToForm(false)">계산기 선택값 불러오기</button>
         </div>
 
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label class="form-label" for="inputChannel">채널 활동명</label>
-            <input type="text" id="inputChannel" class="form-control" placeholder="활동명을 입력해주세요." />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="inputType">제작 타입</label>
-            <select id="inputType" class="form-control" onchange="handleFormTypeChange()">
-              <option value="TYPE A (45,000원 / 작업기간 5일)">TYPE A (45,000원 / 작업기간 5일)</option>
-              <option value="TYPE B - 개인/듀엣 (175,000원 / 작업기간 14일)">TYPE B - 개인/듀엣 (175,000원 / 작업기간 14일)</option>
-              <option value="TYPE B - 단체곡 (225,000원 / 작업기간 14일)">TYPE B - 단체곡 (225,000원 / 작업기간 14일)</option>
-              <option value="TYPE B - 단체곡 4인 초과">TYPE B - 단체곡 5인 (235,000원 / 작업기간 14일)</option>
-              <option value="FULL QUALITY - 개인/듀엣 (225,000원 / 작업기간 30일)">FULL QUALITY - 개인/듀엣 (225,000원 / 작업기간 30일)</option>
-              <option value="FULL QUALITY - 단체곡 (300,000원 / 작업기간 30일)">FULL QUALITY - 단체곡 (300,000원 / 작업기간 30일)</option>
-              <option value="FULL QUALITY - 단체곡 4인 초과">FULL QUALITY - 단체곡 5인 (320,000원 / 작업기간 30일)</option>
-              <option value="원본 카피 (별도 문의)">원본 카피 (별도 문의)</option>
-            </select>
-          </div>
+        <!-- 1. 채널 활동명 -->
+        <div class="form-group">
+          <label class="form-label" for="inputChannel">1. 채널 활동명</label>
+          <input type="text" id="inputChannel" class="form-control" placeholder="활동명을 입력해주세요." />
         </div>
 
-        <div class="form-group" id="formMemberCountWrap" style="display: none;">
-          <label class="form-label" for="inputMemberCount">참여 인원수 선택 (5인 ~ 15인)</label>
-          <select id="inputMemberCount" class="form-control" onchange="syncFormMemberLabel()">
-            <option value="5">5인</option>
-            <option value="6">6인</option>
-            <option value="7">7인</option>
-            <option value="8">8인</option>
-            <option value="9">9인</option>
-            <option value="10">10인</option>
-            <option value="11">11인</option>
-            <option value="12">12인</option>
-            <option value="13">13인</option>
-            <option value="14">14인</option>
-            <option value="15">15인</option>
-          </select>
+        <!-- 2. 원곡 주소 -->
+        <div class="form-group">
+          <label class="form-label" for="inputSongUrl">2. 원곡 주소 (YouTube 링크)</label>
+          <input type="url" id="inputSongUrl" class="form-control" placeholder="https://youtu.be/..." />
         </div>
 
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label class="form-label" for="inputLength">예상 영상 길이</label>
-            <input type="text" id="inputLength" class="form-control" value="4분 00초" placeholder="예: 4분 00초" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">자막 언어</label>
-            <div class="lang-toggle-group" id="langToggleGroup">
-              <button type="button" class="lang-btn active" data-lang="한국어">한국어</button>
-              <button type="button" class="lang-btn" data-lang="일본어">일본어</button>
+        <!-- 3. 제작 타입 (커스텀 드롭다운) -->
+        <div class="form-group">
+          <label class="form-label">3. 제작 타입</label>
+          <div class="custom-dropdown" id="formTypeDropdown">
+            <button type="button" class="dropdown-trigger" id="formTypeTrigger">
+              <span id="formSelectedTypeText">TYPE A</span>
+              <span class="dropdown-arrow">▼</span>
+            </button>
+            <div class="dropdown-menu" id="formTypeMenu">
+              <div class="dropdown-item selected" data-type="TYPE A"><span>TYPE A</span></div>
+              <div class="dropdown-item" data-type="TYPE B"><span>TYPE B</span></div>
+              <div class="dropdown-item" data-type="FULL QUALITY"><span>FULL QUALITY</span></div>
+              <div class="dropdown-item" data-type="원본 카피"><span>원본 카피</span></div>
             </div>
           </div>
         </div>
 
+        <!-- 4. 영상 길이 (커스텀 드롭다운) -->
         <div class="form-group">
-          <label class="form-label" for="inputSongUrl">원곡 주소</label>
-          <input type="text" id="inputSongUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+          <label class="form-label">4. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)</label>
+          <div class="custom-dropdown" id="formDurationDropdown">
+            <button type="button" class="dropdown-trigger" id="formDurationTrigger">
+              <span id="formSelectedDurationText">4분 00초</span>
+              <span class="dropdown-arrow">▼</span>
+            </button>
+            <div class="dropdown-menu" id="formDurationMenu"></div>
+          </div>
         </div>
 
+        <!-- 5. 인원수 (버튼 형식) -->
+        <div class="form-group" id="formHeadcountGroup">
+          <label class="form-label">5. 인원수</label>
+          <div class="headcount-grid" id="formHeadcountGrid">
+            <button type="button" class="headcount-btn active" data-hc="SOLO_DUET">개인/듀엣</button>
+            <button type="button" class="headcount-btn" data-hc="GROUP">단체곡 <span class="hc-group-sub">(3~4인)</span></button>
+            <button type="button" class="headcount-btn" data-hc="OVER_4">4인 초과</button>
+          </div>
+          <div class="extra-members-wrap" id="formExtraMembersWrap" style="margin-top: 10px; padding-top: 10px;">
+            <span class="extra-members-label">총 참여 인원수 (5인 ~ 최대 15인)</span>
+            <div class="custom-dropdown" id="formMemberCountDropdown">
+              <button type="button" class="dropdown-trigger" id="formMemberCountTrigger">
+                <span id="formSelectedMemberCountText">5인</span>
+                <span class="dropdown-arrow">▼</span>
+              </button>
+              <div class="dropdown-menu" id="formMemberCountMenu"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. 선택한 조건의 예상 견적 및 작업 기간 안내 -->
+        <div class="form-type-summary" id="formTypeSummary" aria-live="polite">
+          <div class="form-type-summary-item">
+            <span class="form-type-summary-label">예상 견적:</span>
+            <span class="form-type-summary-value" id="formSummaryPrice">45,000원</span>
+          </div>
+          <div class="form-type-summary-item">
+            <span class="form-type-summary-label">작업 기간:</span>
+            <span class="form-type-summary-value" id="formSummaryDays">5일</span>
+          </div>
+        </div>
+
+        <!-- 7. 레퍼런스 -->
         <div class="form-group">
-          <label class="form-label" for="inputRef">레퍼런스 (참고 영상 링크 또는 분위기 설명)</label>
+          <label class="form-label" for="inputRef">7. 레퍼런스 (참고 영상 링크 또는 분위기 설명)</label>
           <input type="text" id="inputRef" class="form-control" placeholder="원하시는 연출 느낌의 참고 영상 URL이나 분위기를 적어주세요." />
         </div>
 
+        <!-- 8. 자막 언어 -->
         <div class="form-group">
-          <label class="form-label" for="inputLineup">라인업 (보컬 / 믹싱 / 일러 등)</label>
+          <label class="form-label">8. 자막 언어</label>
+          <div class="lang-toggle-group" id="langToggleGroup">
+            <button type="button" class="lang-btn active" data-lang="한국어">한국어</button>
+            <button type="button" class="lang-btn" data-lang="일본어">일본어</button>
+          </div>
+        </div>
+
+        <!-- 9. 라인업 -->
+        <div class="form-group">
+          <label class="form-label" for="inputLineup">9. 라인업 (보컬 / 믹싱 / 일러 등)</label>
           <textarea id="inputLineup" class="form-control" placeholder="영상 크레딧에 들어갈 작업자분들의 활동명을 자유롭게 적어주세요.&#10;예) Vocal: OOO / Mix: OOO / Illust: OOO / Movie: Hyun"></textarea>
         </div>
 
@@ -2203,7 +2683,7 @@
         <button type="button" class="modal-close" onclick="closeVideoModal()">✕</button>
       </div>
       <div class="modal-video-wrap">
-        <iframe id="modalVideoFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="modalVideoFrame" src="" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
       <div class="modal-footer">
         <a id="modalYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="modal-yt-link">YouTube 새 창에서 열기 ↗</a>
@@ -2217,11 +2697,14 @@
   <script>
     /* ==========================================================================
        [포트폴리오 데이터 설정]
-       - 배열의 맨 위에 추가할수록 왼쪽 상단(최신순)에 가장 먼저 표시됩니다.
-       - youtubeId: 유튜브 링크의 v= 뒤 11자리 코드
-       - types: ['TYPE_A'], ['TYPE_B'], ['FULL'], ['COPY'] 중 해당하는 태그 입력
        ========================================================================== */
     const PORTFOLIO_ITEMS = [
+      {
+        title: "【Anthelia】一二三 - Penthouse COVER",
+        youtubeId: "-J_HvmrstOw",
+        url: "https://youtu.be/-J_HvmrstOw?si=nQ4AfvHUNbGHB44N",
+        types: ["TYPE_B"]
+      },
       {
         title: "Booo! Cover | 지우너×김오월×유나스타×넵튜나이프",
         youtubeId: "0lWYAVV39rQ",
@@ -2232,7 +2715,7 @@
         title: "ネバーフィクション (Never Fiction) ｜ A2DUCK X AKURU COVER",
         youtubeId: "6qVmPIw0fig",
         url: "https://youtu.be/6qVmPIw0fig",
-        types: ["TYPE_A"]
+        types: ["TYPE_A", "COPY"]
       },
       {
         title: "전생사과 Cover | 보라멜×소랑×시아×유나스타×시안",
@@ -2304,6 +2787,13 @@
     /* ==========================================================================
        1. 포트폴리오 렌더링 & 필터링
        ========================================================================== */
+    const TYPE_BADGE_MAP = {
+      TYPE_A: { label: "TYPE A", cls: "badge-type-a" },
+      TYPE_B: { label: "TYPE B", cls: "badge-type-b" },
+      FULL: { label: "FULL QUALITY", cls: "badge-full" },
+      COPY: { label: "원본 카피", cls: "badge-copy" }
+    };
+
     function renderPortfolio() {
       const grid = document.getElementById("portfolioGrid");
       if (!grid) return;
@@ -2314,10 +2804,16 @@
 
       grid.innerHTML = filtered.map((item) => {
         const thumbUrl = `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`;
+        const badgesHtml = (item.types || []).map(typeKey => {
+          const info = TYPE_BADGE_MAP[typeKey] || { label: typeKey, cls: "" };
+          return `<span class="thumb-type-badge ${info.cls}">${info.label}</span>`;
+        }).join("");
+
         return `
           <article class="portfolio-card" onclick="openVideoModal('${item.youtubeId}', '${escapeHtml(item.title)}', '${item.url}')">
             <div class="thumb-wrap">
               <img src="${thumbUrl}" alt="${escapeHtml(item.title)}" loading="lazy" />
+              <div class="thumb-type-badges">${badgesHtml}</div>
               <div class="play-badge">
                 <div class="play-circle">▶</div>
               </div>
@@ -2353,7 +2849,7 @@
     }
 
     /* ==========================================================================
-       2. 영상 재생 모달 제어
+       2. 영상 재생 모달 제어 (GitHub Pages & 아트머그 iframe 모두 호환)
        ========================================================================== */
     function openVideoModal(youtubeId, title, originalUrl) {
       const modal = document.getElementById("videoModal");
@@ -2363,7 +2859,7 @@
 
       titleEl.textContent = title;
       ytLink.href = originalUrl || `https://youtu.be/${youtubeId}`;
-      frame.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`;
+      frame.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1`;
       modal.classList.add("open");
     }
 
@@ -2381,7 +2877,7 @@
     }
 
     /* ==========================================================================
-       3. 견적 계산기 로직 (1분 ~ 10분 30초 단위 드롭다운 + 3인 이상 분기 + 원본 카피)
+       3. 견적 계산기 로직
        ========================================================================== */
     function initDurationDropdown() {
       const menu = document.getElementById("durationMenu");
@@ -2395,7 +2891,7 @@
         const label = formatTimeLabel(sec);
         const isBase = sec <= 240;
         const extraUnits = isBase ? 0 : Math.ceil((sec - 240) / 30);
-        const tagText = sec === 240 ? "기본 시간" : (isBase ? "기본 요금 적용" : `+${extraUnits * 30}초 초과`);
+        const tagText = isBase ? "기본 요금" : `+${extraUnits * 30}초 초과`;
         const selectedClass = sec === calcState.durationSec ? "selected" : "";
 
         html += `
@@ -2420,8 +2916,7 @@
           menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
           item.classList.add("selected");
 
-          document.getElementById("selectedDurationText").textContent =
-            sec === 240 ? `${formatTimeLabel(sec)} (기본 시간)` : formatTimeLabel(sec);
+          document.getElementById("selectedDurationText").textContent = formatTimeLabel(sec);
 
           dropdown.classList.remove("open");
           calculateEstimate();
@@ -2513,8 +3008,8 @@
       extraMembersWrap.style.display = (showHeadcount && calcState.headcount === "OVER_4") ? "block" : "none";
 
       durationStepLabel.textContent = showHeadcount
-        ? "3. 영상 길이 선택 (기본 4분 / 초과 시 30초 단위 추가)"
-        : "2. 영상 길이 선택 (기본 4분 / 초과 시 30초 단위 추가)";
+        ? "3. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)"
+        : "2. 영상 길이 (기본 4분 / 초과 시 30초 단위 추가)";
 
       const timeStr = formatTimeLabel(calcState.durationSec);
       const extraTimeUnits = calcState.durationSec > 240 ? Math.ceil((calcState.durationSec - 240) / 30) : 0;
@@ -2531,55 +3026,51 @@
         basePrice = 45000;
         extraTimePerUnit = 5000;
         daysText = "5일";
-        formOptionValue = "TYPE A (45,000원 / 작업기간 5일)";
+        formOptionValue = "TYPE A";
         memberExtraRow.style.display = "none";
       } else if (calcState.type === "TYPE_B") {
         extraTimePerUnit = 10000;
         daysText = "14일";
+        formOptionValue = "TYPE B";
         if (calcState.headcount === "SOLO_DUET") {
           typeDisplay = "TYPE B (개인/듀엣)";
           basePrice = 175000;
-          formOptionValue = "TYPE B - 개인/듀엣 (175,000원 / 작업기간 14일)";
           memberExtraRow.style.display = "none";
         } else if (calcState.headcount === "GROUP") {
           typeDisplay = "TYPE B (단체곡)";
           basePrice = 225000;
-          formOptionValue = "TYPE B - 단체곡 (225,000원 / 작업기간 14일)";
           memberExtraRow.style.display = "none";
         } else {
           const extraPeople = calcState.memberCount - 4;
           typeDisplay = `TYPE B (단체곡 · ${calcState.memberCount}인)`;
           basePrice = 225000;
           extraMemberTotal = extraPeople * 10000;
-          formOptionValue = "TYPE B - 단체곡 4인 초과";
           memberExtraRow.style.display = "flex";
           document.getElementById("resMemberExtraPrice").textContent = `${calcState.memberCount}인 (+${formatKRW(extraMemberTotal)})`;
         }
       } else if (calcState.type === "FULL") {
         extraTimePerUnit = 20000;
         daysText = "30일";
+        formOptionValue = "FULL QUALITY";
         if (calcState.headcount === "SOLO_DUET") {
           typeDisplay = "FULL QUALITY (개인/듀엣)";
           basePrice = 225000;
-          formOptionValue = "FULL QUALITY - 개인/듀엣 (225,000원 / 작업기간 30일)";
           memberExtraRow.style.display = "none";
         } else if (calcState.headcount === "GROUP") {
           typeDisplay = "FULL QUALITY (단체곡)";
           basePrice = 300000;
-          formOptionValue = "FULL QUALITY - 단체곡 (300,000원 / 작업기간 30일)";
           memberExtraRow.style.display = "none";
         } else {
           const extraPeople = calcState.memberCount - 4;
           typeDisplay = `FULL QUALITY (단체곡 · ${calcState.memberCount}인)`;
           basePrice = 300000;
           extraMemberTotal = extraPeople * 20000;
-          formOptionValue = "FULL QUALITY - 단체곡 4인 초과";
           memberExtraRow.style.display = "flex";
           document.getElementById("resMemberExtraPrice").textContent = `${calcState.memberCount}인 (+${formatKRW(extraMemberTotal)})`;
         }
       } else if (calcState.type === "COPY") {
         daysText = "협의 후 안내";
-        formOptionValue = "원본 카피 (별도 문의)";
+        formOptionValue = "원본 카피";
         memberExtraRow.style.display = "none";
         if (calcState.headcount === "SOLO_DUET") {
           typeDisplay = "원본 카피 (개인/듀엣)";
@@ -2625,132 +3116,368 @@
     /* ==========================================================================
        4. 신청양식 연동 & 클립보드 복사
        ========================================================================== */
-    function handleFormTypeChange() {
-      const selectEl = document.getElementById("inputType");
-      const memberWrap = document.getElementById("formMemberCountWrap");
-      if (!selectEl || !memberWrap) return;
+    let formSelectedType = "TYPE A";
+    let formDurationSec = 240;           // 기본 4분 = 240초
+    let formHeadcountMode = "SOLO_DUET"; // SOLO_DUET | GROUP | OVER_4
+    let formMemberCount = 5;             // 4인 초과 선택 시 5 ~ 15인
 
-      const isOver4 = selectEl.value === "TYPE B - 단체곡 4인 초과" || selectEl.value === "FULL QUALITY - 단체곡 4인 초과";
-      memberWrap.style.display = isOver4 ? "block" : "none";
-      syncFormMemberLabel();
-    }
+    function initFormOptions() {
+      const typeMenu = document.getElementById("formTypeMenu");
+      const typeDropdown = document.getElementById("formTypeDropdown");
+      const typeTrigger = document.getElementById("formTypeTrigger");
 
-    function syncFormMemberLabel() {
-      const selectEl = document.getElementById("inputType");
-      const memberSelect = document.getElementById("inputMemberCount");
-      if (!selectEl || !memberSelect) return;
+      if (typeMenu && typeDropdown && typeTrigger) {
+        typeTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          typeDropdown.classList.toggle("open");
+        });
 
-      const count = parseInt(memberSelect.value, 10) || 5;
-      const typeBOverOpt = Array.from(selectEl.options).find(opt => opt.value === "TYPE B - 단체곡 4인 초과");
-      const fullOverOpt = Array.from(selectEl.options).find(opt => opt.value === "FULL QUALITY - 단체곡 4인 초과");
+        typeMenu.querySelectorAll(".dropdown-item").forEach(item => {
+          item.addEventListener("click", () => {
+            const typeVal = item.getAttribute("data-type") || "TYPE A";
+            formSelectedType = typeVal;
 
-      if (typeBOverOpt) {
-        const extraCost = (count - 4) * 10000;
-        typeBOverOpt.textContent = `TYPE B - 단체곡 ${count}인 (${(225000 + extraCost).toLocaleString("ko-KR")}원 / 작업기간 14일)`;
+            typeMenu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+            item.classList.add("selected");
+
+            const typeTextEl = document.getElementById("formSelectedTypeText");
+            if (typeTextEl) typeTextEl.textContent = typeVal;
+
+            typeDropdown.classList.remove("open");
+            handleFormTypeChange();
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!typeDropdown.contains(e.target)) {
+            typeDropdown.classList.remove("open");
+          }
+        });
       }
-      if (fullOverOpt) {
-        const extraCost = (count - 4) * 20000;
-        fullOverOpt.textContent = `FULL QUALITY - 단체곡 ${count}인 (${(300000 + extraCost).toLocaleString("ko-KR")}원 / 작업기간 30일)`;
-      }
-    }
 
-    function applyCalcToForm(shouldScroll) {
-      const { formOptionValue, typeDisplay, timeStr } = calculateEstimate();
-      const selectEl = document.getElementById("inputType");
-      const memberSelect = document.getElementById("inputMemberCount");
-      const lengthEl = document.getElementById("inputLength");
+      const durMenu = document.getElementById("formDurationMenu");
+      const durDropdown = document.getElementById("formDurationDropdown");
+      const durTrigger = document.getElementById("formDurationTrigger");
 
-      if (selectEl) {
-        selectEl.value = formOptionValue;
-        if (memberSelect) {
-          memberSelect.value = String(calcState.memberCount);
+      if (durMenu && durDropdown && durTrigger) {
+        let durHtml = "";
+        for (let sec = 60; sec <= 600; sec += 30) {
+          const label = formatTimeLabel(sec);
+          const isBase = sec <= 240;
+          const extraUnits = isBase ? 0 : Math.ceil((sec - 240) / 30);
+          const tagText = isBase ? "기본 요금" : `+${extraUnits * 30}초 초과`;
+          const selectedClass = sec === formDurationSec ? "selected" : "";
+
+          durHtml += `
+            <div class="dropdown-item ${selectedClass}" data-sec="${sec}">
+              <span>${label}</span>
+              <span class="extra-tag">${tagText}</span>
+            </div>
+          `;
         }
-        handleFormTypeChange();
+        durMenu.innerHTML = durHtml;
 
-        const selectedOpt = selectEl.options[selectEl.selectedIndex];
-        if (selectedOpt && formOptionValue === "원본 카피 (별도 문의)") {
-          selectedOpt.textContent = `${typeDisplay} (별도 문의)`;
+        durTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          durDropdown.classList.toggle("open");
+        });
+
+        durMenu.querySelectorAll(".dropdown-item").forEach(item => {
+          item.addEventListener("click", () => {
+            const sec = parseInt(item.getAttribute("data-sec"), 10);
+            formDurationSec = sec;
+
+            durMenu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+            item.classList.add("selected");
+
+            const durTextEl = document.getElementById("formSelectedDurationText");
+            if (durTextEl) {
+              durTextEl.textContent = formatTimeLabel(sec);
+            }
+
+            durDropdown.classList.remove("open");
+            updateFormEstimateUI();
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!durDropdown.contains(e.target)) {
+            durDropdown.classList.remove("open");
+          }
+        });
+      }
+
+      const menu = document.getElementById("formMemberCountMenu");
+      const dropdown = document.getElementById("formMemberCountDropdown");
+      const trigger = document.getElementById("formMemberCountTrigger");
+
+      if (menu && dropdown && trigger) {
+        let memHtml = "";
+        for (let count = 5; count <= 15; count++) {
+          const selectedClass = count === formMemberCount ? "selected" : "";
+          memHtml += `
+            <div class="dropdown-item ${selectedClass}" data-count="${count}">
+              <span>${count}인</span>
+            </div>
+          `;
         }
+        menu.innerHTML = memHtml;
+
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          dropdown.classList.toggle("open");
+        });
+
+        menu.querySelectorAll(".dropdown-item").forEach(item => {
+          item.addEventListener("click", () => {
+            const count = parseInt(item.getAttribute("data-count"), 10);
+            formMemberCount = count;
+
+            menu.querySelectorAll(".dropdown-item").forEach(el => el.classList.remove("selected"));
+            item.classList.add("selected");
+
+            const labelEl = document.getElementById("formSelectedMemberCountText");
+            if (labelEl) labelEl.textContent = `${count}인`;
+
+            dropdown.classList.remove("open");
+            updateFormEstimateUI();
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove("open");
+          }
+        });
       }
-      if (lengthEl) lengthEl.value = timeStr;
 
-      showToast("견적 계산기 선택값이 신청양식에 반영되었습니다!");
+      const hcBtns = document.querySelectorAll("#formHeadcountGrid .headcount-btn");
+      hcBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          hcBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          formHeadcountMode = btn.getAttribute("data-hc");
+          updateFormEstimateUI();
+        });
+      });
 
-      if (shouldScroll) {
-        const applyEl = document.getElementById("apply");
-        if (applyEl) applyEl.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-
-    function setupLanguageToggle() {
       const langBtns = document.querySelectorAll("#langToggleGroup .lang-btn");
       langBtns.forEach(btn => {
         btn.addEventListener("click", () => {
           langBtns.forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
-          selectedLanguage = btn.getAttribute("data-lang");
+          selectedLanguage = btn.getAttribute("data-lang") || "한국어";
         });
       });
     }
 
-    function copyApplicationForm() {
-      const channel = document.getElementById("inputChannel").value.trim() || "(미입력)";
-      const selectEl = document.getElementById("inputType");
-      let type = selectEl.options[selectEl.selectedIndex]?.textContent || selectEl.value;
+    function handleFormTypeChange() {
+      updateFormEstimateUI();
+    }
 
-      if (selectEl.value === "TYPE B - 단체곡 4인 초과" || selectEl.value === "FULL QUALITY - 단체곡 4인 초과") {
-        syncFormMemberLabel();
-        type = selectEl.options[selectEl.selectedIndex]?.textContent || type;
+    function getFormEstimateDetails() {
+      const selectedType = formSelectedType || "TYPE A";
+      const durationSec = formDurationSec;
+      const durationText = formatTimeLabel(durationSec);
+      const extraTimeUnits = durationSec > 240 ? Math.ceil((durationSec - 240) / 30) : 0;
+      const over4Count = formMemberCount;
+
+      let memberLabel = "개인/듀엣";
+      if (formHeadcountMode === "GROUP") {
+        memberLabel = "단체곡 (3~4인)";
+      } else if (formHeadcountMode === "OVER_4") {
+        memberLabel = `4인 초과 (${over4Count}인)`;
       }
 
-      const length = document.getElementById("inputLength").value.trim() || "4분 00초";
-      const songUrl = document.getElementById("inputSongUrl").value.trim() || "(미입력)";
-      const ref = document.getElementById("inputRef").value.trim() || "(미입력)";
-      const lineup = document.getElementById("inputLineup").value.trim() || "(미입력)";
+      let priceText = "";
+      let daysText = "";
 
-      const formattedText = [
-        "[Hyun 영상 제작 신청양식]",
-        `- 채널 활동명: ${channel}`,
-        `- 제작 타입: ${type}`,
-        `- 예상 영상 길이: ${length}`,
-        `- 자막 언어: ${selectedLanguage}`,
-        `- 원곡 주소: ${songUrl}`,
-        `- 레퍼런스: ${ref}`,
-        `- 라인업: ${lineup}`
-      ].join("\n");
+      if (selectedType === "TYPE A") {
+        const total = 45000 + extraTimeUnits * 5000;
+        priceText = formatKRW(total);
+        daysText = "5일";
+      } else if (selectedType === "TYPE B") {
+        let base = formHeadcountMode === "SOLO_DUET" ? 175000 : 225000;
+        let memberExtra = formHeadcountMode === "OVER_4" ? (over4Count - 4) * 10000 : 0;
+        const total = base + memberExtra + extraTimeUnits * 10000;
+        priceText = formatKRW(total);
+        daysText = "14일";
+      } else if (selectedType === "FULL QUALITY") {
+        let base = formHeadcountMode === "SOLO_DUET" ? 225000 : 300000;
+        let memberExtra = formHeadcountMode === "OVER_4" ? (over4Count - 4) * 20000 : 0;
+        const total = base + memberExtra + extraTimeUnits * 20000;
+        priceText = formatKRW(total);
+        daysText = "30일";
+      } else {
+        priceText = "별도 문의";
+        daysText = "협의 후 안내";
+      }
 
-      const tempTextarea = document.createElement("textarea");
-      tempTextarea.value = formattedText;
-      tempTextarea.style.position = "fixed";
-      tempTextarea.style.opacity = "0";
-      document.body.appendChild(tempTextarea);
-      tempTextarea.select();
+      return {
+        type: selectedType,
+        durationSec,
+        durationText,
+        memberLabel,
+        price: priceText,
+        days: daysText
+      };
+    }
 
-      try {
-        document.execCommand("copy");
-        showToast("신청양식이 복사되었습니다! 아트머그 문의창에 붙여넣어 주세요.");
-      } catch (err) {
-        showToast("복사에 실패했습니다. 직접 드래그하여 복사해 주세요.");
-      } finally {
-        document.body.removeChild(tempTextarea);
+    function updateFormEstimateUI() {
+      const { price, days } = getFormEstimateDetails();
+      const extraMembersWrap = document.getElementById("formExtraMembersWrap");
+      const priceEl = document.getElementById("formSummaryPrice");
+      const daysEl = document.getElementById("formSummaryDays");
+
+      if (extraMembersWrap) {
+        extraMembersWrap.style.display = formHeadcountMode === "OVER_4" ? "block" : "none";
+      }
+      if (priceEl) priceEl.textContent = price;
+      if (daysEl) daysEl.textContent = days;
+      notifyParentHeight();
+    }
+
+    function applyCalcToForm(scrollToApply) {
+      const { formOptionValue } = calculateEstimate();
+
+      formSelectedType = formOptionValue;
+      const formTypeTextEl = document.getElementById("formSelectedTypeText");
+      if (formTypeTextEl) {
+        formTypeTextEl.textContent = formOptionValue;
+      }
+      document.querySelectorAll("#formTypeMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", item.getAttribute("data-type") === formOptionValue);
+      });
+
+      formDurationSec = calcState.durationSec;
+      const formDurTextEl = document.getElementById("formSelectedDurationText");
+      if (formDurTextEl) {
+        formDurTextEl.textContent = formatTimeLabel(formDurationSec);
+      }
+      document.querySelectorAll("#formDurationMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", parseInt(item.getAttribute("data-sec"), 10) === formDurationSec);
+      });
+
+      formMemberCount = calcState.memberCount;
+      const formMemberLabel = document.getElementById("formSelectedMemberCountText");
+      if (formMemberLabel) {
+        formMemberLabel.textContent = `${formMemberCount}인`;
+      }
+      document.querySelectorAll("#formMemberCountMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", parseInt(item.getAttribute("data-count"), 10) === formMemberCount);
+      });
+
+      formHeadcountMode = calcState.headcount;
+      const hcBtns = document.querySelectorAll("#formHeadcountGrid .headcount-btn");
+      hcBtns.forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-hc") === formHeadcountMode);
+      });
+
+      updateFormEstimateUI();
+      showToast("견적 계산기 선택값이 신청양식에 반영되었습니다!");
+
+      if (scrollToApply) {
+        const applyEl = document.getElementById("apply");
+        if (applyEl) applyEl.scrollIntoView({ behavior: "smooth" });
       }
     }
 
+    function copyApplicationForm() {
+      const channel = (document.getElementById("inputChannel")?.value || "").trim();
+      const songUrl = (document.getElementById("inputSongUrl")?.value || "").trim();
+      const refText = (document.getElementById("inputRef")?.value || "").trim();
+      const lineupText = (document.getElementById("inputLineup")?.value || "").trim();
+      const { type, durationText, memberLabel, price, days } = getFormEstimateDetails();
+
+      const formattedText = [
+        "[신청 양식]",
+        "",
+        `채널 활동명 : ${channel}`,
+        `원곡 주소 : ${songUrl}`,
+        `제작 타입 : ${type}`,
+        `영상 길이 : ${durationText}`,
+        `인원수 : ${memberLabel}`,
+        `예상 견적 : ${price}`,
+        `작업 기간 : ${days}`,
+        `레퍼런스 : ${refText}`,
+        `자막 언어 : ${selectedLanguage}`,
+        `라인업 : ${lineupText ? "\n" + lineupText : ""}`
+      ].join("\n");
+
+      copyTextToClipboard(formattedText);
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast("신청양식이 클립보드에 복사되었습니다!"))
+          .catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("신청양식이 클립보드에 복사되었습니다!");
+      } catch (err) {
+        showToast("복사에 실패했습니다. 직접 복사해 주세요.");
+      }
+      document.body.removeChild(textarea);
+    }
+
     function resetApplicationForm() {
-      document.getElementById("inputChannel").value = "";
-      document.getElementById("inputSongUrl").value = "";
-      document.getElementById("inputRef").value = "";
-      document.getElementById("inputLineup").value = "";
-      document.getElementById("inputLength").value = "4분 00초";
-      document.getElementById("inputType").selectedIndex = 0;
-      const memberSelect = document.getElementById("inputMemberCount");
-      if (memberSelect) memberSelect.value = "5";
-      handleFormTypeChange();
+      const channelEl = document.getElementById("inputChannel");
+      const songUrlEl = document.getElementById("inputSongUrl");
+      const refEl = document.getElementById("inputRef");
+      const lineupEl = document.getElementById("inputLineup");
 
-      const langBtns = document.querySelectorAll("#langToggleGroup .lang-btn");
-      langBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-lang") === "한국어"));
+      if (channelEl) channelEl.value = "";
+      if (songUrlEl) songUrlEl.value = "";
+      if (refEl) refEl.value = "";
+      if (lineupEl) lineupEl.value = "";
+
+      formSelectedType = "TYPE A";
+      const formTypeTextEl = document.getElementById("formSelectedTypeText");
+      if (formTypeTextEl) formTypeTextEl.textContent = "TYPE A";
+      document.querySelectorAll("#formTypeMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", item.getAttribute("data-type") === "TYPE A");
+      });
+
+      formDurationSec = 240;
+      const formDurTextEl = document.getElementById("formSelectedDurationText");
+      if (formDurTextEl) formDurTextEl.textContent = "4분 00초";
+      document.querySelectorAll("#formDurationMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", parseInt(item.getAttribute("data-sec"), 10) === 240);
+      });
+
+      formMemberCount = 5;
+      const formMemberLabel = document.getElementById("formSelectedMemberCountText");
+      if (formMemberLabel) formMemberLabel.textContent = "5인";
+      document.querySelectorAll("#formMemberCountMenu .dropdown-item").forEach(item => {
+        item.classList.toggle("selected", parseInt(item.getAttribute("data-count"), 10) === 5);
+      });
+
+      formHeadcountMode = "SOLO_DUET";
+      document.querySelectorAll("#formHeadcountGrid .headcount-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-hc") === "SOLO_DUET");
+      });
+
       selectedLanguage = "한국어";
+      document.querySelectorAll("#langToggleGroup .lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === "한국어");
+      });
 
+      updateFormEstimateUI();
       showToast("신청양식이 초기화되었습니다.");
     }
 
@@ -2759,214 +3486,203 @@
       if (!toast) return;
       toast.textContent = message;
       toast.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
         toast.classList.remove("show");
-      }, 2600);
+      }, 2400);
     }
 
     /* ==========================================================================
-       0. 홈 인트로 이미지 슬라이드쇼 (slide1.png ~ slide8.png)
+       5. 인트로 배경 슬라이더 & 네비게이션 초기화
        ========================================================================== */
     function initIntroSlider() {
-      const heroSection = document.getElementById("intro");
-      const wrap = document.getElementById("introSliderWrap");
-      const track = document.getElementById("introSliderTrack");
-      const dotsContainer = document.getElementById("sliderDots");
+      const slides = document.querySelectorAll("#introSliderTrack .intro-slide");
+      const dotsWrap = document.getElementById("sliderDots");
       const prevBtn = document.getElementById("sliderPrevBtn");
       const nextBtn = document.getElementById("sliderNextBtn");
 
-      if (!heroSection || !wrap || !track || !dotsContainer) return;
+      if (!slides.length || !dotsWrap) return;
 
-      const slides = track.querySelectorAll(".intro-slide");
-      const totalSlides = slides.length;
-      let currentIndex = 0;
-      let autoTimer = null;
-
-      // GitHub Pages 환경(루트/하위폴더/대소문자/확장자) 다중 경로 자동 폴백 처리
-      slides.forEach((slide, idx) => {
+      // GitHub Pages 등에서 슬라이드 이미지 누락 시 깨진 아이콘 숨김 처리
+      slides.forEach((slide) => {
         const img = slide.querySelector("img");
-        if (!img) return;
-        const num = img.getAttribute("data-slide-num") || String(idx + 1);
-        const candidates = [
-          `slide${num}.png`,
-          `슬라이드 이미지/slide${num}.png`,
-          encodeURI(`슬라이드 이미지/slide${num}.png`),
-          `slide${num}.PNG`,
-          `slide${num}.jpg`
-        ];
-        let attempt = 0;
-
-        img.addEventListener("error", function handleImgError() {
-          attempt += 1;
-          if (attempt < candidates.length) {
-            img.src = candidates[attempt];
-          } else {
-            img.removeEventListener("error", handleImgError);
-            img.src = `https://placehold.co/1280x720/222638/7CD5C7?text=HYUN+PORTFOLIO+0${num}`;
-          }
-        });
+        if (img) {
+          img.addEventListener("error", () => {
+            img.style.display = "none";
+          });
+        }
       });
 
-      // 하단 인디케이터 점 생성
-      dotsContainer.innerHTML = Array.from({ length: totalSlides })
-        .map((_, idx) => `<button type="button" class="slider-dot ${idx === 0 ? "active" : ""}" data-index="${idx}" aria-label="${idx + 1}번 슬라이드"></button>`)
-        .join("");
+      let currentIndex = 0;
+      let slideTimer = null;
 
-      const dots = dotsContainer.querySelectorAll(".slider-dot");
+      dotsWrap.innerHTML = Array.from(slides).map((_, idx) =>
+        `<button type="button" class="slider-dot ${idx === 0 ? "active" : ""}" data-idx="${idx}" aria-label="${idx + 1}번 슬라이드"></button>`
+      ).join("");
 
-      function goToSlide(index) {
-        currentIndex = (index + totalSlides) % totalSlides;
+      const dots = dotsWrap.querySelectorAll(".slider-dot");
+
+      function goToSlide(idx) {
+        currentIndex = (idx + slides.length) % slides.length;
         slides.forEach((slide, i) => slide.classList.toggle("active", i === currentIndex));
         dots.forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
       }
 
-      goToSlide(0);
-
-      function startAutoPlay() {
-        stopAutoPlay();
-        autoTimer = setInterval(() => {
+      function startAutoSlide() {
+        stopAutoSlide();
+        slideTimer = setInterval(() => {
           goToSlide(currentIndex + 1);
-        }, 3500);
+        }, 4500);
       }
 
-      function stopAutoPlay() {
-        if (autoTimer) {
-          clearInterval(autoTimer);
-          autoTimer = null;
-        }
+      function stopAutoSlide() {
+        if (slideTimer) clearInterval(slideTimer);
       }
+
+      goToSlide(0);
+      startAutoSlide();
 
       if (prevBtn) {
         prevBtn.addEventListener("click", () => {
           goToSlide(currentIndex - 1);
-          startAutoPlay();
+          startAutoSlide();
         });
       }
 
       if (nextBtn) {
         nextBtn.addEventListener("click", () => {
           goToSlide(currentIndex + 1);
-          startAutoPlay();
+          startAutoSlide();
         });
       }
 
       dots.forEach(dot => {
         dot.addEventListener("click", () => {
-          const idx = parseInt(dot.getAttribute("data-index"), 10);
+          const idx = parseInt(dot.getAttribute("data-idx"), 10);
           goToSlide(idx);
-          startAutoPlay();
+          startAutoSlide();
+        });
+      });
+    }
+
+    function initNavigation() {
+      const isEmbedded = (() => {
+        try {
+          return window.self !== window.top;
+        } catch (e) {
+          return true;
+        }
+      })();
+
+      const navbarEl = document.querySelector(".navbar");
+      const toggleBtn = document.getElementById("mobileMenuToggle");
+      const navLinksWrap = document.getElementById("topNavLinks");
+      const navAnchors = document.querySelectorAll("#topNavLinks a");
+
+      if (toggleBtn && navLinksWrap) {
+        toggleBtn.addEventListener("click", () => {
+          const isOpen = navLinksWrap.classList.toggle("is-open");
+          toggleBtn.classList.toggle("is-open", isOpen);
+          toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      navAnchors.forEach(link => {
+        link.addEventListener("click", () => {
+          if (navLinksWrap && toggleBtn) {
+            navLinksWrap.classList.remove("is-open");
+            toggleBtn.classList.remove("is-open");
+            toggleBtn.setAttribute("aria-expanded", "false");
+          }
         });
       });
 
-      heroSection.addEventListener("mouseenter", stopAutoPlay);
-      heroSection.addEventListener("mouseleave", startAutoPlay);
-
-      let touchStartX = 0;
-      heroSection.addEventListener("touchstart", (e) => {
-        touchStartX = e.touches[0].clientX;
-        stopAutoPlay();
-      }, { passive: true });
-
-      heroSection.addEventListener("touchend", (e) => {
-        const diffX = touchStartX - e.changedTouches[0].clientX;
-        if (Math.abs(diffX) > 40) {
-          goToSlide(diffX > 0 ? currentIndex + 1 : currentIndex - 1);
-        }
-        startAutoPlay();
-      }, { passive: true });
-
-      startAutoPlay();
-    }
-
-    /* ==========================================================================
-       5. 상단 네비게이션 스크롤 스파이
-       ========================================================================== */
-    function setupScrollSpy() {
-      const navContainer = document.getElementById("topNavLinks");
-      const navLinks = document.querySelectorAll("#topNavLinks a");
-      const sectionIds = ["intro", "portfolio", "pricing", "calculator", "notice", "apply"];
-      const sections = sectionIds
-        .map(id => document.getElementById(id))
-        .filter(Boolean);
-
-      if (!navLinks.length || !sections.length) return;
-
+      const sections = document.querySelectorAll("section[id]");
       function updateActiveNav() {
-        const scrollPosition = window.scrollY + 140;
-        let currentId = sections[0].id;
-
-        for (const section of sections) {
-          if (scrollPosition >= section.offsetTop) {
-            currentId = section.id;
+        const scrollPos = window.scrollY + 120;
+        let activeId = "intro";
+        sections.forEach(sec => {
+          if (scrollPos >= sec.offsetTop) {
+            activeId = sec.id;
           }
-        }
-
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
-          currentId = sections[sections.length - 1].id;
-        }
-
-        navLinks.forEach(link => {
-          const isMatch = link.getAttribute("href") === `#${currentId}`;
-          link.classList.toggle("active", isMatch);
-
-          if (isMatch && navContainer && window.innerWidth <= 768) {
-            const targetLeft = link.offsetLeft - (navContainer.clientWidth / 2) + (link.offsetWidth / 2);
-            navContainer.scrollTo({
-              left: Math.max(0, targetLeft),
-              behavior: "smooth"
-            });
-          }
+        });
+        navAnchors.forEach(a => {
+          a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`);
         });
       }
 
       window.addEventListener("scroll", updateActiveNav, { passive: true });
       updateActiveNav();
+
+      // 아트머그(iframe) 환경에서 부모 창 스크롤 좌표를 전달받을 때 상단 위치 동기화
+      if (isEmbedded && navbarEl) {
+        window.addEventListener("message", (event) => {
+          const data = event.data;
+          if (!data || typeof data !== "object") return;
+          const parentScrollY = typeof data.scrollY === "number"
+            ? data.scrollY
+            : (typeof data.scrollTop === "number" ? data.scrollTop : null);
+          const iframeOffsetTop = typeof data.offsetTop === "number" ? data.offsetTop : 0;
+
+          if (parentScrollY !== null) {
+            document.documentElement.classList.add("has-parent-scroll");
+            const offset = Math.max(0, parentScrollY - iframeOffsetTop);
+            navbarEl.style.transform = `translateY(${offset}px)`;
+          }
+        });
+
+        try {
+          window.parent.postMessage({ type: "requestScrollSync" }, "*");
+        } catch (e) {}
+      }
     }
 
-    function initPage() {
-      syncNavbarOffset();
+    function notifyParentHeight() {
+      try {
+        if (window.parent && window.parent !== window) {
+          const height = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          window.parent.postMessage({
+            type: "resize",
+            height: height
+          }, "*");
+        }
+      } catch (e) {}
+    }
+
+    function setupResizeObserver() {
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => {
+          notifyParentHeight();
+        });
+        ro.observe(document.body);
+      }
+      window.addEventListener("resize", notifyParentHeight, { passive: true });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const modal = document.getElementById("videoModal");
+        if (modal && modal.classList.contains("open")) {
+          closeVideoModal();
+        }
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
       initIntroSlider();
+      initNavigation();
       renderPortfolio();
       setupPortfolioFilters();
       initDurationDropdown();
       initMemberCountDropdown();
       setupCalculatorControls();
-      setupLanguageToggle();
       calculateEstimate();
-      setupScrollSpy();
-      notifyParentHeight();
-    }
-
-    function syncNavbarOffset() {
-      const navbar = document.querySelector(".navbar");
-      if (!navbar) return;
-      const navHeight = navbar.offsetHeight;
-      document.body.style.paddingTop = navHeight + "px";
-      document.querySelectorAll("section").forEach(sec => {
-        sec.style.scrollMarginTop = navHeight + "px";
-      });
-    }
-
-    function notifyParentHeight() {
-      if (window.parent && window.parent !== window) {
-        const height = document.documentElement.scrollHeight;
-        window.parent.postMessage({ type: "setHeight", height: height }, "*");
-      }
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initPage);
-    } else {
-      initPage();
-    }
-
-    window.addEventListener("load", () => {
-      syncNavbarOffset();
-      notifyParentHeight();
-    });
-    window.addEventListener("resize", () => {
-      syncNavbarOffset();
+      initFormOptions();
+      updateFormEstimateUI();
+      setupResizeObserver();
       notifyParentHeight();
     });
   </script>
