@@ -49,13 +49,28 @@
 
     /* 부모 창 스크롤 동기화 신호를 받는 외부 임베드(아트머그 등) 전용 보정 */
     html.has-parent-scroll .navbar {
-      position: sticky;
-      position: -webkit-sticky;
+      position: absolute;
       top: 0;
+      left: 0;
+      right: 0;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
     html.has-parent-scroll .intro-section {
-      margin-top: 0;
+      margin-top: 64px;
+    }
+
+    @media (max-width: 1023px) and (min-width: 768px) {
+      html.has-parent-scroll .intro-section {
+        margin-top: 60px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      html.has-parent-scroll .intro-section {
+        margin-top: 52px;
+      }
     }
 
     * {
@@ -215,7 +230,7 @@
     }
 
     section {
-      padding: 64px 0;
+      padding: 52px 0;
       border-bottom: 1px solid var(--border-color);
       scroll-margin-top: 64px;
     }
@@ -225,7 +240,7 @@
     }
 
     .section-header {
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .section-eyebrow {
@@ -333,9 +348,9 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(16, 19, 30, 0.34) 0%,
-        rgba(16, 19, 30, 0.48) 50%,
-        rgba(16, 19, 30, 0.58) 100%
+        rgba(16, 19, 30, 0.58) 0%,
+        rgba(16, 19, 30, 0.72) 50%,
+        rgba(16, 19, 30, 0.82) 100%
       );
       z-index: 2;
       pointer-events: none;
@@ -1475,7 +1490,7 @@
       }
 
       section {
-        padding: 52px 0;
+        padding: 46px 0;
       }
 
       .nav-container {
@@ -1616,9 +1631,9 @@
       .intro-bg-dim {
         background: linear-gradient(
           180deg,
-          rgba(16, 19, 30, 0.44) 0%,
-          rgba(16, 19, 30, 0.58) 50%,
-          rgba(16, 19, 30, 0.68) 100%
+          rgba(16, 19, 30, 0.66) 0%,
+          rgba(16, 19, 30, 0.80) 50%,
+          rgba(16, 19, 30, 0.90) 100%
         );
       }
 
@@ -2289,7 +2304,7 @@
       <h1 class="intro-title">곡에 몰입할 수 있는 영상을 디자인합니다</h1>
       <div class="intro-actions">
         <a href="#portfolio" class="btn-primary">포트폴리오 보러가기 ↓</a>
-        <a href="#calculator" class="btn-secondary">실시간 견적 계산기</a>
+        <a href="#calculator" class="btn-secondary">견적 계산기</a>
       </div>
     </div>
 
@@ -2471,7 +2486,7 @@
           </div>
         </div>
 
-        <!-- 우측 견적 요약 패널 -->
+        <!-- 우측 견적 결과 패널 -->
         <div class="result-panel">
           <span class="result-badge">ESTIMATE SUMMARY</span>
           <div class="result-row">
@@ -2702,7 +2717,7 @@
       {
         title: "【Anthelia】一二三 - Penthouse COVER",
         youtubeId: "-J_HvmrstOw",
-        url: "https://youtu.be/-J_HvmrstOw?si=nQ4AfvHUNbGHB44N",
+        url: "https://youtu.be/-J_HvmrstOw",
         types: ["TYPE_B"]
       },
       {
@@ -3503,7 +3518,6 @@
 
       if (!slides.length || !dotsWrap) return;
 
-      // GitHub Pages 등에서 슬라이드 이미지 누락 시 깨진 아이콘 숨김 처리
       slides.forEach((slide) => {
         const img = slide.querySelector("img");
         if (img) {
@@ -3598,8 +3612,9 @@
       });
 
       const sections = document.querySelectorAll("section[id]");
-      function updateActiveNav() {
-        const scrollPos = window.scrollY + 120;
+      function updateActiveNav(virtualScrollTop) {
+        const currentY = typeof virtualScrollTop === "number" ? virtualScrollTop : window.scrollY;
+        const scrollPos = currentY + 120;
         let activeId = "intro";
         sections.forEach(sec => {
           if (scrollPos >= sec.offsetTop) {
@@ -3611,11 +3626,77 @@
         });
       }
 
-      window.addEventListener("scroll", updateActiveNav, { passive: true });
+      window.addEventListener("scroll", () => updateActiveNav(), { passive: true });
       updateActiveNav();
 
-      // 아트머그(iframe) 환경에서 부모 창 스크롤 좌표를 전달받을 때 상단 위치 동기화
       if (isEmbedded && navbarEl) {
+        let lastAppliedTop = 0;
+        let rafPending = false;
+
+        function applyFloatingNavOffset(rawOffset) {
+          const maxOffset = Math.max(0, document.documentElement.scrollHeight - navbarEl.offsetHeight);
+          const clamped = Math.max(0, Math.min(rawOffset, maxOffset));
+          if (Math.abs(clamped - lastAppliedTop) < 0.5) return;
+          lastAppliedTop = clamped;
+
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(() => {
+              rafPending = false;
+              document.documentElement.classList.add("has-parent-scroll");
+              navbarEl.style.transform = `translate3d(0, ${lastAppliedTop}px, 0)`;
+              updateActiveNav(lastAppliedTop);
+            });
+          }
+        }
+
+        if (typeof IntersectionObserver !== "undefined") {
+          const sentinelCount = 100;
+          const sentinels = [];
+          const sentinelWrap = document.createElement("div");
+          sentinelWrap.setAttribute("aria-hidden", "true");
+          sentinelWrap.style.cssText = "position:absolute;top:0;left:0;width:1px;height:100%;pointer-events:none;z-index:-1;";
+
+          for (let i = 0; i <= sentinelCount; i++) {
+            const dot = document.createElement("div");
+            dot.style.cssText = `position:absolute;left:0;width:1px;height:1px;top:${(i / sentinelCount) * 100}%;`;
+            sentinelWrap.appendChild(dot);
+            sentinels.push(dot);
+          }
+          document.body.appendChild(sentinelWrap);
+
+          const syncVisibleTop = (entries) => {
+            entries.forEach(entry => {
+              if (!entry.rootBounds || !entry.boundingClientRect) return;
+              const visibleTopInIframe = entry.target.offsetTop + (entry.rootBounds.top - entry.boundingClientRect.top);
+              if (visibleTopInIframe > 4) {
+                applyFloatingNavOffset(visibleTopInIframe);
+              } else {
+                applyFloatingNavOffset(0);
+              }
+            });
+          };
+
+          const io = new IntersectionObserver(syncVisibleTop, {
+            threshold: [0, 0.25, 0.5, 0.75, 1]
+          });
+
+          sentinels.forEach(el => io.observe(el));
+
+          const forceMobileSync = () => {
+            const records = io.takeRecords();
+            if (records && records.length) {
+              syncVisibleTop(records);
+            }
+          };
+          window.addEventListener("touchmove", forceMobileSync, { passive: true });
+          window.addEventListener("touchend", forceMobileSync, { passive: true });
+          if (window.visualViewport) {
+            window.visualViewport.addEventListener("scroll", forceMobileSync, { passive: true });
+            window.visualViewport.addEventListener("resize", forceMobileSync, { passive: true });
+          }
+        }
+
         window.addEventListener("message", (event) => {
           const data = event.data;
           if (!data || typeof data !== "object") return;
@@ -3625,9 +3706,7 @@
           const iframeOffsetTop = typeof data.offsetTop === "number" ? data.offsetTop : 0;
 
           if (parentScrollY !== null) {
-            document.documentElement.classList.add("has-parent-scroll");
-            const offset = Math.max(0, parentScrollY - iframeOffsetTop);
-            navbarEl.style.transform = `translateY(${offset}px)`;
+            applyFloatingNavOffset(parentScrollY - iframeOffsetTop);
           }
         });
 
