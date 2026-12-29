@@ -1385,6 +1385,20 @@
       z-index: 999;
     }
 
+    /* 외부 iframe(아트머그 등) 삽입 시 전체 문서 높이가 길어지므로 클릭한 포트폴리오 영역 기준 배치 지원 */
+    html.is-embedded-frame .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 24px;
+    }
+
+    html.is-embedded-frame .modal-dialog {
+      position: relative;
+      transition: transform 0.2s ease-out;
+    }
+
     .modal-backdrop.open {
       display: flex;
     }
@@ -2825,7 +2839,7 @@
         }).join("");
 
         return `
-          <article class="portfolio-card" onclick="openVideoModal('${item.youtubeId}', '${escapeHtml(item.title)}', '${item.url}')">
+          <article class="portfolio-card" onclick="openVideoModal('${item.youtubeId}', '${escapeHtml(item.title)}', '${item.url}', this)">
             <div class="thumb-wrap">
               <img src="${thumbUrl}" alt="${escapeHtml(item.title)}" loading="lazy" />
               <div class="thumb-type-badges">${badgesHtml}</div>
@@ -2866,8 +2880,11 @@
     /* ==========================================================================
        2. 영상 재생 모달 제어 (GitHub Pages & 아트머그 iframe 모두 호환)
        ========================================================================== */
-    function openVideoModal(youtubeId, title, originalUrl) {
+    let currentVisibleTopInIframe = 0;
+
+    function openVideoModal(youtubeId, title, originalUrl, cardEl) {
       const modal = document.getElementById("videoModal");
+      const dialog = modal ? modal.querySelector(".modal-dialog") : null;
       const frame = document.getElementById("modalVideoFrame");
       const titleEl = document.getElementById("modalVideoTitle");
       const ytLink = document.getElementById("modalYoutubeLink");
@@ -2876,6 +2893,26 @@
       ytLink.href = originalUrl || `https://youtu.be/${youtubeId}`;
       frame.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1`;
       modal.classList.add("open");
+
+      const isEmbedded = document.documentElement.classList.contains("is-embedded-frame");
+      if (isEmbedded && dialog) {
+        const portfolioSec = document.getElementById("portfolio");
+        const cardTop = cardEl
+          ? Math.max(20, cardEl.getBoundingClientRect().top + window.scrollY - 60)
+          : (portfolioSec ? portfolioSec.offsetTop + 20 : 120);
+
+        let targetTop = cardTop;
+        if (currentVisibleTopInIframe > 10) {
+          targetTop = currentVisibleTopInIframe + 36;
+        }
+
+        const dialogHeight = dialog.offsetHeight || 480;
+        const maxTop = Math.max(20, document.documentElement.scrollHeight - dialogHeight - 24);
+        const finalTop = Math.max(20, Math.min(targetTop, maxTop));
+        dialog.style.marginTop = `${finalTop}px`;
+      } else if (dialog) {
+        dialog.style.marginTop = "";
+      }
     }
 
     function closeVideoModal() {
@@ -3433,21 +3470,43 @@
     }
 
     function fallbackCopyText(text) {
+      const savedScrollX = window.scrollX;
+      const savedScrollY = window.scrollY;
+      const activeEl = document.activeElement;
+      const applyBtn = document.querySelector(".btn-copy-submit");
+      const anchorTop = applyBtn ? Math.max(0, applyBtn.offsetTop) : savedScrollY;
+
       const textarea = document.createElement("textarea");
       textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.top = "-9999px";
-      textarea.style.left = "-9999px";
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "absolute";
+      textarea.style.top = `${anchorTop}px`;
+      textarea.style.left = "0";
+      textarea.style.width = "1px";
+      textarea.style.height = "1px";
+      textarea.style.opacity = "0";
+      textarea.style.pointerEvents = "none";
       document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
+
       try {
+        if (textarea.focus) {
+          textarea.focus({ preventScroll: true });
+        }
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
         document.execCommand("copy");
         showToast("신청양식이 클립보드에 복사되었습니다!");
       } catch (err) {
         showToast("복사에 실패했습니다. 직접 복사해 주세요.");
       }
+
       document.body.removeChild(textarea);
+      if (activeEl && typeof activeEl.focus === "function") {
+        try {
+          activeEl.focus({ preventScroll: true });
+        } catch (e) {}
+      }
+      window.scrollTo(savedScrollX, savedScrollY);
     }
 
     function resetApplicationForm() {
@@ -3500,6 +3559,21 @@
       const toast = document.getElementById("toastMsg");
       if (!toast) return;
       toast.textContent = message;
+
+      if (document.documentElement.classList.contains("is-embedded-frame")) {
+        const applyBtn = document.querySelector(".btn-copy-submit");
+        const baseTop = currentVisibleTopInIframe > 10
+          ? currentVisibleTopInIframe + 260
+          : (applyBtn ? applyBtn.offsetTop - 64 : 200);
+        toast.style.position = "absolute";
+        toast.style.bottom = "auto";
+        toast.style.top = `${Math.max(20, baseTop)}px`;
+      } else {
+        toast.style.position = "";
+        toast.style.bottom = "";
+        toast.style.top = "";
+      }
+
       toast.classList.add("show");
       clearTimeout(toast._timer);
       toast._timer = setTimeout(() => {
@@ -3588,6 +3662,10 @@
         }
       })();
 
+      if (isEmbedded) {
+        document.documentElement.classList.add("is-embedded-frame");
+      }
+
       const navbarEl = document.querySelector(".navbar");
       const toggleBtn = document.getElementById("mobileMenuToggle");
       const navLinksWrap = document.getElementById("topNavLinks");
@@ -3636,6 +3714,7 @@
         function applyFloatingNavOffset(rawOffset) {
           const maxOffset = Math.max(0, document.documentElement.scrollHeight - navbarEl.offsetHeight);
           const clamped = Math.max(0, Math.min(rawOffset, maxOffset));
+          currentVisibleTopInIframe = clamped;
           if (Math.abs(clamped - lastAppliedTop) < 0.5) return;
           lastAppliedTop = clamped;
 
