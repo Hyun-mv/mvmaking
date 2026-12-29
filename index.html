@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       1. 컬러 팔레트 & 디자인 토큰 (Light / Ivory & Navy-Blue Theme)
+1. 컬러 팔레트 & 디자인 토큰 (Light / Ivory & Navy-Blue Theme)
        ========================================================================== */
     :root {
       --bg-base: #F2F2ED;
@@ -30,7 +30,7 @@
     }
 
     /* ==========================================================================
-       2. 상단 네비게이션 (일반 브라우저 · 미리보기 · 아트머그 모두 최상단 고정)
+2. 상단 네비게이션 (일반 브라우저 · 미리보기 · 아트머그 모두 최상단 고정)
        ========================================================================== */
     .navbar {
       position: fixed;
@@ -221,7 +221,7 @@
     }
 
     /* ==========================================================================
-       3. 공통 레이아웃 & 섹션 헤더
+3. 공통 레이아웃 & 섹션 헤더
        ========================================================================== */
     .container {
       max-width: 1120px;
@@ -282,7 +282,7 @@
     }
 
     /* ==========================================================================
-       4. SECTION 1: INTRO (1920x700 풀-와이드 배경 슬라이더 + 디졸브 전환)
+4. SECTION 1: INTRO (1920x700 풀-와이드 배경 슬라이더 + 디졸브 전환)
        ========================================================================== */
     .intro-section {
       position: relative;
@@ -497,7 +497,7 @@
     }
 
     /* ==========================================================================
-       5. SECTION 2: PORTFOLIO
+5. SECTION 2: PORTFOLIO
        ========================================================================== */
     .portfolio-toolbar {
       display: flex;
@@ -506,6 +506,118 @@
       flex-wrap: wrap;
       gap: 14px;
       margin-bottom: 24px;
+    }
+
+    /* 인라인 포트폴리오 영상 플레이어 (아트머그 등 iframe 삽입 환경 전용) */
+    .inline-player-wrap {
+      display: none;
+      width: 100%;
+      max-width: 100%;
+      background-color: var(--bg-card);
+      border: 2px solid var(--accent-blue);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 28px rgba(34, 38, 56, 0.14);
+    }
+
+    .inline-player-wrap.open {
+      display: block;
+    }
+
+    .inline-player-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background-color: var(--bg-base);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .inline-player-info {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .inline-player-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent-navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .inline-player-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .inline-player-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--accent-navy);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+    }
+
+    .inline-player-close:hover {
+      background-color: var(--accent-navy);
+      border-color: var(--accent-navy);
+      color: #FFFFFF;
+    }
+
+    .inline-player-video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #000000;
+    }
+
+    .inline-player-video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .inline-player-footer {
+      padding: 12px 18px;
+      display: flex;
+      justify-content: flex-end;
+      background-color: var(--bg-base);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .inline-player-yt {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      white-space: nowrap;
+    }
+
+    .inline-player-yt:hover {
+      text-decoration: underline;
+    }
+
+    .portfolio-card.is-playing {
+      border: 2px solid var(--accent-blue);
+      box-shadow: 0 0 0 3px var(--accent-mint-soft);
     }
 
     .latest-guide {
@@ -685,7 +797,7 @@
     }
 
     /* ==========================================================================
-       6. SECTION 3: PRICE & TYPE
+6. SECTION 3: PRICE & TYPE
        ========================================================================== */
     .price-notice-banner {
       background-color: var(--accent-mint-soft);
@@ -821,7 +933,7 @@
     }
 
     /* ==========================================================================
-       7. SECTION 4: ESTIMATE CALCULATOR
+7. SECTION 4: ESTIMATE CALCULATOR
        ========================================================================== */
     .calc-wrapper {
       display: grid;
@@ -1118,7 +1230,7 @@
     }
 
     /* ==========================================================================
-       8. SECTION 5: NOTICE
+8. SECTION 5: NOTICE
        ========================================================================== */
     .notice-box {
       background-color: var(--bg-card);
@@ -1165,7 +1277,7 @@
     }
 
     /* ==========================================================================
-       9. SECTION 6: APPLICATION FORM
+9. SECTION 6: APPLICATION FORM
        ========================================================================== */
     .form-card {
       background-color: var(--bg-card);
@@ -1372,7 +1484,7 @@
     }
 
     /* ==========================================================================
-       10. 모달 & 토스트 메시지
+10. 모달 & 토스트 메시지
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1493,8 +1605,8 @@
     }
 
     /* ==========================================================================
-       11. 반응형 레이아웃 (태블릿: 768px~1023px / 모바일: 767px 이하)
-       - 데스크톱(1024px 이상)은 위 기본 스타일을 100% 그대로 유지합니다.
+11. 반응형 레이아웃 (태블릿: 768px~1023px / 모바일: 767px 이하)
+- 데스크톱(1024px 이상)은 위 기본 스타일을 100% 그대로 유지합니다.
        ========================================================================== */
 
     /* [태블릿 환경: 768px ~ 1023px] */
@@ -2200,6 +2312,33 @@
         min-height: 32px;
       }
 
+      .inline-player-wrap {
+        margin-bottom: 14px;
+        border-radius: var(--radius-md);
+      }
+
+      .inline-player-header {
+        padding: 9px 12px;
+        gap: 8px;
+      }
+
+      .inline-player-title {
+        font-size: 12.5px;
+      }
+
+      .inline-player-footer {
+        padding: 9px 12px;
+      }
+
+      .inline-player-yt {
+        font-size: 12px;
+      }
+
+      .inline-player-close {
+        padding: 5px 9px;
+        font-size: 11.5px;
+      }
+
       .toast-msg {
         width: calc(100% - 32px);
         max-width: 380px;
@@ -2334,6 +2473,24 @@
       <div class="section-header">
         <span class="section-eyebrow">Portfolio</span>
         <h2 class="section-title">포트폴리오</h2>
+      </div>
+
+      <!-- 포트폴리오 제목 바로 아래, 썸네일 목록 바로 위에 배치되는 인라인 영상 플레이어 -->
+      <div class="inline-player-wrap" id="inlinePortfolioPlayer" aria-live="polite">
+        <div class="inline-player-header">
+          <div class="inline-player-info">
+            <div class="inline-player-title" id="inlinePlayerTitle">포트폴리오 영상</div>
+          </div>
+          <div class="inline-player-actions">
+            <button type="button" class="inline-player-close" onclick="closeInlinePlayer()">✕ 닫기</button>
+          </div>
+        </div>
+        <div class="inline-player-video">
+          <iframe id="inlinePlayerFrame" src="" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="inline-player-footer">
+          <a id="inlinePlayerYtLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-player-yt">YouTube 새 창에서 열기 ↗</a>
+        </div>
       </div>
 
       <div class="portfolio-toolbar">
@@ -2697,7 +2854,7 @@
         </div>
 
         <div class="form-actions">
-          <button type="button" class="btn-copy-submit" onclick="copyApplicationForm()">신청양식 복사하기</button>
+          <button type="button" class="btn-copy-submit" id="btnCopySubmit" onclick="copyApplicationForm(event)">신청양식 복사하기</button>
           <button type="button" class="btn-reset-form" onclick="resetApplicationForm()">초기화</button>
         </div>
       </div>
@@ -2802,6 +2959,7 @@
 
     let currentFilter = "ALL";
     let selectedLanguage = "한국어";
+    let activePlayingYoutubeId = "";
 
     function formatKRW(num) {
       return num.toLocaleString("ko-KR") + "원";
@@ -2814,7 +2972,7 @@
     }
 
     /* ==========================================================================
-       1. 포트폴리오 렌더링 & 필터링
+1. 포트폴리오 렌더링 & 필터링
        ========================================================================== */
     const TYPE_BADGE_MAP = {
       TYPE_A: { label: "TYPE A", cls: "badge-type-a" },
@@ -2837,9 +2995,10 @@
           const info = TYPE_BADGE_MAP[typeKey] || { label: typeKey, cls: "" };
           return `<span class="thumb-type-badge ${info.cls}">${info.label}</span>`;
         }).join("");
+        const playingClass = activePlayingYoutubeId === item.youtubeId ? "is-playing" : "";
 
         return `
-          <article class="portfolio-card" onclick="openVideoModal('${item.youtubeId}', '${escapeHtml(item.title)}', '${item.url}', this)">
+          <article class="portfolio-card ${playingClass}" data-yt-id="${item.youtubeId}" onclick="openVideoModal('${item.youtubeId}', '${escapeHtml(item.title)}', '${item.url}', this)">
             <div class="thumb-wrap">
               <img src="${thumbUrl}" alt="${escapeHtml(item.title)}" loading="lazy" />
               <div class="thumb-type-badges">${badgesHtml}</div>
@@ -2878,11 +3037,50 @@
     }
 
     /* ==========================================================================
-       2. 영상 재생 모달 제어 (GitHub Pages & 아트머그 iframe 모두 호환)
+2. 영상 재생 제어 (단독 페이지: 중앙 모달 / 아트머그 iframe: 포트폴리오 상단 인라인 플레이어)
        ========================================================================== */
     let currentVisibleTopInIframe = 0;
 
+    function highlightPlayingCard(youtubeId) {
+      activePlayingYoutubeId = youtubeId || "";
+      document.querySelectorAll(".portfolio-card").forEach(card => {
+        card.classList.toggle("is-playing", Boolean(youtubeId) && card.getAttribute("data-yt-id") === youtubeId);
+      });
+    }
+
+    function closeInlinePlayer() {
+      const wrap = document.getElementById("inlinePortfolioPlayer");
+      const frame = document.getElementById("inlinePlayerFrame");
+      if (frame) frame.src = "";
+      if (wrap) wrap.classList.remove("open");
+      highlightPlayingCard("");
+      notifyParentHeight();
+    }
+
     function openVideoModal(youtubeId, title, originalUrl, cardEl) {
+      const isEmbedded = document.documentElement.classList.contains("is-embedded-frame");
+      const embedSrc = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1`;
+      const ytUrl = originalUrl || `https://youtu.be/${youtubeId}`;
+
+      // 2순위: 외부 iframe(아트머그) 환경에서는 포트폴리오 제목 바로 아래 인라인 플레이어에 영상 표시
+      if (isEmbedded) {
+        const inlineWrap = document.getElementById("inlinePortfolioPlayer");
+        const inlineFrame = document.getElementById("inlinePlayerFrame");
+        const inlineTitle = document.getElementById("inlinePlayerTitle");
+        const inlineYtLink = document.getElementById("inlinePlayerYtLink");
+
+        if (inlineWrap && inlineFrame && inlineTitle) {
+          inlineTitle.textContent = title;
+          if (inlineYtLink) inlineYtLink.href = ytUrl;
+          inlineFrame.src = embedSrc;
+          inlineWrap.classList.add("open");
+          highlightPlayingCard(youtubeId);
+          notifyParentHeight();
+          return;
+        }
+      }
+
+      // 단독 페이지(GitHub Pages 직접 접속)에서는 기존 중앙 모달 표시
       const modal = document.getElementById("videoModal");
       const dialog = modal ? modal.querySelector(".modal-dialog") : null;
       const frame = document.getElementById("modalVideoFrame");
@@ -2890,29 +3088,10 @@
       const ytLink = document.getElementById("modalYoutubeLink");
 
       titleEl.textContent = title;
-      ytLink.href = originalUrl || `https://youtu.be/${youtubeId}`;
-      frame.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1`;
+      ytLink.href = ytUrl;
+      frame.src = embedSrc;
+      if (dialog) dialog.style.marginTop = "";
       modal.classList.add("open");
-
-      const isEmbedded = document.documentElement.classList.contains("is-embedded-frame");
-      if (isEmbedded && dialog) {
-        const portfolioSec = document.getElementById("portfolio");
-        const cardTop = cardEl
-          ? Math.max(20, cardEl.getBoundingClientRect().top + window.scrollY - 60)
-          : (portfolioSec ? portfolioSec.offsetTop + 20 : 120);
-
-        let targetTop = cardTop;
-        if (currentVisibleTopInIframe > 10) {
-          targetTop = currentVisibleTopInIframe + 36;
-        }
-
-        const dialogHeight = dialog.offsetHeight || 480;
-        const maxTop = Math.max(20, document.documentElement.scrollHeight - dialogHeight - 24);
-        const finalTop = Math.max(20, Math.min(targetTop, maxTop));
-        dialog.style.marginTop = `${finalTop}px`;
-      } else if (dialog) {
-        dialog.style.marginTop = "";
-      }
     }
 
     function closeVideoModal() {
@@ -2929,7 +3108,7 @@
     }
 
     /* ==========================================================================
-       3. 견적 계산기 로직
+3. 견적 계산기 로직
        ========================================================================== */
     function initDurationDropdown() {
       const menu = document.getElementById("durationMenu");
@@ -3166,7 +3345,7 @@
     }
 
     /* ==========================================================================
-       4. 신청양식 연동 & 클립보드 복사
+4. 신청양식 연동 & 클립보드 복사
        ========================================================================== */
     let formSelectedType = "TYPE A";
     let formDurationSec = 240;           // 기본 4분 = 240초
@@ -3434,7 +3613,13 @@
       }
     }
 
-    function copyApplicationForm() {
+    function copyApplicationForm(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      const triggerEl = (e && e.currentTarget) || document.getElementById("btnCopySubmit");
       const channel = (document.getElementById("inputChannel")?.value || "").trim();
       const songUrl = (document.getElementById("inputSongUrl")?.value || "").trim();
       const refText = (document.getElementById("inputRef")?.value || "").trim();
@@ -3456,57 +3641,65 @@
         `라인업 : ${lineupText ? "\n" + lineupText : ""}`
       ].join("\n");
 
-      copyTextToClipboard(formattedText);
+      copyTextToClipboard(formattedText, triggerEl);
     }
 
-    function copyTextToClipboard(text) {
+    function copyTextToClipboard(text, triggerEl) {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text)
-          .then(() => showToast("신청양식이 클립보드에 복사되었습니다!"))
-          .catch(() => fallbackCopyText(text));
+          .then(() => showToast("신청양식이 클립보드에 복사되었습니다!", triggerEl))
+          .catch(() => fallbackCopyText(text, triggerEl));
       } else {
-        fallbackCopyText(text);
+        fallbackCopyText(text, triggerEl);
       }
     }
 
-    function fallbackCopyText(text) {
-      const savedScrollX = window.scrollX;
-      const savedScrollY = window.scrollY;
+    function fallbackCopyText(text, triggerEl) {
       const activeEl = document.activeElement;
-      const applyBtn = document.querySelector(".btn-copy-submit");
-      const anchorTop = applyBtn ? Math.max(0, applyBtn.offsetTop) : savedScrollY;
+      const anchorBtn = triggerEl || document.getElementById("btnCopySubmit");
+      const btnRect = anchorBtn ? anchorBtn.getBoundingClientRect() : null;
+      const anchorTop = btnRect
+        ? Math.max(0, btnRect.top + window.scrollY)
+        : Math.max(0, window.scrollY);
+      const anchorLeft = btnRect
+        ? Math.max(0, btnRect.left + window.scrollX)
+        : 0;
 
+      // 부모 페이지(아트머그) 스크롤 점프를 원천 차단하기 위해 클릭한 버튼과 동일한 좌표에 임시 입력창 배치
       const textarea = document.createElement("textarea");
       textarea.value = text;
       textarea.setAttribute("readonly", "");
+      textarea.setAttribute("tabindex", "-1");
       textarea.style.position = "absolute";
       textarea.style.top = `${anchorTop}px`;
-      textarea.style.left = "0";
-      textarea.style.width = "1px";
-      textarea.style.height = "1px";
+      textarea.style.left = `${anchorLeft}px`;
+      textarea.style.width = "2px";
+      textarea.style.height = "2px";
+      textarea.style.padding = "0";
+      textarea.style.border = "0";
       textarea.style.opacity = "0";
       textarea.style.pointerEvents = "none";
+      textarea.style.contain = "strict";
       document.body.appendChild(textarea);
 
       try {
-        if (textarea.focus) {
+        if (typeof textarea.focus === "function") {
           textarea.focus({ preventScroll: true });
         }
         textarea.select();
         textarea.setSelectionRange(0, textarea.value.length);
         document.execCommand("copy");
-        showToast("신청양식이 클립보드에 복사되었습니다!");
+        showToast("신청양식이 클립보드에 복사되었습니다!", anchorBtn);
       } catch (err) {
-        showToast("복사에 실패했습니다. 직접 복사해 주세요.");
+        showToast("복사에 실패했습니다. 직접 복사해 주세요.", anchorBtn);
       }
 
       document.body.removeChild(textarea);
-      if (activeEl && typeof activeEl.focus === "function") {
+      if (activeEl && activeEl !== document.body && typeof activeEl.focus === "function") {
         try {
           activeEl.focus({ preventScroll: true });
         } catch (e) {}
       }
-      window.scrollTo(savedScrollX, savedScrollY);
     }
 
     function resetApplicationForm() {
@@ -3555,19 +3748,19 @@
       showToast("신청양식이 초기화되었습니다.");
     }
 
-    function showToast(message) {
+    function showToast(message, anchorEl) {
       const toast = document.getElementById("toastMsg");
       if (!toast) return;
       toast.textContent = message;
 
       if (document.documentElement.classList.contains("is-embedded-frame")) {
-        const applyBtn = document.querySelector(".btn-copy-submit");
-        const baseTop = currentVisibleTopInIframe > 10
-          ? currentVisibleTopInIframe + 260
-          : (applyBtn ? applyBtn.offsetTop - 64 : 200);
+        const targetEl = anchorEl || document.getElementById("btnCopySubmit");
+        const targetTop = targetEl
+          ? (targetEl.getBoundingClientRect().top + window.scrollY - 58)
+          : (currentVisibleTopInIframe > 10 ? currentVisibleTopInIframe + 260 : 200);
         toast.style.position = "absolute";
         toast.style.bottom = "auto";
-        toast.style.top = `${Math.max(20, baseTop)}px`;
+        toast.style.top = `${Math.max(20, targetTop)}px`;
       } else {
         toast.style.position = "";
         toast.style.bottom = "";
@@ -3582,7 +3775,7 @@
     }
 
     /* ==========================================================================
-       5. 인트로 배경 슬라이더 & 네비게이션 초기화
+5. 인트로 배경 슬라이더 & 네비게이션 초기화
        ========================================================================== */
     function initIntroSlider() {
       const slides = document.querySelectorAll("#introSliderTrack .intro-slide");
@@ -3666,7 +3859,6 @@
         document.documentElement.classList.add("is-embedded-frame");
       }
 
-      const navbarEl = document.querySelector(".navbar");
       const toggleBtn = document.getElementById("mobileMenuToggle");
       const navLinksWrap = document.getElementById("topNavLinks");
       const navAnchors = document.querySelectorAll("#topNavLinks a");
@@ -3680,11 +3872,32 @@
       }
 
       navAnchors.forEach(link => {
-        link.addEventListener("click", () => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (href && href.startsWith("#")) {
+            const targetSec = document.getElementById(href.slice(1));
+            if (targetSec) {
+              e.preventDefault();
+              targetSec.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
           if (navLinksWrap && toggleBtn) {
             navLinksWrap.classList.remove("is-open");
             toggleBtn.classList.remove("is-open");
             toggleBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+
+      document.querySelectorAll('.intro-actions a[href^="#"], .brand[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", (e) => {
+          const href = anchor.getAttribute("href");
+          if (href && href.startsWith("#")) {
+            const targetSec = document.getElementById(href.slice(1));
+            if (targetSec) {
+              e.preventDefault();
+              targetSec.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
           }
         });
       });
@@ -3706,93 +3919,6 @@
 
       window.addEventListener("scroll", () => updateActiveNav(), { passive: true });
       updateActiveNav();
-
-      if (isEmbedded && navbarEl) {
-        let lastAppliedTop = 0;
-        let rafPending = false;
-
-        function applyFloatingNavOffset(rawOffset) {
-          const maxOffset = Math.max(0, document.documentElement.scrollHeight - navbarEl.offsetHeight);
-          const clamped = Math.max(0, Math.min(rawOffset, maxOffset));
-          currentVisibleTopInIframe = clamped;
-          if (Math.abs(clamped - lastAppliedTop) < 0.5) return;
-          lastAppliedTop = clamped;
-
-          if (!rafPending) {
-            rafPending = true;
-            requestAnimationFrame(() => {
-              rafPending = false;
-              document.documentElement.classList.add("has-parent-scroll");
-              navbarEl.style.transform = `translate3d(0, ${lastAppliedTop}px, 0)`;
-              updateActiveNav(lastAppliedTop);
-            });
-          }
-        }
-
-        if (typeof IntersectionObserver !== "undefined") {
-          const sentinelCount = 100;
-          const sentinels = [];
-          const sentinelWrap = document.createElement("div");
-          sentinelWrap.setAttribute("aria-hidden", "true");
-          sentinelWrap.style.cssText = "position:absolute;top:0;left:0;width:1px;height:100%;pointer-events:none;z-index:-1;";
-
-          for (let i = 0; i <= sentinelCount; i++) {
-            const dot = document.createElement("div");
-            dot.style.cssText = `position:absolute;left:0;width:1px;height:1px;top:${(i / sentinelCount) * 100}%;`;
-            sentinelWrap.appendChild(dot);
-            sentinels.push(dot);
-          }
-          document.body.appendChild(sentinelWrap);
-
-          const syncVisibleTop = (entries) => {
-            entries.forEach(entry => {
-              if (!entry.rootBounds || !entry.boundingClientRect) return;
-              const visibleTopInIframe = entry.target.offsetTop + (entry.rootBounds.top - entry.boundingClientRect.top);
-              if (visibleTopInIframe > 4) {
-                applyFloatingNavOffset(visibleTopInIframe);
-              } else {
-                applyFloatingNavOffset(0);
-              }
-            });
-          };
-
-          const io = new IntersectionObserver(syncVisibleTop, {
-            threshold: [0, 0.25, 0.5, 0.75, 1]
-          });
-
-          sentinels.forEach(el => io.observe(el));
-
-          const forceMobileSync = () => {
-            const records = io.takeRecords();
-            if (records && records.length) {
-              syncVisibleTop(records);
-            }
-          };
-          window.addEventListener("touchmove", forceMobileSync, { passive: true });
-          window.addEventListener("touchend", forceMobileSync, { passive: true });
-          if (window.visualViewport) {
-            window.visualViewport.addEventListener("scroll", forceMobileSync, { passive: true });
-            window.visualViewport.addEventListener("resize", forceMobileSync, { passive: true });
-          }
-        }
-
-        window.addEventListener("message", (event) => {
-          const data = event.data;
-          if (!data || typeof data !== "object") return;
-          const parentScrollY = typeof data.scrollY === "number"
-            ? data.scrollY
-            : (typeof data.scrollTop === "number" ? data.scrollTop : null);
-          const iframeOffsetTop = typeof data.offsetTop === "number" ? data.offsetTop : 0;
-
-          if (parentScrollY !== null) {
-            applyFloatingNavOffset(parentScrollY - iframeOffsetTop);
-          }
-        });
-
-        try {
-          window.parent.postMessage({ type: "requestScrollSync" }, "*");
-        } catch (e) {}
-      }
     }
 
     function notifyParentHeight() {
