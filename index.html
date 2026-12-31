@@ -47,7 +47,6 @@
       transition: transform 0.12s ease-out;
     }
 
-    /* 부모 창 스크롤 동기화 신호를 받는 외부 임베드(아트머그 등) 전용 보정 */
     html.has-parent-scroll .navbar {
       position: absolute;
       top: 0;
@@ -239,7 +238,6 @@
       border-bottom: none;
     }
 
-    /* 각 파트별 1회 부드러운 페이드 인 효과 */
     .fade-section {
       opacity: 0;
       transform: translateY(16px);
@@ -759,9 +757,11 @@
       -webkit-backdrop-filter: blur(4px);
     }
 
+    /* 포트폴리오 썸네일 우측 상단 Premium 뱃지 (#118AB2 배경 + #FFFFFF 텍스트) */
     .thumb-type-badge.badge-full {
-      background-color: rgba(17, 138, 178, 0.92);
-      border-color: rgba(124, 213, 199, 0.55);
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     .thumb-type-badge.badge-type-b {
@@ -821,7 +821,7 @@
     }
 
     /* ==========================================================================
-       6. SECTION 3: PRICE & TYPE (카드 전체 클릭/터치 & Hover 1.028배 확대 + Premium 네이비 포인트)
+       6. SECTION 3: PRICE & TYPE (카드 전체 클릭/터치 & Hover 1.028배 확대 + Premium 블루 뱃지)
        ========================================================================== */
     .price-notice-banner {
       background-color: var(--accent-mint-soft);
@@ -868,21 +868,10 @@
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
-    /* Premium 카드 네이비 포인트 강조 */
-    .price-card.premium-card {
-      background-color: rgba(70, 75, 113, 0.06);
-      border: 1.5px solid var(--accent-navy);
-    }
-
     .price-card:hover {
       transform: scale(1.028);
       border-color: var(--accent-blue);
-      box-shadow: 0 12px 26px rgba(34, 38, 56, 0.11);
-    }
-
-    .price-card.premium-card:hover {
-      border-color: var(--accent-navy);
-      box-shadow: 0 12px 28px rgba(70, 75, 113, 0.18);
+      box-shadow: 0 12px 26px rgba(17, 138, 178, 0.14);
     }
 
     .price-card:focus-visible {
@@ -900,11 +889,6 @@
       border-color: var(--accent-blue);
     }
 
-    .price-card.premium-card.is-selected {
-      border-color: var(--accent-navy);
-      box-shadow: 0 0 0 3px rgba(70, 75, 113, 0.2);
-    }
-
     .type-badge {
       display: inline-flex;
       align-items: center;
@@ -920,8 +904,9 @@
       width: fit-content;
     }
 
+    /* Premium 뱃지 배경: #118AB2 (--accent-blue), 글씨: #FFFFFF */
     .price-card.premium-card .type-badge {
-      background-color: var(--accent-navy);
+      background-color: var(--accent-blue);
       color: #FFFFFF;
     }
 
@@ -972,10 +957,6 @@
       content: "•";
       color: var(--accent-blue);
       font-weight: 800;
-    }
-
-    .price-card.premium-card .type-features li::before {
-      color: var(--accent-navy);
     }
 
     /* ==========================================================================
@@ -1059,7 +1040,6 @@
       margin-top: 2px;
     }
 
-    /* 인원수 선택 박스 */
     .headcount-box {
       background-color: var(--bg-base);
       border: 1px solid var(--border-color);
@@ -1496,7 +1476,6 @@
       color: var(--accent-navy);
     }
 
-    /* 신청 양식 내 선택 타입 가격/작업기간 안내 박스 */
     .form-type-summary {
       background-color: var(--bg-base);
       border: 1px solid var(--border-color);
@@ -1561,7 +1540,6 @@
       z-index: 999;
     }
 
-    /* 외부 iframe(아트머그 등) 삽입 시 전체 문서 높이가 길어지므로 클릭한 포트폴리오 영역 기준 배치 지원 */
     html.is-embedded-frame .modal-backdrop {
       position: absolute;
       inset: 0;
@@ -1670,10 +1648,7 @@
 
     /* ==========================================================================
        11. 반응형 레이아웃 (태블릿: 768px~1023px / 모바일: 767px 이하)
-           - 데스크톱(1024px 이상)은 위 기본 스타일을 100% 그대로 유지합니다.
        ========================================================================== */
-
-    /* [태블릿 환경: 768px ~ 1023px] */
     @media (max-width: 1023px) and (min-width: 768px) {
       .container {
         padding: 0 24px;
@@ -1716,9 +1691,7 @@
       }
     }
 
-    /* [모바일 환경: 767px 이하 — 세로 스크롤 축소 & 2열 고밀도 배치] */
     @media (max-width: 767px) {
-      /* 1. 전체 여백 & 섹션 수직 간격 압축 */
       .container {
         padding: 0 16px;
       }
@@ -1760,7 +1733,6 @@
         word-break: keep-all;
       }
 
-      /* 2. 모바일 헤더 & 슬림 햄버거 메뉴 */
       .nav-container {
         padding: 8px 16px;
         flex-wrap: wrap;
@@ -1801,7 +1773,6 @@
         border-radius: var(--radius-sm);
       }
 
-      /* 3. 메인 인트로 화면 */
       .intro-section {
         aspect-ratio: auto;
         min-height: 245px;
@@ -1894,7 +1865,6 @@
         width: 14px;
       }
 
-      /* 4. 포트폴리오 (360px 포함 모든 모바일 2열 그리드 유지) */
       .portfolio-toolbar {
         flex-direction: column;
         align-items: stretch;
@@ -1985,7 +1955,6 @@
         border-radius: 4px;
       }
 
-      /* 5. 가격 및 제작 타입 (2열 컴팩트 그리드) */
       .price-notice-banner {
         flex-direction: column;
         align-items: flex-start;
@@ -2061,7 +2030,6 @@
         white-space: nowrap;
       }
 
-      /* 6. 견적 계산기 */
       .calc-wrapper {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -2203,7 +2171,6 @@
         font-size: 13px;
       }
 
-      /* 7. 필독사항 */
       .notice-box {
         padding: 15px 14px;
         border-radius: var(--radius-md);
@@ -2228,7 +2195,6 @@
         margin-top: 1px;
       }
 
-      /* 8. 신청 양식 */
       .form-card {
         padding: 15px 14px;
         border-radius: var(--radius-md);
@@ -2360,7 +2326,6 @@
         font-size: 14.5px;
       }
 
-      /* 9. 모달 & 토스트 */
       .modal-backdrop {
         padding: 12px;
       }
@@ -2422,7 +2387,6 @@
       }
     }
 
-    /* [초소형 스마트폰: 360px 이하] */
     @media (max-width: 360px) {
       .container {
         padding: 0 16px;
@@ -2494,7 +2458,6 @@
 
   <!-- SECTION 1: INTRO -->
   <section id="intro" class="intro-section fade-section">
-    <!-- 1920x700 비율 풀-와이드 배경 슬라이더 (slide1.png ~ slide8.png) -->
     <div class="intro-slider-bg" id="introSliderWrap">
       <div class="intro-slider-track" id="introSliderTrack">
         <div class="intro-slide">
@@ -2525,7 +2488,6 @@
       <div class="intro-bg-dim"></div>
     </div>
 
-    <!-- 배경 슬라이드 위 중앙 오버레이 타이틀 & 버튼 -->
     <div class="intro-overlay-content">
       <h1 class="intro-title">곡에 몰입할 수 있는 영상을 디자인합니다</h1>
       <div class="intro-actions">
@@ -2534,7 +2496,6 @@
       </div>
     </div>
 
-    <!-- 좌우 화살표 & 하단 인디케이터 -->
     <button type="button" class="slider-nav-btn slider-prev" id="sliderPrevBtn" aria-label="이전 슬라이드">‹</button>
     <button type="button" class="slider-nav-btn slider-next" id="sliderNextBtn" aria-label="다음 슬라이드">›</button>
     <div class="slider-dots" id="sliderDots"></div>
@@ -2625,7 +2586,7 @@
           </div>
         </div>
 
-        <!-- Premium (네이비 포인트) -->
+        <!-- Premium -->
         <div class="price-card premium-card" role="button" tabindex="0" data-select-type="FULL" aria-label="Premium 타입 선택 및 견적 계산기로 이동">
           <div>
             <span class="type-badge">Premium</span>
@@ -2667,7 +2628,6 @@
       </div>
 
       <div class="calc-wrapper">
-        <!-- 좌측 옵션 선택 -->
         <div class="calc-panel">
           <div class="calc-step">
             <label class="calc-label">1. 제작 타입</label>
@@ -2691,7 +2651,7 @@
             </div>
           </div>
 
-          <!-- Standard / Premium 인원 선택 -->
+          <!-- Standard / Premium / 원본 카피 인원 선택 -->
           <div class="headcount-box" id="headcountBox" style="display: none;">
             <label class="calc-label">2. 참여 인원 구성 (단체곡 4인 초과 시 인당 추가금)</label>
             <div class="headcount-grid">
@@ -2700,7 +2660,6 @@
               <button type="button" class="headcount-btn" data-hc="OVER_4">4인 초과</button>
             </div>
 
-            <!-- 4인 초과 선택 시 노출되는 5~15인 드롭다운 -->
             <div class="extra-members-wrap" id="extraMembersWrap">
               <span class="extra-members-label">총 참여 인원수 (5인 ~ 최대 15인)</span>
               <div class="custom-dropdown" id="memberCountDropdown">
@@ -2793,11 +2752,11 @@
           </li>
           <li>
             <span class="notice-num">3</span>
-            <span>작업 시작 후 단순 변심으로 인한 환불은 불가능합니다!</span>
+            <span>작업 기간은 <strong>입금 완료일 다음 날</strong>부터 카운트됩니다!<br>(단, 일러스트 및 음원 등 작업 자료 전달이 지연될 경우 일정이 조정될 수 있습니다.)</span>
           </li>
           <li>
             <span class="notice-num">4</span>
-            <span>작업 기간은 <strong>입금 완료일 다음 날</strong>부터 카운트됩니다!<br>(단, 일러스트 및 음원 등 작업 자료 전달이 지연될 경우 일정이 조정될 수 있습니다.)</span>
+            <span>작업 시작 후 단순 변심으로 인한 환불은 불가능합니다!</span>
           </li>
           <li>
             <span class="notice-num">5</span>
@@ -2891,7 +2850,7 @@
           </div>
         </div>
 
-        <!-- 6. 선택한 조건의 예상 견적 및 작업 기간 안내 -->
+        <!-- 선택한 조건의 예상 견적 및 작업 기간 안내 -->
         <div class="form-type-summary" id="formTypeSummary" aria-live="polite">
           <div class="form-type-summary-item">
             <span class="form-type-summary-label">예상 견적:</span>
@@ -2903,13 +2862,13 @@
           </div>
         </div>
 
-        <!-- 7. 레퍼런스 -->
+        <!-- 레퍼런스 -->
         <div class="form-group">
           <label class="form-label" for="inputRef" id="labelRefField">6. 레퍼런스 (참고 영상 링크 또는 분위기 설명)</label>
           <input type="text" id="inputRef" class="form-control" placeholder="원하시는 연출 느낌의 참고 영상 URL이나 분위기를 적어주세요." />
         </div>
 
-        <!-- 8. 자막 언어 -->
+        <!-- 자막 언어 -->
         <div class="form-group">
           <label class="form-label" id="labelLangField">7. 자막 언어</label>
           <div class="lang-toggle-group" id="langToggleGroup">
@@ -2918,7 +2877,7 @@
           </div>
         </div>
 
-        <!-- 9. 라인업 -->
+        <!-- 라인업 -->
         <div class="form-group">
           <label class="form-label" for="inputLineup" id="labelLineupField">8. 라인업 (보컬 / 믹싱 / 일러 등)</label>
           <textarea id="inputLineup" class="form-control" placeholder="영상 크레딧에 들어갈 작업자분들의 활동명을 자유롭게 적어주세요.&#10;예) Vocal: OOO / Mix: OOO / Illust: OOO / Movie: Hyun"></textarea>
@@ -3052,9 +3011,7 @@
     }
 
     /* ==========================================================================
-       커스텀 드롭다운 공용 헬퍼:
-       1) 다른 열려 있는 드롭다운 자동 닫기
-       2) 드롭다운 오픈 시 현재 선택된 항목(.selected) 위치로 즉시 스크롤 이동
+       커스텀 드롭다운 공용 헬퍼
        ========================================================================== */
     function closeOtherDropdowns(exceptDropdown) {
       document.querySelectorAll(".custom-dropdown.open").forEach(dd => {
@@ -3235,7 +3192,6 @@
 
       if (!menu || !dropdown || !trigger) return;
 
-      // 4분 이하 단일 옵션 (240초) + 4분 30초 ~ 10분 (30초 단위)
       let html = `
         <div class="dropdown-item ${calcState.durationSec <= 240 ? "selected" : ""}" data-sec="240">
           <span>4분 이하</span>
@@ -3744,7 +3700,6 @@
       const labelLang = document.getElementById("labelLangField");
       const labelLineup = document.getElementById("labelLineupField");
 
-      // Simple 및 원본 카피 선택 시 인원수 메뉴 숨김, Standard/Premium 선택 시 표시
       if (headcountGroup) {
         headcountGroup.style.display = hideHeadcount ? "none" : "block";
       }
@@ -3835,7 +3790,6 @@
         `음원 길이 : ${durationText}`
       ];
 
-      // Simple 및 원본 카피 선택 시 인원수 항목을 복사 결과에서 제외
       if (!hideHeadcount) {
         lines.push(`인원수 : ${memberLabel}`);
       }
@@ -4062,7 +4016,6 @@
         return;
       }
 
-      // 히어로(INTRO)는 초기 로딩 즉시 부드럽게 페이드 인
       const introSec = document.getElementById("intro");
       if (introSec) {
         requestAnimationFrame(() => {
@@ -4088,7 +4041,6 @@
         }
       });
 
-      // 아트머그처럼 부모 창 스크롤로 전체 높이가 펼쳐진 iframe 환경 보완
       if (document.documentElement.classList.contains("is-embedded-frame")) {
         setTimeout(() => {
           fadeSections.forEach(sec => {
